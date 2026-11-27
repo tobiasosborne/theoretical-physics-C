@@ -2,7 +2,7 @@
 % Script v0.3, rewritten on 2026-11-11 from the v0.2 text (TJO). The position basis, which
 % stood at the start of Lecture 5 in v0.2, now stands here (Section 7.1).
 \section{Lecture: ``Quantisation''}
-The postulates of the last lecture leave a gap: they do not say which Hilbert space, which Hamiltonian and which observables belong to a given system. There is no systematic method for this. Given a classical description of a system, there is no well-defined map that assigns to it the correct quantum system.
+The postulates of the last lecture leave a gap: they do not say which Hilbert space, which Hamiltonian and which detectors belong to a given system. There is no systematic method for this. Given a classical description of a system, there is no well-defined map that assigns to it the correct quantum system.
 
 The reason is \emph{decoherence}. Classical physics is a good approximation for quantum systems that interact with their surroundings, and closed systems hardly exist in practice: every charged object couples to the electromagnetic field, which is itself a quantum system. If we move such an object back and forth it radiates, and the radiation carries information away at the speed of light. One would now like to recover the original quantum system from the classical description alone, that is, to undo decoherence. This fictitious inversion procedure is called ``quantisation'', and in general it is impossible.
 
@@ -10,7 +10,7 @@ The reason is \emph{decoherence}. Classical physics is a good approximation for 
 	Decoherence maps different quantum systems onto the same classical system: two points land on one. Nor can a face be reconstructed from the noisy image of a surveillance camera.
 \end{greybox}
 
-We get around the difficulty by trial and error. Decades of experience have given us a list of Hilbert spaces, Hamiltonians and observables that we know to describe broad classes of systems correctly; all fundamental interactions except gravity have been understood in this way. In this lecture and the next we set up the most important entry on this list, the particle. Never think that there is a simple recipe: if it were that easy, we would not need experimental physics.
+We get around the difficulty by trial and error. Decades of experience have given us a list of Hilbert spaces, Hamiltonians and detectors that we know to describe broad classes of systems correctly; all fundamental interactions except gravity have been understood in this way. In this lecture and the next we set up the most important entry on this list, the particle. Never think that there is a simple recipe: if it were that easy, we would not need experimental physics.
 
 \subsection{The Position Basis}
 So far the Hilbert space has been finite-dimensional. For a particle on the line it no longer is: $\Hil = L^2(\mathbb{R})$, the space of square-integrable functions $\Psi:\mathbb{R}\to\mathbb{C}$,
@@ -86,23 +86,53 @@ $\op{F}_{[a,b]}$ really is a projector, and hence a detector in the sense of P3.
 \end{merksatz}
 
 \subsection{Position, Momentum and Energy}
-Informally one may picture $\ketbra{x}{x}\,dx$ as the event that the particle is found in a strip of width $dx$ at $x$. The position measurement has real outcomes, and by Eq.~(\ref{eq:observableA}) it has the Hermitian operator
+How does one measure where a particle is? One places many position detectors side by side, each for a small region, and looks to see which one responds. This is how the detectors at a particle accelerator such as the LHC at CERN work: each of them reports ``hit'' or ``no hit'', and the position is read off from where the responding detector sits. We return to this in Lecture~9. In one dimension the model for it is a grid of intervals.
+
+We divide the line into cells $[j\varepsilon,(j+1)\varepsilon]$, $j\in\mathbb{Z}$, whose width $\varepsilon>0$ is the precision of the arrangement, and give each cell a detector according to Eq.~(\ref{eq:ortsdetektor}):
+\begin{equation}
+	\op{F}_j = \int_{j\varepsilon}^{(j+1)\varepsilon} \ketbra{x}{x}\,dx, \qquad \sum_{j\in\mathbb{Z}}\op{F}_j = \int_{-\infty}^{\infty} \ketbra{x}{x}\,dx = \mathbb{I}.
+\end{equation}
+The detectors therefore form a measurement in the sense of Lecture~6: in each run exactly one of them responds. If $\op{F}_j$ responds, we record the value $j\varepsilon$; by P4 this happens with probability $\tr(\rho\,\op{F}_j)$. Repeating this on many freshly prepared particles, the theory predicts for the mean of the recorded values:
+\begin{equation}
+	\langle x\rangle_\varepsilon = \sum_{j\in\mathbb{Z}} j\varepsilon\,\tr(\rho\,\op{F}_j) = \tr\Bigl(\rho\sum_{j\in\mathbb{Z}} j\varepsilon\,\op{F}_j\Bigr) = \tr\Bigl(\rho\sum_{j\in\mathbb{Z}}\int_{j\varepsilon}^{(j+1)\varepsilon} j\varepsilon\,\ketbra{x}{x}\,dx\Bigr).
+\end{equation}
+The second step is Eq.~(\ref{eq:observableA}), here with countably infinitely many outcomes; we assume that the sum converges. In cell $j$ the recorded value $j\varepsilon$ differs from the position $x$ by less than $\varepsilon$. If we replace it by $x$ under the integral, the integrals over the cells join into a single one:
 \begin{equation}
 	\eqbox{\op{x} = \int_{-\infty}^{\infty} x\,\ketbra{x}{x}\,dx,}
 \end{equation}
-the \emph{position operator}. It is the first moment of the position measurement; the hat is there to remind us that this is an operator and not a number. It acts as a multiplication operator, $\Psi(x)$ turns into $x\,\Psi(x)$:
+the \emph{position operator}. What does the replacement cost? With $d(x) = x - j\varepsilon$ for $j\varepsilon\leq x<(j+1)\varepsilon$,
+\begin{equation}
+	\tr(\rho\,\op{x}) - \langle x\rangle_\varepsilon = \tr\Bigl(\rho\int_{-\infty}^{\infty} d(x)\,\ketbra{x}{x}\,dx\Bigr), \qquad 0\leq d(x)<\varepsilon.
+\end{equation}
+In the pure state $\rho = \ketbra{\Psi}{\Psi}$ the right-hand side, computed as for P4, equals $\int d(x)\abs{\Psi(x)}^2\,dx$, and because $\int\abs{\Psi(x)}^2\,dx = 1$ it is a number between $0$ and $\varepsilon$. A mixed state $\rho = \sum_k r_k\ketbra{\Psi_k}{\Psi_k}$ averages these numbers with the weights $r_k\geq 0$, $\sum_k r_k = 1$. In every state, therefore,
+\begin{equation}
+	0 \leq \tr(\rho\,\op{x}) - \langle x\rangle_\varepsilon < \varepsilon.
+\end{equation}
+The error is smaller than the precision of the detectors. As $\varepsilon\to0$ each cell becomes a strip of width $dx$ at $x$, $\op{F}_j$ becomes the expression $\ketbra{x}{x}\,dx$ under the integral, and the mean of the grid tends to $\langle\op{x}\rangle = \tr(\rho\,\op{x})$.
+
+The position operator is thus the first moment of the position measurement; the hat is there to remind us that this is an operator and not a number. It is Hermitian, because $x$ is real. It is not a detector: its expectation values are arbitrary real numbers, not probabilities. $\op{x}$ is an \emph{auxiliary operator} and not directly measurable: what is measured is which detector responds; the mean is computed from the statistics of the responses, and $\tr(\rho\,\op{x})$ is the formula by which the theory predicts the same number.
+
+How does $\op{x}$ act on a ket? By Lecture~4 an operator is known once its matrix elements are known. So a rule for $\melem{y}{\op{x}}{\Psi}$, for all $y\in\mathbb{R}$ and all $\ket{\Psi}$, is enough; it is the wave function of the ket $\op{x}\ket{\Psi}$ at the point $y$. With $\braket{y}{x} = \delta(x-y)$ and $\braket{x}{\Psi} = \Psi(x)$,
+\begin{equation}
+	\melem{y}{\op{x}}{\Psi} = \int_{-\infty}^{\infty} x\,\braket{y}{x}\braket{x}{\Psi}\,dx = \int_{-\infty}^{\infty} x\,\delta(x-y)\,\Psi(x)\,dx = y\,\Psi(y).
+\end{equation}
+So $\op{x}$ acts as a multiplication operator, $\Psi(x)$ turns into $x\,\Psi(x)$:
 \begin{equation}\label{eq:xwirkung}
 	\melem{x}{\op{x}}{\Psi} = x\,\Psi(x), \qquad \langle\op{x}\rangle = \tr(\rho\,\op{x}) = \int_{-\infty}^{\infty} x\,\abs{\Psi(x)}^2\,dx = \int_{-\infty}^{\infty} x\,p(x)\,dx.
 \end{equation}
 The second equation holds in the pure state $\rho = \ketbra{\Psi}{\Psi}$ and is the mean position of the particle. Behind the symbol $\langle\op{x}\rangle$ there lies a whole procedure: prepare, measure, write down, many times over, until the average settles.
 
-An eigenvector $\op{x}\ket{u} = \lambda\ket{u}$ would have a delta function as its wave function and would therefore be an element of the position basis. One nevertheless speaks of ``position eigenvectors'' all the time; they are simply idealised objects, not elements of $\Hil$. Physically this means that a particle cannot be prepared in the ``classical state'' $\ket{\Psi} = \ket{x}$; you would need a device of infinite precision. Real pure states are always superpositions over many positions.
+If we insert a ket of the position basis for $\ket{\Psi}$, the rule gives $\melem{x}{\op{x}}{y} = x\,\delta(x-y) = y\,\delta(x-y) = y\braket{x}{y}$, that is
+\begin{equation}\label{eq:xeigen}
+	\op{x}\ket{y} = y\ket{y}.
+\end{equation}
+Conversely, an eigenvector $\op{x}\ket{u} = \lambda\ket{u}$ would have a delta function as its wave function and would therefore be an element of the position basis. One nevertheless speaks of ``position eigenvectors'' all the time; they are simply idealised objects, not elements of $\Hil$. Physically this means that a particle cannot be prepared in the ``classical state'' $\ket{\Psi} = \ket{x}$; you would need a device of infinite precision. Real pure states are always superpositions over many positions.
 
 The \emph{momentum operator} of the particle is
 \begin{equation}
 	\eqbox{\op{p} = -i\hbar\frac{d}{dx},} \qquad \text{that is} \qquad \melem{x}{\op{p}}{\Psi} = -i\hbar\frac{d}{dx}\Psi(x).
 \end{equation}
-Why? One can put forward many heuristic arguments for this choice, but the honest answer is that nature wanted it this way. $\op{p}$ cannot be applied to every element of $L^2(\mathbb{R})$; we calculate with smooth wave functions that fall off quickly at infinity. What we can check is that the choice is admissible: $\op{p}$ is Hermitian. For such wave functions integration by parts gives
+$\op{p}$, too, is an auxiliary operator. What do the momentum detectors look like that it stands for? The answer needs the plane waves and comes in Lecture~8; there we shall see that $\tr(\rho\,\op{p})$ is the mean of a grid of momentum detectors. Here we fix $\op{p}$. Why this one? One can put forward many heuristic arguments for this choice, but the honest answer is that nature wanted it this way. $\op{p}$ cannot be applied to every element of $L^2(\mathbb{R})$; we calculate with smooth wave functions that fall off quickly at infinity. What we can check is that the choice is admissible: $\op{p}$ is Hermitian, so its expectation values are real, as the mean of real measured values must be. For such wave functions integration by parts gives
 \begin{equation}\label{eq:phermitesch}
 	\melem{\Phi}{\op{p}}{\Psi} = \int_{-\infty}^{\infty} \Phi^*(x)\Bigl(-i\hbar\frac{d\Psi}{dx}\Bigr)dx = \int_{-\infty}^{\infty} \Bigl(-i\hbar\frac{d\Phi}{dx}\Bigr)^{\!*}\Psi(x)\,dx.
 \end{equation}

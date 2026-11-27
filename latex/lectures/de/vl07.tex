@@ -2,7 +2,7 @@
 % Skript v0.3, neu gefasst am 2026-11-11 aus dem v0.2-Text (TJO). Die Positionsbasis, die in
 % v0.2 am Anfang von Vorlesung 5 stand, steht jetzt hier (Abschnitt 7.1).
 \section{Vorlesung: „Quantisierung“}
-Die Postulate der letzten Vorlesung lassen eine Lücke: Sie sagen nicht, welcher Hilbertraum, welcher Hamiltonoperator und welche Observablen zu einem gegebenen System gehören. Eine systematische Methode dafür gibt es nicht. Zu einer klassischen Beschreibung eines Systems gibt es keine wohldefinierte Abbildung, die ihr das richtige Quantensystem zuordnet.
+Die Postulate der letzten Vorlesung lassen eine Lücke: Sie sagen nicht, welcher Hilbertraum, welcher Hamiltonoperator und welche Detektoren zu einem gegebenen System gehören. Eine systematische Methode dafür gibt es nicht. Zu einer klassischen Beschreibung eines Systems gibt es keine wohldefinierte Abbildung, die ihr das richtige Quantensystem zuordnet.
 
 Der Grund ist die \emph{Dekohärenz}. Die klassische Physik ist eine gute Näherung für Quantensysteme, die mit ihrer Umgebung wechselwirken, und abgeschlossene Systeme gibt es praktisch nicht: Jedes geladene Objekt koppelt an das elektromagnetische Feld, das selbst ein Quantensystem ist. Bewegen wir ein solches Objekt hin und her, so strahlt es, und die Strahlung trägt Information mit Lichtgeschwindigkeit davon. Man möchte nun aus der klassischen Beschreibung allein das ursprüngliche Quantensystem zurückgewinnen, also die Dekohärenz umkehren. Dieses fiktive Umkehrverfahren heißt „Quantisierung“, und im Allgemeinen ist es unmöglich.
 
@@ -10,7 +10,7 @@ Der Grund ist die \emph{Dekohärenz}. Die klassische Physik ist eine gute Näher
 	Die Dekohärenz bildet verschiedene Quantensysteme auf dasselbe klassische System ab: Zwei Punkte landen auf einem. Ebenso wenig lässt sich aus dem verrauschten Bild einer Überwachungskamera ein Gesicht rekonstruieren.
 \end{greybox}
 
-Wir umgehen die Schwierigkeit durch Versuch und Irrtum. Jahrzehntelange Erfahrung hat eine Liste von Hilberträumen, Hamiltonoperatoren und Observablen ergeben, von denen wir wissen, dass sie breite Klassen von Systemen korrekt beschreiben; alle fundamentalen Wechselwirkungen außer der Gravitation sind so verstanden worden. In dieser und der nächsten Vorlesung stellen wir den wichtigsten Eintrag dieser Liste auf, das Teilchen. Denken Sie dabei nie, es gäbe ein einfaches Rezept: Wäre es so leicht, bräuchten wir keine Experimentalphysik.
+Wir umgehen die Schwierigkeit durch Versuch und Irrtum. Jahrzehntelange Erfahrung hat eine Liste von Hilberträumen, Hamiltonoperatoren und Detektoren ergeben, von denen wir wissen, dass sie breite Klassen von Systemen korrekt beschreiben; alle fundamentalen Wechselwirkungen außer der Gravitation sind so verstanden worden. In dieser und der nächsten Vorlesung stellen wir den wichtigsten Eintrag dieser Liste auf, das Teilchen. Denken Sie dabei nie, es gäbe ein einfaches Rezept: Wäre es so leicht, bräuchten wir keine Experimentalphysik.
 
 \subsection{Die Positionsbasis}
 Bisher war der Hilbertraum endlichdimensional. Für ein Teilchen auf der Geraden ist er es nicht mehr: $\Hil = L^2(\mathbb{R})$, der Raum der quadratintegrierbaren Funktionen $\Psi:\mathbb{R}\to\mathbb{C}$,
@@ -86,23 +86,53 @@ $\op{F}_{[a,b]}$ ist wirklich ein Projektor, also ein Detektor im Sinne von P3.
 \end{merksatz}
 
 \subsection{Ort, Impuls und Energie}
-Informell darf man sich $\ketbra{x}{x}\,dx$ als das Ereignis vorstellen, dass das Teilchen in einem Streifen der Breite $dx$ bei $x$ gefunden wird. Die Ortsmessung hat reelle Ergebnisse, und nach Gl.~(\ref{eq:observableA}) gehört zu ihr der hermitesche Operator
+Wie misst man, wo sich ein Teilchen befindet? Man stellt viele Ortsdetektoren nebeneinander, jeden für ein kleines Gebiet, und sieht nach, welcher anspricht. So arbeiten die Detektoren an einem Teilchenbeschleuniger wie dem LHC am CERN: Jeder von ihnen meldet „Treffer“ oder „kein Treffer“, und aus der Lage des Detektors, der anspricht, liest man den Ort ab. Wir kommen in Vorlesung~9 darauf zurück. In einer Dimension ist das Modell dafür ein Gitter von Intervallen.
+
+Wir zerlegen die Gerade in Zellen $[j\varepsilon,(j+1)\varepsilon]$, $j\in\mathbb{Z}$, deren Breite $\varepsilon>0$ die Präzision der Anordnung ist, und geben jeder Zelle einen Detektor nach Gl.~(\ref{eq:ortsdetektor}):
+\begin{equation}
+	\op{F}_j = \int_{j\varepsilon}^{(j+1)\varepsilon} \ketbra{x}{x}\,dx, \qquad \sum_{j\in\mathbb{Z}}\op{F}_j = \int_{-\infty}^{\infty} \ketbra{x}{x}\,dx = \mathbb{I}.
+\end{equation}
+Die Detektoren bilden also eine Messung im Sinn von Vorlesung~6: Bei jedem Durchgang spricht genau einer an. Spricht $\op{F}_j$ an, so notieren wir den Wert $j\varepsilon$; nach P4 geschieht das mit der Wahrscheinlichkeit $\tr(\rho\,\op{F}_j)$. Wiederholt man das an vielen frisch präparierten Teilchen, so sagt die Theorie für den Mittelwert der notierten Werte voraus:
+\begin{equation}
+	\langle x\rangle_\varepsilon = \sum_{j\in\mathbb{Z}} j\varepsilon\,\tr(\rho\,\op{F}_j) = \tr\Bigl(\rho\sum_{j\in\mathbb{Z}} j\varepsilon\,\op{F}_j\Bigr) = \tr\Bigl(\rho\sum_{j\in\mathbb{Z}}\int_{j\varepsilon}^{(j+1)\varepsilon} j\varepsilon\,\ketbra{x}{x}\,dx\Bigr).
+\end{equation}
+Der zweite Schritt ist Gl.~(\ref{eq:observableA}), hier mit abzählbar unendlich vielen Ergebnissen; wir nehmen an, dass die Summe konvergiert. In der Zelle $j$ unterscheidet sich der notierte Wert $j\varepsilon$ vom Ort $x$ um weniger als $\varepsilon$. Ersetzen wir ihn unter dem Integral durch $x$, so setzen sich die Integrale über die Zellen zu einem einzigen zusammen:
 \begin{equation}
 	\eqbox{\op{x} = \int_{-\infty}^{\infty} x\,\ketbra{x}{x}\,dx,}
 \end{equation}
-der \emph{Ortsoperator}. Er ist das erste Moment der Ortsmessung; der Hut erinnert daran, dass hier ein Operator steht und keine Zahl. Er wirkt als Multiplikationsoperator, aus $\Psi(x)$ wird $x\,\Psi(x)$:
+der \emph{Ortsoperator}. Was kostet die Ersetzung? Mit $d(x) = x - j\varepsilon$ für $j\varepsilon\leq x<(j+1)\varepsilon$ ist
+\begin{equation}
+	\tr(\rho\,\op{x}) - \langle x\rangle_\varepsilon = \tr\Bigl(\rho\int_{-\infty}^{\infty} d(x)\,\ketbra{x}{x}\,dx\Bigr), \qquad 0\leq d(x)<\varepsilon.
+\end{equation}
+Im reinen Zustand $\rho = \ketbra{\Psi}{\Psi}$ ist die rechte Seite, gerechnet wie bei P4, gleich $\int d(x)\abs{\Psi(x)}^2\,dx$, wegen $\int\abs{\Psi(x)}^2\,dx = 1$ also eine Zahl zwischen $0$ und $\varepsilon$. Ein gemischter Zustand $\rho = \sum_k r_k\ketbra{\Psi_k}{\Psi_k}$ mittelt diese Zahlen mit den Gewichten $r_k\geq 0$, $\sum_k r_k = 1$. In jedem Zustand ist deshalb
+\begin{equation}
+	0 \leq \tr(\rho\,\op{x}) - \langle x\rangle_\varepsilon < \varepsilon.
+\end{equation}
+Der Fehler ist kleiner als die Präzision der Detektoren. Für $\varepsilon\to0$ wird aus jeder Zelle ein Streifen der Breite $dx$ bei $x$, aus $\op{F}_j$ der Ausdruck $\ketbra{x}{x}\,dx$ unter dem Integral, und der Mittelwert des Gitters geht gegen $\langle\op{x}\rangle = \tr(\rho\,\op{x})$.
+
+Der Ortsoperator ist also das erste Moment der Ortsmessung; der Hut erinnert daran, dass hier ein Operator steht und keine Zahl. Er ist hermitesch, denn $x$ ist reell. Ein Detektor ist er nicht, seine Erwartungswerte sind beliebige reelle Zahlen und keine Wahrscheinlichkeiten. $\op{x}$ ist ein \emph{Hilfsoperator} und nicht direkt messbar: Gemessen wird, welcher Detektor anspricht; den Mittelwert rechnet man aus der Statistik der Antworten aus, und $\tr(\rho\,\op{x})$ ist die Formel, mit der die Theorie dieselbe Zahl vorhersagt.
+
+Wie wirkt $\op{x}$ auf einen Ket? Nach Vorlesung~4 ist ein Operator bekannt, sobald man seine Matrixelemente kennt. Es genügt also eine Vorschrift für $\melem{y}{\op{x}}{\Psi}$, für alle $y\in\mathbb{R}$ und alle $\ket{\Psi}$; das ist die Wellenfunktion des Kets $\op{x}\ket{\Psi}$ an der Stelle $y$. Mit $\braket{y}{x} = \delta(x-y)$ und $\braket{x}{\Psi} = \Psi(x)$ ist
+\begin{equation}
+	\melem{y}{\op{x}}{\Psi} = \int_{-\infty}^{\infty} x\,\braket{y}{x}\braket{x}{\Psi}\,dx = \int_{-\infty}^{\infty} x\,\delta(x-y)\,\Psi(x)\,dx = y\,\Psi(y).
+\end{equation}
+$\op{x}$ wirkt also als Multiplikationsoperator, aus $\Psi(x)$ wird $x\,\Psi(x)$:
 \begin{equation}\label{eq:xwirkung}
 	\melem{x}{\op{x}}{\Psi} = x\,\Psi(x), \qquad \langle\op{x}\rangle = \tr(\rho\,\op{x}) = \int_{-\infty}^{\infty} x\,\abs{\Psi(x)}^2\,dx = \int_{-\infty}^{\infty} x\,p(x)\,dx.
 \end{equation}
 Die zweite Gleichung gilt im reinen Zustand $\rho = \ketbra{\Psi}{\Psi}$ und ist die mittlere Position des Teilchens. Hinter dem Symbol $\langle\op{x}\rangle$ steckt ein ganzes Verfahren: präparieren, messen, notieren, viele Male, bis der Mittelwert steht.
 
-Ein Eigenvektor $\op{x}\ket{u} = \lambda\ket{u}$ hätte als Wellenfunktion eine Deltafunktion, wäre also ein Element der Positionsbasis. Von „Ortseigenvektoren“ spricht man deshalb ständig, nur sind es idealisierte Objekte und keine Elemente von $\Hil$. Physikalisch heißt das: Ein Teilchen lässt sich nicht im „klassischen Zustand“ $\ket{\Psi} = \ket{x}$ präparieren; man bräuchte ein Gerät mit unendlicher Präzision. Wirkliche reine Zustände sind immer Superpositionen über viele Orte.
+Setzt man für $\ket{\Psi}$ einen Ket der Positionsbasis ein, so gibt die Vorschrift $\melem{x}{\op{x}}{y} = x\,\delta(x-y) = y\,\delta(x-y) = y\braket{x}{y}$, also
+\begin{equation}\label{eq:xeigen}
+	\op{x}\ket{y} = y\ket{y}.
+\end{equation}
+Umgekehrt hätte ein Eigenvektor $\op{x}\ket{u} = \lambda\ket{u}$ als Wellenfunktion eine Deltafunktion, wäre also ein Element der Positionsbasis. Von „Ortseigenvektoren“ spricht man deshalb ständig, nur sind es idealisierte Objekte und keine Elemente von $\Hil$. Physikalisch heißt das: Ein Teilchen lässt sich nicht im „klassischen Zustand“ $\ket{\Psi} = \ket{x}$ präparieren; man bräuchte ein Gerät mit unendlicher Präzision. Wirkliche reine Zustände sind immer Superpositionen über viele Orte.
 
 Der \emph{Impulsoperator} des Teilchens ist
 \begin{equation}
 	\eqbox{\op{p} = -i\hbar\frac{d}{dx},} \qquad \text{das heißt} \qquad \melem{x}{\op{p}}{\Psi} = -i\hbar\frac{d}{dx}\Psi(x).
 \end{equation}
-Warum? Man kann viele heuristische Argumente für diese Wahl anführen, aber die ehrliche Antwort ist, dass die Natur es so gewollt hat. Anwenden lässt sich $\op{p}$ nicht auf jedes Element von $L^2(\mathbb{R})$; wir rechnen mit glatten Wellenfunktionen, die im Unendlichen schnell abfallen. Nachprüfen können wir, dass die Wahl zulässig ist: $\op{p}$ ist hermitesch. Für solche Wellenfunktionen gibt partielle Integration
+Auch $\op{p}$ ist ein Hilfsoperator. Wie sehen die Impulsdetektoren aus, für die er steht? Die Antwort braucht die ebenen Wellen und kommt in Vorlesung~8; dort zeigt sich, dass $\tr(\rho\,\op{p})$ der Mittelwert eines Gitters von Impulsdetektoren ist. Hier legen wir $\op{p}$ fest. Warum gerade so? Man kann viele heuristische Argumente für diese Wahl anführen, aber die ehrliche Antwort ist, dass die Natur es so gewollt hat. Anwenden lässt sich $\op{p}$ nicht auf jedes Element von $L^2(\mathbb{R})$; wir rechnen mit glatten Wellenfunktionen, die im Unendlichen schnell abfallen. Nachprüfen können wir, dass die Wahl zulässig ist: $\op{p}$ ist hermitesch, seine Erwartungswerte sind also reell, wie es der Mittelwert reeller Messwerte sein muss. Für solche Wellenfunktionen gibt partielle Integration
 \begin{equation}\label{eq:phermitesch}
 	\melem{\Phi}{\op{p}}{\Psi} = \int_{-\infty}^{\infty} \Phi^*(x)\Bigl(-i\hbar\frac{d\Psi}{dx}\Bigr)dx = \int_{-\infty}^{\infty} \Bigl(-i\hbar\frac{d\Phi}{dx}\Bigr)^{\!*}\Psi(x)\,dx.
 \end{equation}
