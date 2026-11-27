@@ -105,6 +105,10 @@ Eine \emph{Messung} (Observable, Zufallsvariable) ist eine Funktion $f\colon X \
 \end{equation}
 Er ist linear, $\mathbb{E}[\alpha f + \gamma g] = \alpha\,\mathbb{E}[f] + \gamma\,\mathbb{E}[g]$, und für eine Konstante ist $\mathbb{E}[c] = c$.
 
+\begin{übung}
+	Beim fairen Würfel sei die Messung $f$ der Gewinn: $f(1) = -1$~€, $f(2) = 0$~€, $f(3) = 1$~€, $f(4) = 2$~€, $f(5) = f(6) = 3$~€. Im Schnitt wie viel? Messwerte dürfen negativ sein, Wahrscheinlichkeiten nicht.
+\end{übung}
+
 \webdemo{c01.demo.erwartung}{Der Erwartungswert als Schwerpunkt: Die Gewichte $\pw(x)$ sind Massen an den Stellen $x$ eines Balkens, der auf einem Drehpunkt bei $c$ ruht. Verschieben Sie den Drehpunkt oder ziehen Sie an den Balken. Der Balken liegt genau dann waagerecht, wenn $c = \Ex[f]$ ist, und der Erwartungswert liegt nie außerhalb der kleinsten und größten Messwerte.}
 
 Woher kommt die Formel? Man wiederholt das Experiment $N$-mal mit derselben Präparation und erhält die Ergebnisse $x_1, \dots, x_N$. Kommt $x$ dabei $N(x)$-mal vor, so ist $h_N(x) = N(x)/N$ die \emph{relative Häufigkeit}; sie ist selbst ein Gewicht, und für den Mittelwert der Messreihe gilt exakt

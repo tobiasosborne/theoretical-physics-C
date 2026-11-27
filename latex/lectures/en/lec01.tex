@@ -105,6 +105,10 @@ A \emph{measurement} (observable, random variable) is a function $f\colon X \to 
 \end{equation}
 It is linear, $\mathbb{E}[\alpha f + \gamma g] = \alpha\,\mathbb{E}[f] + \gamma\,\mathbb{E}[g]$, and for a constant $\mathbb{E}[c] = c$.
 
+\begin{exercise}
+	For the fair die let the measurement $f$ be the winnings: $f(1) = -1$~€, $f(2) = 0$~€, $f(3) = 1$~€, $f(4) = 2$~€, $f(5) = f(6) = 3$~€. On average, how much? Measured values may be negative, probabilities may not.
+\end{exercise}
+
 \webdemo{c01.demo.erwartung}{The expectation value as a centre of mass: the weights $\pw(x)$ are masses at the places $x$ of a beam that rests on a fulcrum at $c$. Move the fulcrum or drag the bars. The beam is level exactly when $c = \Ex[f]$, and the expectation value never lies outside the smallest and largest measured values.}
 
 Where does the formula come from? One repeats the experiment $N$ times with the same preparation and obtains the outcomes $x_1, \dots, x_N$. If $x$ occurs $N(x)$ times among them, $h_N(x) = N(x)/N$ is the \emph{relative frequency}; it is itself a weight, and the mean of the series satisfies the exact identity
