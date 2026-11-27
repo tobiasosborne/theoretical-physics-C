@@ -66,6 +66,8 @@ Der Zusatz über reine Zustände ist keine weitere Annahme, sondern eine Rechnun
 \end{equation}
 Machen Sie es sich am Anfang zur Gewohnheit, bei jeder Rechnung ausdrücklich zu sagen, welches Postulat Sie gerade benutzen.
 
+Die Antwort „nein“ hat ihren eigenen Detektor, $\mathbb{I}-\op{F}$, und nach P4 die Wahrscheinlichkeit $\tr\bigl(\rho\,(\mathbb{I}-\op{F})\bigr) = 1 - \tr(\rho\,\op{F})$, wegen $\tr(\rho) = 1$. Das ist der Grund für die zweite Bedingung in P3: Auch diese Wahrscheinlichkeit darf für keinen Zustand negativ sein, und für alle $\rho$ ist das genau $\mathbb{I}-\op{F}\geq 0$. Klassisch ist es die Regel der Ja-Nein-Messungen aus Vorlesung~1: Die Wahrscheinlichkeit für „nein“ ist eins minus die für „ja“.
+
 \begin{beispiel}[Die Z-Messung am Qubit]
 Die Standardmessung auf heutigen Quantenrechnern ist die Z-Messung, benannt nach $\pauli{z} = \ketbra{0}{0} - \ketbra{1}{1}$, mit dem Detektor $\op{F} = \ketbra{0}{0} = \bigl(\begin{smallmatrix} 1 & 0 \\ 0 & 0\end{smallmatrix}\bigr)$. Beide Bedingungen sind zu prüfen: $\op{F}$ ist ein Projektor, also positiv, und getrennt davon ist $\mathbb{I}-\op{F} = \ketbra{1}{1}$ ebenfalls ein Projektor. Erst jetzt dürfen wir $\op{F}$ einen Detektor nennen. Mit dem Zustand~(\ref{eq:qubitzustand}) ist
 \begin{equation}

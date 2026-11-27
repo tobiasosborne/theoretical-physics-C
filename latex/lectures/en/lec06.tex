@@ -66,6 +66,8 @@ The addendum about pure states is not a further assumption, but a calculation wi
 \end{equation}
 Make it a habit at the start to say explicitly, in every calculation, which postulate you are using.
 
+The answer ``no'' has its own detector, $\mathbb{I}-\op{F}$, and by P4 the probability $\tr\bigl(\rho\,(\mathbb{I}-\op{F})\bigr) = 1 - \tr(\rho\,\op{F})$, because $\tr(\rho) = 1$. That is the reason for the second condition in P3: this probability, too, must not be negative for any state, and for all $\rho$ that is exactly $\mathbb{I}-\op{F}\geq 0$. Classically it is the rule of the yes-no measurements of Lecture~1: the probability of ``no'' is one minus that of ``yes''.
+
 \begin{example}[The Z measurement on a qubit]
 The standard measurement on today's quantum computers is the Z measurement, named after $\pauli{z} = \ketbra{0}{0} - \ketbra{1}{1}$, with the detector $\op{F} = \ketbra{0}{0} = \bigl(\begin{smallmatrix} 1 & 0 \\ 0 & 0\end{smallmatrix}\bigr)$. Both conditions have to be checked: $\op{F}$ is a projector, hence positive, and separately $\mathbb{I}-\op{F} = \ketbra{1}{1}$ is a projector as well. Only now may we call $\op{F}$ a detector. With the state~(\ref{eq:qubitzustand}),
 \begin{equation}
