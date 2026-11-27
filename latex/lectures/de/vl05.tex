@@ -17,7 +17,11 @@ Die Zahl hängt nicht von der Orthonormalbasis ab: Schiebt man die Vollständigk
 \begin{equation}
 	\tr_2(\op{A}\op{B}) = \sum_{x,y} \melem{y}{\op{A}}{x}\melem{x}{\op{B}}{y} = \tr_1(\op{B}\op{A}),
 \end{equation}
-mit Orthonormalbasen $\{\ket{x}\}$ von $\Hil_1$ und $\{\ket{y}\}$ von $\Hil_2$; der Index an der Spur sagt, in welchem Raum sie genommen wird. Unter der Spur darf man also den letzten Faktor nach vorn holen; beliebiges Vertauschen ist nicht erlaubt. Den wichtigsten Fall liefern Ket und Bra als Abbildungen $\ket{\Psi}\colon\mathbb{C}\to\Hil$ und $\bra{\Phi}\colon\Hil\to\mathbb{C}$ aus Vorlesung~4. Mit der Basis $\{1\}$ von $\mathbb{C}$ ist die Spur der Multiplikation mit einer Zahl diese Zahl, also
+mit Orthonormalbasen $\{\ket{x}\}$ von $\Hil_1$ und $\{\ket{y}\}$ von $\Hil_2$; der Index an der Spur sagt, in welchem Raum sie genommen wird. Unter der Spur darf man also den letzten Faktor nach vorn holen; beliebiges Vertauschen ist nicht erlaubt. Die beiden Seiten können sehr verschieden aussehen: Ist $\op{A} = (a_1, \dots, a_n)$ eine Zeile, also eine Abbildung $\mathbb{C}^n \to \mathbb{C}$, und $\op{B}$ eine Spalte mit den Einträgen $b_1, \dots, b_n$, so ist $\op{A}\op{B}$ eine Zahl und $\op{B}\op{A}$ eine $n\times n$-Matrix, und doch ist
+\begin{equation*}
+	\tr_2(\op{A}\op{B}) = \sum_{j=1}^{n} a_j b_j = \tr_1\begin{pmatrix} b_1 a_1 & \cdots & b_1 a_n \\ \vdots & & \vdots \\ b_n a_1 & \cdots & b_n a_n \end{pmatrix} = \tr_1(\op{B}\op{A}).
+\end{equation*}
+Den wichtigsten Fall liefern Ket und Bra als Abbildungen $\ket{\Psi}\colon\mathbb{C}\to\Hil$ und $\bra{\Phi}\colon\Hil\to\mathbb{C}$ aus Vorlesung~4. Mit der Basis $\{1\}$ von $\mathbb{C}$ ist die Spur der Multiplikation mit einer Zahl diese Zahl, also
 \begin{equation}
 	\tr\bigl(\ketbra{\Psi}{\Phi}\bigr) = \braket{\Phi}{\Psi}.
 \end{equation}

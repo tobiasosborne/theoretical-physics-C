@@ -17,7 +17,11 @@ The number does not depend on the orthonormal basis: inserting the completeness 
 \begin{equation}
 	\tr_2(\op{A}\op{B}) = \sum_{x,y} \melem{y}{\op{A}}{x}\melem{x}{\op{B}}{y} = \tr_1(\op{B}\op{A}),
 \end{equation}
-with orthonormal bases $\{\ket{x}\}$ of $\Hil_1$ and $\{\ket{y}\}$ of $\Hil_2$; the index on the trace says in which space it is taken. So under the trace one may bring the last factor to the front; exchanging factors arbitrarily is not allowed. The most important case comes from the ket and the bra as maps $\ket{\Psi}\colon\mathbb{C}\to\Hil$ and $\bra{\Phi}\colon\Hil\to\mathbb{C}$ of Lecture~4. With the basis $\{1\}$ of $\mathbb{C}$ the trace of multiplication by a number is that number, so
+with orthonormal bases $\{\ket{x}\}$ of $\Hil_1$ and $\{\ket{y}\}$ of $\Hil_2$; the index on the trace says in which space it is taken. So under the trace one may bring the last factor to the front; exchanging factors arbitrarily is not allowed. The two sides can look very different: if $\op{A} = (a_1, \dots, a_n)$ is a row, that is a map $\mathbb{C}^n \to \mathbb{C}$, and $\op{B}$ a column with the entries $b_1, \dots, b_n$, then $\op{A}\op{B}$ is a number and $\op{B}\op{A}$ an $n\times n$ matrix, and yet
+\begin{equation*}
+	\tr_2(\op{A}\op{B}) = \sum_{j=1}^{n} a_j b_j = \tr_1\begin{pmatrix} b_1 a_1 & \cdots & b_1 a_n \\ \vdots & & \vdots \\ b_n a_1 & \cdots & b_n a_n \end{pmatrix} = \tr_1(\op{B}\op{A}).
+\end{equation*}
+The most important case comes from the ket and the bra as maps $\ket{\Psi}\colon\mathbb{C}\to\Hil$ and $\bra{\Phi}\colon\Hil\to\mathbb{C}$ of Lecture~4. With the basis $\{1\}$ of $\mathbb{C}$ the trace of multiplication by a number is that number, so
 \begin{equation}
 	\tr\bigl(\ketbra{\Psi}{\Phi}\bigr) = \braket{\Phi}{\Psi}.
 \end{equation}
