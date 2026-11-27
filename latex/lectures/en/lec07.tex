@@ -43,11 +43,11 @@ The function $\Psi$ is thus the list of coefficients of $\ket{\Psi}$ in the posi
 \subsection{A Particle in One Dimension}
 The most important system that quantum mechanics describes successfully is the particle in one dimension. As always we dutifully work through the postulates. P0 stays as it is; to be determined for the particle are the Hilbert space (P1), the states (P2), the detectors (P3), their response frequencies (P4) and the Hamiltonian (P5).
 
-\emph{P1 and P2.} The Hilbert space is $\Hil = L^2(\mathbb{R})$. For the time being we calculate only with pure states $\rho = \ketbra{\Psi}{\Psi}$; every density operator is a mixture of pure states, and for mixtures one averages the probabilities obtained in this way. Why do we not describe the particle straight away by a probability density $p\geq0$ with $\int p\,dx = 1$? The densities do not form a vector space: for two densities $p$ and $q$, $\alpha p + \beta q$ with $\alpha,\beta>0$ is again non-negative, but with $\alpha>0$, $\beta<0$ in general it is not, because where $p = 0$ and $q > 0$ the sum is negative. Moreover, many wave functions belong to one density: $\Psi = \sqrt{p}$ and $\Psi = \sqrt{p}\,e^{i\theta(x)}$ with an arbitrary real function $\theta$ both give $\abs{\Psi}^2 = p$, and at P4 we shall see that $\abs{\Psi}^2$ is the density of the position measurement. So the wave function carries more than the density.
+\emph{P1 and P2.} The Hilbert space is $\Hil = L^2(\mathbb{R})$. For the time being we calculate only with pure states $\rho = \ketbra{\Psi}{\Psi}$; every density operator is a mixture of pure states, and for mixtures one averages the probabilities obtained in this way. Only normalised wave functions are allowed, $\braket{\Psi}{\Psi} = 1$. Why do we not describe the particle straight away by a probability density $p\geq0$ with $\int p\,dx = 1$? P1 demands a vector space, and the densities do not form one: for two densities $p$ and $q$, $\alpha p + \beta q$ with $\alpha,\beta>0$ is again non-negative, but with $\alpha>0$, $\beta<0$ in general it is not, because where $p = 0$ and $q > 0$ the sum is negative. Moreover, many wave functions belong to one density: $\Psi = \sqrt{p}$ and $\Psi = \sqrt{p}\,e^{i\theta(x)}$ with an arbitrary real function $\theta$ both give $\abs{\Psi}^2 = p$, and at P4 we shall see that $\abs{\Psi}^2$ is the density of the position measurement. So the wave function carries more than the density.
 
 \webdemo{c03.demo.komplex}{A wave function assigns a complex number to every position $x$. Drawn as a curve it therefore needs three dimensions: the $x$ axis and, perpendicular to it, the complex plane. Shown is $f(x) = m(x)\,e^{ikx}$ with an envelope $m(x)$. Change $k$: the curve winds more tightly around the axis, its distance $\abs{f(x)} = m(x)$ from the axis stays. The two buttons show the real part and the imaginary part on their own.}
 
-Only normalised wave functions are allowed, $\braket{\Psi}{\Psi} = 1$. So far the wave function is therefore nothing but notation; it acquires meaning only through measurements.
+So far the wave function is nothing but notation; it acquires meaning only through measurements.
 
 \webdemo{c03.demo.partialintegrale}{Which functions are square-integrable? Plotted is $\int_{-X}^{X}\abs{f(x)}^2\,dx$ against $X$, for the Gaussian and for $f(x) = (1+\abs{x})^{-s}$. Let $X$ grow and change $s$: for $s > \tfrac12$ the integral stays bounded, for $s \leq \tfrac12$ it grows beyond every bound. Only in the first case can $f$ be normalised and is admissible as a wave function.}
 
@@ -94,9 +94,9 @@ $\op{F}_{[a,b]}$ really is a projector, and hence a detector in the sense of P3.
 \end{merksatz}
 
 \subsection{Position, Momentum and Energy}
-How does one measure where a particle is? One places many position detectors side by side, each for a small region, and looks to see which one responds. This is how the detectors at a particle accelerator such as the LHC at CERN work: each of them reports ``hit'' or ``no hit'', and the position is read off from where the responding detector sits. We return to this in Lecture~9. In one dimension the model for it is a grid of intervals.
+How does one measure where a particle is? One places many position detectors side by side, each for a small region, and looks to see which one responds. The detectors at a particle accelerator such as the LHC at CERN are a picture of this: each of them reports ``hit'' or ``no hit'', and the position is read off from where the responding detector sits. We return to this in Lecture~9. In one dimension the model for it is a grid of intervals.
 
-We divide the line into cells $[j\varepsilon,(j+1)\varepsilon]$, $j\in\mathbb{Z}$, whose width $\varepsilon>0$ is the precision of the arrangement, and give each cell a detector according to Eq.~(\ref{eq:ortsdetektor}):
+We divide the line into cells $[j\varepsilon,(j+1)\varepsilon)$, $j\in\mathbb{Z}$, whose width $\varepsilon>0$ is the precision of the arrangement, and give each cell a detector according to Eq.~(\ref{eq:ortsdetektor}):
 \begin{equation}
 	\op{F}_j = \int_{j\varepsilon}^{(j+1)\varepsilon} \ketbra{x}{x}\,dx, \qquad \sum_{j\in\mathbb{Z}}\op{F}_j = \int_{-\infty}^{\infty} \ketbra{x}{x}\,dx = \mathbb{I}.
 \end{equation}
@@ -104,7 +104,7 @@ The detectors therefore form a measurement in the sense of Lecture~6: in each ru
 \begin{equation}
 	\langle x\rangle_\varepsilon = \sum_{j\in\mathbb{Z}} j\varepsilon\,\tr(\rho\,\op{F}_j) = \tr\Bigl(\rho\sum_{j\in\mathbb{Z}} j\varepsilon\,\op{F}_j\Bigr) = \tr\Bigl(\rho\sum_{j\in\mathbb{Z}}\int_{j\varepsilon}^{(j+1)\varepsilon} j\varepsilon\,\ketbra{x}{x}\,dx\Bigr).
 \end{equation}
-The second step is Eq.~(\ref{eq:observableA}), here with countably infinitely many outcomes; we assume that the sum converges. In cell $j$ the recorded value $j\varepsilon$ differs from the position $x$ by less than $\varepsilon$. If we replace it by $x$ under the integral, the integrals over the cells join into a single one:
+The second step is Eq.~(\ref{eq:observableA}), here with countably infinitely many outcomes; we assume that the sum converges absolutely; in a pure state this means that $\int\abs{x}\,\abs{\Psi(x)}^2\,dx$ is finite. In cell $j$ the recorded value $j\varepsilon$ differs from the position $x$ by less than $\varepsilon$. If we replace it by $x$ under the integral, the integrals over the cells join into a single one:
 \begin{equation}
 	\eqbox{\op{x} = \int_{-\infty}^{\infty} x\,\ketbra{x}{x}\,dx,}
 \end{equation}
@@ -112,7 +112,7 @@ the \emph{position operator}. What does the replacement cost? With $d(x) = x - j
 \begin{equation}
 	\tr(\rho\,\op{x}) - \langle x\rangle_\varepsilon = \tr\Bigl(\rho\int_{-\infty}^{\infty} d(x)\,\ketbra{x}{x}\,dx\Bigr), \qquad 0\leq d(x)<\varepsilon.
 \end{equation}
-In the pure state $\rho = \ketbra{\Psi}{\Psi}$ the right-hand side, computed as for P4, equals $\int d(x)\abs{\Psi(x)}^2\,dx$, and because $\int\abs{\Psi(x)}^2\,dx = 1$ it is a number between $0$ and $\varepsilon$. A mixed state $\rho = \sum_k r_k\ketbra{\Psi_k}{\Psi_k}$ averages these numbers with the weights $r_k\geq 0$, $\sum_k r_k = 1$. In every state, therefore,
+In the pure state $\rho = \ketbra{\Psi}{\Psi}$ the right-hand side, computed as for P4, equals $\int d(x)\abs{\Psi(x)}^2\,dx$, and because $\int\abs{\Psi(x)}^2\,dx = 1$ it is a number between $0$ and $\varepsilon$. A mixed state $\rho = \sum_k r_k\ketbra{\Psi_k}{\Psi_k}$ averages these numbers with the weights $r_k\geq 0$, $\sum_k r_k = 1$. In every state for which the sum converges absolutely, therefore,
 \begin{equation}
 	0 \leq \tr(\rho\,\op{x}) - \langle x\rangle_\varepsilon < \varepsilon.
 \end{equation}
@@ -120,7 +120,7 @@ The error is smaller than the precision of the detectors. As $\varepsilon\to0$ e
 
 The position operator is thus the first moment of the position measurement; the hat is there to remind us that this is an operator and not a number. It is Hermitian, because $x$ is real. It is not a detector: its expectation values are arbitrary real numbers, not probabilities. $\op{x}$ is an \emph{auxiliary operator} and not directly measurable: what is measured is which detector responds; the mean is computed from the statistics of the responses, and $\tr(\rho\,\op{x})$ is the formula by which the theory predicts the same number.
 
-How does $\op{x}$ act on a ket? By Lecture~4 an operator is known once its matrix elements are known. So a rule for $\melem{y}{\op{x}}{\Psi}$, for all $y\in\mathbb{R}$ and all $\ket{\Psi}$, is enough; it is the wave function of the ket $\op{x}\ket{\Psi}$ at the point $y$. With $\braket{y}{x} = \delta(x-y)$ and $\braket{x}{\Psi} = \Psi(x)$,
+How does $\op{x}$ act on a ket? As in Lecture~4 a rule is enough, here one for $\melem{y}{\op{x}}{\Psi}$, for all $y\in\mathbb{R}$ and all $\ket{\Psi}$: it is the wave function of the ket $\op{x}\ket{\Psi}$ at the point $y$. With $\braket{y}{x} = \delta(x-y)$ and $\braket{x}{\Psi} = \Psi(x)$,
 \begin{equation}
 	\melem{y}{\op{x}}{\Psi} = \int_{-\infty}^{\infty} x\,\braket{y}{x}\braket{x}{\Psi}\,dx = \int_{-\infty}^{\infty} x\,\delta(x-y)\,\Psi(x)\,dx = y\,\Psi(y).
 \end{equation}
@@ -140,7 +140,7 @@ The \emph{momentum operator} of the particle is
 \begin{equation}
 	\eqbox{\op{p} = -i\hbar\frac{d}{dx},} \qquad \text{that is} \qquad \melem{x}{\op{p}}{\Psi} = -i\hbar\frac{d}{dx}\Psi(x).
 \end{equation}
-$\op{p}$, too, is an auxiliary operator. What do the momentum detectors look like that it stands for? The answer needs the plane waves and comes in Lecture~8; there we shall see that $\tr(\rho\,\op{p})$ is the mean of a grid of momentum detectors. Here we fix $\op{p}$. Why this one? One can put forward many heuristic arguments for this choice, but the honest answer is that nature wanted it this way. $\op{p}$ cannot be applied to every element of $L^2(\mathbb{R})$; we calculate with smooth wave functions that fall off quickly at infinity. What we can check is that the choice is admissible: $\op{p}$ is Hermitian, so its expectation values are real, as the mean of real measured values must be. For such wave functions integration by parts gives
+$\op{p}$, too, is an auxiliary operator. What do the momentum detectors look like that it stands for? The answer needs the plane waves and comes in Lecture~8; there we shall see that $\tr(\rho\,\op{p})$ is the mean of a grid of momentum detectors in the limit of small cells. Here we fix $\op{p}$. Why this one? One can put forward many heuristic arguments for this choice, but the honest answer is that nature wanted it this way. $\op{p}$ cannot be applied to every element of $L^2(\mathbb{R})$; we calculate with smooth wave functions that fall off quickly at infinity. What we can check is that the choice is admissible: $\op{p}$ is Hermitian, so its expectation values are real, as the mean of real measured values must be. For such wave functions integration by parts gives
 \begin{equation}\label{eq:phermitesch}
 	\melem{\Phi}{\op{p}}{\Psi} = \int_{-\infty}^{\infty} \Phi^*(x)\Bigl(-i\hbar\frac{d\Psi}{dx}\Bigr)dx = \int_{-\infty}^{\infty} \Bigl(-i\hbar\frac{d\Phi}{dx}\Bigr)^{\!*}\Psi(x)\,dx.
 \end{equation}

@@ -16,7 +16,7 @@ für alle $\alpha\in\mathbb{C}$ und alle $\ket{\phi},\ket{\psi}\in\Hil$.
 
 In dieser Vorlesung ist $\Hil$ endlichdimensional: Es hat eine Basis mit endlicher Indexmenge, wie $\mathbb{C}^n$ mit $\vb{v}\adj\vb{w}$. Mit einer Basis ist ein Operator nichts anderes als eine $n\times n$-Matrix; die Regeln für Matrix mal Spalte sind genau die beiden Bedingungen. Wenn Sie das Wort ,,Operator`` hören, denken Sie an eine Tabelle. Ein Produkt wird von rechts nach links ausgeführt: $\op{A}\op{B}$ heißt erst $\op{B}$, dann $\op{A}$.
 
-Das erste Beispiel ist die Zeitentwicklung. Wird ein System zur Zeit $t = 0$ im reinen Zustand mit dem Vektor $\ket{\psi}$ präpariert, so ist es zu einer späteren Zeit $t$ im reinen Zustand mit dem Vektor $\op{U}_t\ket{\psi}$; der \emph{Zeitentwicklungsoperator} $\op{U}_t$ ist eine Matrix, die die Spalte $\ket{\psi}$ in eine neue Spalte überführt. Welche Matrix das ist, legt das Postulat P5 in Vorlesung~6 fest.
+Das erste Beispiel ist die Zeitentwicklung. Wird ein abgeschlossenes System zur Zeit $t = 0$ im reinen Zustand mit dem Vektor $\ket{\psi}$ präpariert, so beschreibt zur späteren Zeit $t$ der Vektor $\op{U}_t\ket{\psi}$ seinen Zustand; der \emph{Zeitentwicklungsoperator} $\op{U}_t$ ist eine Matrix, die die Spalte $\ket{\psi}$ in eine neue Spalte überführt. Welche Matrix das ist, legt das Postulat P5 in Vorlesung~6 fest.
 
 Trivial, aber sehr nützlich sind der \emph{Einsoperator} $\mathbb{I}$ mit $\mathbb{I}\ket{\psi} = \ket{\psi}$ und der \emph{Nulloperator} $\widehat{0}$ mit $\widehat{0}\,\ket{\psi} = 0$ für alle $\ket{\psi}\in\Hil$; im endlichdimensionalen Fall sind das die Einheitsmatrix und die Matrix mit lauter Nullen. Einer hingeschriebenen Null sieht man nicht an, was gemeint ist. Wir vereinbaren deshalb:
 
@@ -58,7 +58,7 @@ Mit $\mathbb{I}$ und $\op{A}\adj$ allein definieren wir sechs wichtige Klassen. 
 	\item \emph{unitär}, wenn $\op{A}\adj\op{A} = \op{A}\op{A}\adj = \mathbb{I}$, und
 	\item \emph{normal}, wenn $\op{A}\adj\op{A} = \op{A}\op{A}\adj$.
 \end{enumerate}
-Drei der Klassen haben in der Quantenmechanik eine feste Aufgabe, die die Postulate P2 bis P5 in Vorlesung~6 festlegen. Die positiven Operatoren beschreiben, mit einer Normierung, die Präparationen (P2). Ein Detektor, der mit ,,ja`` oder ,,nein`` anspricht, ist gegeben durch einen positiven Operator $\op{F}$, für den auch $\mathbb{I}-\op{F}$ positiv ist, im idealen Fall durch einen Projektor (P3 und P4). Die unitären Operatoren beschreiben die Dynamik (P5). Die hermiteschen Operatoren gehören zu keinem Postulat; in Vorlesung~6 fassen sie die Erwartungswerte einer Messung mit reellen Ergebnissen zusammen.
+Drei der Klassen haben in der Quantenmechanik eine feste Aufgabe, die die Postulate P2 bis P5 in Vorlesung~6 festlegen. Die positiven Operatoren beschreiben, mit einer Normierung, die Präparationen (P2). Ein Detektor, der mit ,,ja`` oder ,,nein`` anspricht, ist gegeben durch einen positiven Operator $\op{F}$, für den auch $\mathbb{I}-\op{F}$ positiv ist, im idealen Fall durch einen Projektor (P3 und P4). Die unitären Operatoren beschreiben die Dynamik (P5). Die hermiteschen Operatoren beschreiben weder eine Präparation noch einen Detektor. In Vorlesung~6 treten sie zweimal auf: als Hamiltonoperator in P5, und sie fassen die Erwartungswerte einer Messung mit reellen Ergebnissen zusammen.
 
 Hermitesche Operatoren heißen oft auch selbstadjungiert; in endlicher Dimension ist das dasselbe. Für Operatoren, die nur auf einem Teil des Raumes definiert sind, muss man symmetrisch und selbstadjungiert unterscheiden; das behandelt der Webkurs, ebenso die Isometrien in unendlich vielen Dimensionen, die nicht unitär sind.
 
@@ -74,7 +74,7 @@ Sei $\{\ket{\phi_x}\}_{x\in X}$ eine Basis von $\Hil$ mit endlicher Indexmenge. 
 	[\op{A}]_{xy} = \braket{\phi_x}{\op{A}\phi_y}, \qquad
 	\op{A}\ket{\Psi} = \sum_{x,y\in X}\ket{\phi_x}\,[\op{A}]_{xy}\,\braket{\phi_y}{\Psi};
 \end{equation}
-dabei sagt $y$, welcher Basisvektor hineingeht (die Spalte), und $x$, welche Komponente herauskommt (die Zeile). Die zweite Gleichung folgt, wenn man die Entwicklung nach der Basis zweimal einsetzt; über $x$ und $y$ wird unabhängig summiert. Darin kommt keine Matrix vor, nur Basisvektoren und Zahlen: Ein Operator ist bekannt, sobald man seine Matrixelemente kennt. In endlicher Dimension kann man sie in eine Tabelle schreiben; allgemein genügt ein \emph{Rezept}, das zu jedem Paar $x, y$ die Zahl $[\op{A}]_{xy}$ angibt, und in unendlicher Dimension braucht man ein solches Rezept. Auf $\mathbb{C}^n$ mit der kanonischen Basis und $X = \{1, \dots, n\}$ ist zum Beispiel $[\op{M}]_{xy} = x$ für $x = y$ und $[\op{M}]_{xy} = 0$ sonst ein Rezept; es gibt die Diagonalmatrix mit den Einträgen $1, 2, \dots, n$. Nach demselben Muster legen wir in Vorlesung~7 den Ortsoperator fest. Ein einzelner Vektor genügt dagegen nicht: Mit $\ket{\phi} = \ket{\phi_1}$ ist $\braket{\phi}{\op{M}\phi} = 1$, dieselbe Zahl wie für $\mathbb{I}$, und daraus lässt sich $\op{M}$ nicht ablesen. Auch der adjungierte Operator lässt sich ablesen, $[\op{A}\adj]_{xy} = [\op{A}]_{yx}^*$: Für Matrixelemente in einer Orthonormalbasis gilt ,,transponieren und konjugieren`` bei jedem Skalarprodukt.
+dabei sagt $y$, welcher Basisvektor hineingeht (die Spalte), und $x$, welche Komponente herauskommt (die Zeile). Die zweite Gleichung folgt, wenn man die Entwicklung nach der Basis zweimal einsetzt; über $x$ und $y$ wird unabhängig summiert. Darin kommt keine Matrix vor, nur Basisvektoren und Zahlen: Ein Operator ist bekannt, sobald man seine Matrixelemente kennt. In endlicher Dimension kann man sie in eine Tabelle schreiben; allgemein genügt ein \emph{Rezept}, das zu jedem Paar $x, y$ die Zahl $[\op{A}]_{xy}$ angibt, und in unendlicher Dimension braucht man ein solches Rezept. Auf $\mathbb{C}^n$ mit der kanonischen Basis und $X = \{1, \dots, n\}$ ist zum Beispiel $[\op{M}]_{xy} = x$ für $x = y$ und $[\op{M}]_{xy} = 0$ sonst ein Rezept; es gibt die Diagonalmatrix mit den Einträgen $1, 2, \dots, n$. Nach demselben Muster legen wir in Vorlesung~7 den Impulsoperator fest und berechnen die Wirkung des Ortsoperators. Ein einzelner Vektor genügt dagegen nicht: Mit $\ket{\phi} = \ket{\phi_1}$ ist $\braket{\phi}{\op{M}\phi} = 1$, dieselbe Zahl wie für $\mathbb{I}$, und daraus lässt sich $\op{M}$ nicht ablesen. Auch der adjungierte Operator lässt sich ablesen, $[\op{A}\adj]_{xy} = [\op{A}]_{yx}^*$: Für Matrixelemente in einer Orthonormalbasis gilt ,,transponieren und konjugieren`` bei jedem Skalarprodukt.
 
 \begin{übung}
 Sei $\Hil = \mathbb{C}^n$ mit $\vb{v}\adj\vb{w}$ und der kanonischen Basis. Rechnen Sie nach, dass die Zeile $\bra{\phi_x}$ mal die Matrix von $\op{A}$ mal die Spalte $\ket{\phi_y}$ den Eintrag in Zeile $x$ und Spalte $y$ ergibt.
@@ -101,12 +101,12 @@ Prüfen Sie sie, indem Sie beide Seiten auf einen beliebigen Vektor anwenden. Di
 \begin{beispiel}
 	Sei $\Hil = \mathbb{C}^2$ mit $\vb{v}\adj\vb{w}$, und seien
 	\begin{equation*}
-		\op{M} = \begin{pmatrix} 1 & 3+i \\ 3-i & 2 \end{pmatrix}, \qquad
+		\op{K} = \begin{pmatrix} 1 & 3+i \\ 3-i & 2 \end{pmatrix}, \qquad
 		\op{P} = \frac12\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}, \qquad
 		\pauli{y} = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \qquad
 		\op{U} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}.
 	\end{equation*}
-	Transponieren vertauscht bei $\op{M}$ die Einträge $3+i$ und $3-i$, Konjugieren macht das rückgängig; $\op{M}$ ist hermitesch. $\op{P}$ ist ein Projektor; rechnen Sie $\op{P}^2 = \op{P}$ nach. Die Pauli-Matrix $\pauli{y}$ und die Hadamard-Matrix $\op{U}$ sind hermitesch, und ihr Quadrat ist $\mathbb{I}$; also sind beide unitär.
+	Transponieren vertauscht bei $\op{K}$ die Einträge $3+i$ und $3-i$, Konjugieren macht das rückgängig; $\op{K}$ ist hermitesch. $\op{P}$ ist ein Projektor; rechnen Sie $\op{P}^2 = \op{P}$ nach. Die Pauli-Matrix $\pauli{y}$ und die Hadamard-Matrix $\op{U}$ sind hermitesch, und ihr Quadrat ist $\mathbb{I}$; also sind beide unitär.
 
 	Die Definition von ,,isometrisch`` gilt ebenso für eine lineare Abbildung $\op{V}\colon\Hil_1\to\Hil_2$ zwischen zwei Hilberträumen, mit dem Adjungierten $\op{V}\adj\colon\Hil_2\to\Hil_1$ wie beim Ket: $\op{V}\adj\op{V}$ ist der Einsoperator auf $\Hil_1$. Ein Beispiel von $\mathbb{C}^2$ nach $\mathbb{C}^3$ ist
 	\begin{equation*}

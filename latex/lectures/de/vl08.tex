@@ -14,7 +14,7 @@ Wie rechnet man das aus? Der Hamiltonoperator wirkt jetzt auf einem unendlichdim
 \begin{equation}
 	\frac{\partial}{\partial t}\ket{\Psi(t)} = \frac{\partial}{\partial t}\,e^{-\frac{it}{\hbar}\op{H}}\ket{\Psi} = -\frac{i}{\hbar}\op{H}\,e^{-\frac{it}{\hbar}\op{H}}\ket{\Psi} = -\frac{i}{\hbar}\op{H}\ket{\Psi(t)}.
 \end{equation}
-So darf man rechnen, weil man die Potenzreihe der Exponentialfunktion gliedweise ableitet: $\op{H}$ vertauscht mit jeder seiner Potenzen, und der Faktor $-i\op{H}/\hbar$ lässt sich wie bei einer Zahl nach vorn ziehen. Umgestellt steht da
+So darf man rechnen, weil man die Potenzreihe der Exponentialfunktion gliedweise ableitet: $\op{H}$ vertauscht mit jeder seiner Potenzen, und der Faktor $-i\op{H}/\hbar$ lässt sich wie bei einer Zahl nach vorn ziehen. In endlicher Dimension haben wir dieselbe Ableitung in Vorlesung~5 an der Diagonalform nachgerechnet. Umgestellt steht da
 \begin{equation}\label{eq:schrallg}
 	\eqbox{i\hbar\frac{\partial}{\partial t}\ket{\Psi(t)} = \op{H}\ket{\Psi(t)},}
 \end{equation}
@@ -101,7 +101,7 @@ Die ebene Welle ist ein „Eigenvektor“ von $\op{p}$ zum Eigenwert $p = \hbar 
 \begin{equation}\label{eq:ebenewelle}
 	\braket{x}{\Psi_p} = \frac{1}{\sqrt{2\pi\hbar}}\,e^{\frac{i}{\hbar}px}, \qquad \op{p}\ket{\Psi_p} = p\ket{\Psi_p}, \qquad \braket{\Psi_p}{\Psi_{p'}} = \delta(p-p').
 \end{equation}
-Die zweite Gleichung ist das Gegenstück zu $\op{x}\ket{y} = y\ket{y}$, Gl.~(\ref{eq:xeigen}). Der Vorfaktor ist so gewählt, dass die dritte Gleichung gilt: $\braket{\Psi_p}{\Psi_{p'}} = \frac{1}{2\pi\hbar}\int e^{\frac{i}{\hbar}(p'-p)x}\,dx$, und das ist Gl.~(\ref{eq:deltafourier}) mit der Integrationsvariablen $x/\hbar$. Wie $\ket{x}$ ist $\ket{\Psi_p}$ kein Element von $\Hil$. Die Kets $\ket{\Psi_p}$ spielen für $\op{p}$ genau die Rolle, die die $\ket{x}$ für $\op{x}$ spielen: Sie bilden die \emph{Impulsbasis}.
+Die zweite Gleichung ist das Gegenstück zu $\op{x}\ket{y} = y\ket{y}$, Gl.~(\ref{eq:xeigen}). Der Vorfaktor ist so gewählt, dass die dritte Gleichung gilt: $\braket{\Psi_p}{\Psi_{p'}} = \frac{1}{2\pi\hbar}\int e^{\frac{i}{\hbar}(p'-p)x}\,dx$, und das ist Gl.~(\ref{eq:deltafourier}) mit der Integrationsvariablen $x/\hbar$. Wie $\ket{x}$ ist $\ket{\Psi_p}$ kein Element von $\Hil$. Die Kets $\ket{\Psi_p}$ spielen für $\op{p}$ genau die Rolle, die die $\ket{x}$ für $\op{x}$ spielen: Sie bilden die \emph{Impulsbasis}, mit $\int_{-\infty}^{\infty}\ketbra{\Psi_p}{\Psi_p}\,dp = \mathbb{I}$ wie $\int_{-\infty}^{\infty}\ketbra{x}{x}\,dx = \mathbb{I}$: Zwischen $\bra{x}$ und $\ket{y}$ gibt die linke Seite nach Gl.~(\ref{eq:deltafourier}) $\delta(x-y) = \braket{x}{y}$.
 
 \begin{intuition}
 	Denken Sie an einen gewöhnlichen Vektor, zerlegt nach zwei verschiedenen Basen: derselbe Vektor, zwei völlig verschiedene Zahlenlisten. Genauso hier. Die Koeffizienten von $\ket{\Psi}$ heißen in der Positionsbasis \emph{Wellenfunktion}, in der Basis der ebenen Wellen \emph{Impulswellenfunktion}.
@@ -142,7 +142,7 @@ Ein Impulsdetektor ist gebaut wie ein Ortsdetektor, nur mit den Kets der Impulsb
 	$\abs{\Phi(p,t)}^2$ ist die Wahrscheinlichkeitsdichte der Impulsmessung, so wie $\abs{\Psi(x,t)}^2$ die der Ortsmessung ist.
 \end{merksatz}
 Die Impulsmessung ist wie die Ortsmessung in Vorlesung~7 ein Gitter solcher Detektoren, jetzt auf der Impulsachse: Man zerlegt sie in kleine Zellen, präpariert, sieht nach, welcher Detektor anspricht, notiert den Impuls der Zelle und wiederholt das viele Male an frisch präparierten Teilchen. Mit derselben Rechnung wie dort geht der Mittelwert für kleine Zellen gegen das erste Moment der Dichte $\abs{\Phi(p,t)}^2$, also gegen $\int p\,\abs{\Phi(p,t)}^2\,dp$.
-Dieselben Momente lassen sich auch aus der Ortswellenfunktion berechnen, mit dem Impulsoperator:
+Die Momente der Dichte $\abs{\Phi(p,t)}^2$ lassen sich auch aus der Ortswellenfunktion berechnen, mit dem Impulsoperator:
 \begin{equation}\label{eq:pmomenteort}
 	\begin{split}
 		\langle\op{p}\rangle &= \int_{-\infty}^{\infty} \Psi^*(x,t)\Bigl(-i\hbar\frac{\partial}{\partial x}\Bigr)\Psi(x,t)\,dx, \\
@@ -160,7 +160,7 @@ Genauso erhält man
 \begin{equation}\label{eq:pmomente}
 	\langle\op{p}^2\rangle = \int_{-\infty}^{\infty} p^2\,\abs{\Phi(p,t)}^2\,dp.
 \end{equation}
-Das sind die Formeln für die Momente einer Wahrscheinlichkeitsdichte, so wie $\langle\op{x}\rangle = \int x\,\abs{\Psi(x,t)}^2\,dx$ im Ortsraum. Der Mittelwert des Gitters von Impulsdetektoren ist also $\langle\op{p}\rangle = \tr(\rho\,\op{p})$; in diesem Sinn steht der Hilfsoperator $\op{p}$ aus Vorlesung~7 für die Impulsmessung.
+Das sind die Formeln für die Momente einer Wahrscheinlichkeitsdichte, so wie $\langle\op{x}\rangle = \int x\,\abs{\Psi(x,t)}^2\,dx$ im Ortsraum. Für kleine Zellen geht der Mittelwert des Gitters von Impulsdetektoren also gegen $\langle\op{p}\rangle = \tr(\rho\,\op{p})$; in diesem Sinn steht der Hilfsoperator $\op{p}$ aus Vorlesung~7 für die Impulsmessung.
 Vergleichen Sie den Aufwand: erst ableiten, mit $\Psi^*$ multiplizieren und über $x$ integrieren, oder nur $\abs{\Phi(p,t)}^2$ mit dem Gewicht $p$ integrieren. Nach Gl.~(\ref{eq:impulszeit}) ändert sich die Impulsstatistik des freien Teilchens mit der Zeit nicht. Das ist die quantenmechanische Fassung der Impulserhaltung.
 
 \subsection{Ein Teilchen in drei Dimensionen}
@@ -221,4 +221,4 @@ Der ganze Unterschied ist die Leibniz-Regel: Einmal leitet man zuerst ab und mul
 \end{equation}
 Das sind die \emph{kanonischen Vertauschungsrelationen}; dazu kommen $[\op{x}_j,\op{x}_k] = 0$ und $[\op{p}_j,\op{p}_k] = 0$.
 
-Für die Tabelle bedeuten sie, dass es keine allgemein gültige „Quantisierungsvorschrift“ für klassische Größen gibt. Die Einträge der Tabelle sind gerade solche Funktionen von Ort und Impuls, bei denen die Reihenfolge der Operatoren keine Rolle spielt. Für die klassische Größe $x\,p_x$ stehen quantenmechanisch dagegen drei Kandidaten nebeneinander, $\op{x}\op{p}_x$, $\op{p}_x\op{x}$ und das symmetrische Mittel $\tfrac12(\op{x}\op{p}_x + \op{p}_x\op{x})$, und alle drei sind verschiedene Operatoren. Hier hilft noch eine Forderung weiter: Der Operator soll hermitesch sein, damit seine Erwartungswerte reell sind, und das ist nur das symmetrische Mittel. Bei komplizierteren Ausdrücken legt auch diese Forderung die Reihenfolge nicht fest. Das ist das \emph{Operatorordnungsproblem}. Die Differenz $\op{x}\op{p}_x - \op{p}_x\op{x}$ ist klassisch exakt null und quantenmechanisch gleich $i\hbar\,\mathbb{I}$. Mit $\hbar \approx 1{,}05\cdot10^{-34}\,\mathrm{J\,s}$ ist das nach alltäglichen Maßstäben winzig, aber eben nicht null, und er hat Folgen, die man beobachten kann: in der Statistik von Orts- und Impulsmessungen an gleich präparierten Teilchen. Sie laufen unter dem Stichwort \emph{Unschärfe}, dem Thema der nächsten Vorlesung.
+Für die Tabelle bedeuten sie, dass es keine allgemein gültige „Quantisierungsvorschrift“ für klassische Größen gibt. Die Einträge der Tabelle sind gerade solche Funktionen von Ort und Impuls, bei denen die Reihenfolge der Operatoren keine Rolle spielt. Für die klassische Größe $x\,p_x$ stehen quantenmechanisch dagegen drei Kandidaten nebeneinander, $\op{x}\op{p}_x$, $\op{p}_x\op{x}$ und das symmetrische Mittel $\tfrac12(\op{x}\op{p}_x + \op{p}_x\op{x})$, und alle drei sind verschiedene Operatoren. Hier hilft noch eine Forderung weiter: Der Operator soll hermitesch sein, damit seine Erwartungswerte reell sind, und das ist nur das symmetrische Mittel. Bei komplizierteren Ausdrücken legt auch diese Forderung die Reihenfolge nicht fest. Das ist das \emph{Operatorordnungsproblem}. Die Differenz $\op{x}\op{p}_x - \op{p}_x\op{x}$ ist klassisch exakt null und quantenmechanisch gleich $i\hbar\,\mathbb{I}$. Mit $\hbar \approx 1{,}05\cdot10^{-34}\,\mathrm{J\,s}$ ist das nach alltäglichen Maßstäben winzig, aber eben nicht null, und das hat Folgen, die man beobachten kann: in der Statistik von Orts- und Impulsmessungen an gleich präparierten Teilchen. Sie laufen unter dem Stichwort \emph{Unschärfe}, dem Thema der nächsten Vorlesung.

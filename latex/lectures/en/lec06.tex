@@ -85,7 +85,7 @@ With the detector $\op{F} = \ketbra{0}{0}$ both give the same response frequency
 \begin{equation}
 	\tr(\rho_1\op{G}) = \tfrac12, \qquad \tr(\rho_2\op{G}) = \abs{\braket{e_+}{\psi}}^2 = 1.
 \end{equation}
-The detector $\op{G}$ sees the off-diagonal entries that $\op{F}$ does not see.
+Of the off-diagonal entry $x$ in Eq.~(\ref{eq:qubitzustand}) the detector $\op{G}$ sees the real part, which $\op{F}$ does not see: $\tr(\rho\,\op{G}) = \tfrac12 + \real x$.
 \end{example}
 
 A measuring apparatus often delivers one of several outcomes $x$ from a set $X$; $x$ is now an outcome, not a basis index. For every outcome one asks whether it has occurred; that gives detectors $\op{F}_x$ with
@@ -96,7 +96,7 @@ a \emph{measurement} (a POVM, \emph{positive operator-valued measure}). By P4, $
 \begin{equation}\label{eq:observableA}
 	\sum_x x\,\tr(\rho\,\op{F}_x) = \tr(\rho\,\op{A}), \qquad \op{A} = \sum_x x\,\op{F}_x,
 \end{equation}
-and $\op{A}$ is Hermitian. We introduce the operator $\op{A}$ to stay consistent with the rest of the literature. Almost every textbook goes the other way: from the Hermitian operator via the spectral theorem to projectors that describe yes-no measurements, and so to P3. In the projection-valued case, conversely, the measurement is already determined by $\op{A}$: the $\op{F}_x$ are the projectors onto the eigenspaces of $\op{A}$, and by the spectral theorem every Hermitian operator thus has a projection-valued measurement. Unfortunately the Hermitian operator itself is also called an ``observable''. One therefore often reads as a definition that the observables are exactly the Hermitian operators. That is the projection-valued special case; the detector with $\op{F} = q\ketbra{0}{0}$ is not contained in it.
+and $\op{A}$ is Hermitian. We introduce the operator $\op{A}$ to stay consistent with the rest of the literature. Almost every textbook goes the other way: from the Hermitian operator via the spectral theorem to projectors that describe yes-no measurements, and so to P3. In the projection-valued case the measurement is even determined by $\op{A}$ alone: the $\op{F}_x$ are the projectors onto the eigenspaces of $\op{A}$, and by the spectral theorem every Hermitian operator thus has a projection-valued measurement. Unfortunately the Hermitian operator itself is also called an ``observable''. One therefore often reads as a definition that the observables are exactly the Hermitian operators. That is the projection-valued special case; the detector with $\op{F} = q\ketbra{0}{0}$ is not contained in it.
 
 The Hermitian operator is an extremely indirect way of describing a measurement. Ask experimentalists which Hermitian matrix they measure in their experiment, and the answer is: what I do is a measurement with my detector. What is measured is which detector responds; the mean comes from the statistics of many repetitions on freshly prepared systems, and $\tr(\rho\,\op{A})$ is the formula with which the theory computes it. The detectors of P3 therefore fit real experiments better, especially in quantum optics.
 

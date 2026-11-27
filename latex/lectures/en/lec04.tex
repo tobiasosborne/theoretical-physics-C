@@ -16,7 +16,7 @@ for all $\alpha\in\mathbb{C}$ and all $\ket{\phi},\ket{\psi}\in\Hil$.
 
 In this lecture $\Hil$ is finite-dimensional: it has a basis with a finite index set, as $\mathbb{C}^n$ with $\vb{v}\adj\vb{w}$ does. With a basis, an operator is nothing but an $n\times n$ matrix; the rules for matrix times column are exactly the two conditions. When you hear the word ``operator'', think of a table. A product is carried out from right to left: $\op{A}\op{B}$ means first $\op{B}$, then $\op{A}$.
 
-The first example is time evolution. If a system is prepared at time $t = 0$ in the pure state with the vector $\ket{\psi}$, then at a later time $t$ it is in the pure state with the vector $\op{U}_t\ket{\psi}$; the \emph{time-evolution operator} $\op{U}_t$ is a matrix that takes the column $\ket{\psi}$ to a new column. Postulate P5 in Lecture~6 fixes which matrix this is.
+The first example is time evolution. If a closed system is prepared at time $t = 0$ in the pure state with the vector $\ket{\psi}$, then at a later time $t$ its state is described by the vector $\op{U}_t\ket{\psi}$; the \emph{time-evolution operator} $\op{U}_t$ is a matrix that takes the column $\ket{\psi}$ to a new column. Postulate P5 in Lecture~6 fixes which matrix this is.
 
 Trivial but very useful are the \emph{identity operator} $\mathbb{I}$ with $\mathbb{I}\ket{\psi} = \ket{\psi}$ and the \emph{zero operator} $\widehat{0}$ with $\widehat{0}\,\ket{\psi} = 0$ for all $\ket{\psi}\in\Hil$; in the finite-dimensional case these are the identity matrix and the matrix of zeros. A zero written down does not show what is meant. We therefore agree:
 
@@ -58,7 +58,7 @@ With $\mathbb{I}$ and $\op{A}\adj$ alone we define six important classes. An ope
 	\item \emph{unitary} if $\op{A}\adj\op{A} = \op{A}\op{A}\adj = \mathbb{I}$, and
 	\item \emph{normal} if $\op{A}\adj\op{A} = \op{A}\op{A}\adj$.
 \end{enumerate}
-Three of the classes have a fixed task in quantum mechanics, which the postulates P2 to P5 in Lecture~6 lay down. The positive operators describe, with a normalisation, the preparations (P2). A detector that responds with ``yes'' or ``no'' is given by a positive operator $\op{F}$ for which $\mathbb{I}-\op{F}$ is positive as well, in the ideal case by a projector (P3 and P4). The unitary operators describe the dynamics (P5). The Hermitian operators belong to no postulate; in Lecture~6 they collect the expectation values of a measurement with real outcomes.
+Three of the classes have a fixed task in quantum mechanics, which the postulates P2 to P5 in Lecture~6 lay down. The positive operators describe, with a normalisation, the preparations (P2). A detector that responds with ``yes'' or ``no'' is given by a positive operator $\op{F}$ for which $\mathbb{I}-\op{F}$ is positive as well, in the ideal case by a projector (P3 and P4). The unitary operators describe the dynamics (P5). The Hermitian operators describe neither a preparation nor a detector. In Lecture~6 they appear twice: as the Hamiltonian in P5, and they collect the expectation values of a measurement with real outcomes.
 
 Hermitian operators are often also called self-adjoint; in finite dimension this is the same thing. For operators defined on only part of the space one has to distinguish symmetric and self-adjoint; the web course treats this, and also the isometries in infinitely many dimensions that are not unitary.
 
@@ -74,7 +74,7 @@ Let $\{\ket{\phi_x}\}_{x\in X}$ be a basis of $\Hil$ with a finite index set. Th
 	[\op{A}]_{xy} = \braket{\phi_x}{\op{A}\phi_y}, \qquad
 	\op{A}\ket{\Psi} = \sum_{x,y\in X}\ket{\phi_x}\,[\op{A}]_{xy}\,\braket{\phi_y}{\Psi};
 \end{equation}
-here $y$ says which basis vector goes in (the column), and $x$ which component comes out (the row). The second equation follows by inserting the expansion in the basis twice; $x$ and $y$ are summed independently. No matrix appears in this, only basis vectors and numbers: an operator is known as soon as one knows its matrix elements. In finite dimension one can write them into a table; in general a \emph{recipe} suffices that gives the number $[\op{A}]_{xy}$ for every pair $x, y$, and in infinite dimension one needs such a recipe. On $\mathbb{C}^n$ with the canonical basis and $X = \{1, \dots, n\}$, for example, $[\op{M}]_{xy} = x$ for $x = y$ and $[\op{M}]_{xy} = 0$ otherwise is a recipe; it gives the diagonal matrix with the entries $1, 2, \dots, n$. Following the same pattern we fix the position operator in Lecture~7. A single vector, by contrast, is not enough: with $\ket{\phi} = \ket{\phi_1}$ we have $\braket{\phi}{\op{M}\phi} = 1$, the same number as for $\mathbb{I}$, and $\op{M}$ cannot be read off from it. The adjoint operator can be read off as well, $[\op{A}\adj]_{xy} = [\op{A}]_{yx}^*$: for matrix elements in an orthonormal basis, ``transpose and conjugate'' holds for every inner product.
+here $y$ says which basis vector goes in (the column), and $x$ which component comes out (the row). The second equation follows by inserting the expansion in the basis twice; $x$ and $y$ are summed independently. No matrix appears in this, only basis vectors and numbers: an operator is known as soon as one knows its matrix elements. In finite dimension one can write them into a table; in general a \emph{recipe} suffices that gives the number $[\op{A}]_{xy}$ for every pair $x, y$, and in infinite dimension one needs such a recipe. On $\mathbb{C}^n$ with the canonical basis and $X = \{1, \dots, n\}$, for example, $[\op{M}]_{xy} = x$ for $x = y$ and $[\op{M}]_{xy} = 0$ otherwise is a recipe; it gives the diagonal matrix with the entries $1, 2, \dots, n$. Following the same pattern we fix the momentum operator in Lecture~7 and compute the action of the position operator. A single vector, by contrast, is not enough: with $\ket{\phi} = \ket{\phi_1}$ we have $\braket{\phi}{\op{M}\phi} = 1$, the same number as for $\mathbb{I}$, and $\op{M}$ cannot be read off from it. The adjoint operator can be read off as well, $[\op{A}\adj]_{xy} = [\op{A}]_{yx}^*$: for matrix elements in an orthonormal basis, ``transpose and conjugate'' holds for every inner product.
 
 \begin{exercise}
 Let $\Hil = \mathbb{C}^n$ with $\vb{v}\adj\vb{w}$ and the canonical basis. Check that the row $\bra{\phi_x}$ times the matrix of $\op{A}$ times the column $\ket{\phi_y}$ gives the entry in row $x$ and column $y$.
@@ -101,12 +101,12 @@ Check them by applying both sides to an arbitrary vector. The equation for $\mat
 \begin{example}
 	Let $\Hil = \mathbb{C}^2$ with $\vb{v}\adj\vb{w}$, and let
 	\begin{equation*}
-		\op{M} = \begin{pmatrix} 1 & 3+i \\ 3-i & 2 \end{pmatrix}, \qquad
+		\op{K} = \begin{pmatrix} 1 & 3+i \\ 3-i & 2 \end{pmatrix}, \qquad
 		\op{P} = \frac12\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}, \qquad
 		\pauli{y} = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \qquad
 		\op{U} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}.
 	\end{equation*}
-	Transposing $\op{M}$ swaps the entries $3+i$ and $3-i$, conjugating undoes this; $\op{M}$ is Hermitian. $\op{P}$ is a projector; check $\op{P}^2 = \op{P}$. The Pauli matrix $\pauli{y}$ and the Hadamard matrix $\op{U}$ are Hermitian, and their square is $\mathbb{I}$; hence both are unitary.
+	Transposing $\op{K}$ swaps the entries $3+i$ and $3-i$, conjugating undoes this; $\op{K}$ is Hermitian. $\op{P}$ is a projector; check $\op{P}^2 = \op{P}$. The Pauli matrix $\pauli{y}$ and the Hadamard matrix $\op{U}$ are Hermitian, and their square is $\mathbb{I}$; hence both are unitary.
 
 	The definition of ``isometric'' applies equally to a linear map $\op{V}\colon\Hil_1\to\Hil_2$ between two Hilbert spaces, with the adjoint $\op{V}\adj\colon\Hil_2\to\Hil_1$ as for the ket: $\op{V}\adj\op{V}$ is the identity operator on $\Hil_1$. An example from $\mathbb{C}^2$ to $\mathbb{C}^3$ is
 	\begin{equation*}

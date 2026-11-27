@@ -85,7 +85,7 @@ Mit dem Detektor $\op{F} = \ketbra{0}{0}$ geben beide dieselbe Ansprechhäufigke
 \begin{equation}
 	\tr(\rho_1\op{G}) = \tfrac12, \qquad \tr(\rho_2\op{G}) = \abs{\braket{e_+}{\psi}}^2 = 1.
 \end{equation}
-Der Detektor $\op{G}$ sieht die Nebendiagonaleinträge, die $\op{F}$ nicht sieht.
+Der Detektor $\op{G}$ sieht vom Nebendiagonaleintrag $x$ in Gl.~(\ref{eq:qubitzustand}) den Realteil, den $\op{F}$ nicht sieht: $\tr(\rho\,\op{G}) = \tfrac12 + \real x$.
 \end{beispiel}
 
 Ein Messapparat liefert oft eines von mehreren Ergebnissen $x$ aus einer Menge $X$; $x$ ist jetzt ein Messergebnis, kein Basisindex. Für jedes Ergebnis fragt man, ob es eingetreten ist; das gibt Detektoren $\op{F}_x$ mit
@@ -96,7 +96,7 @@ eine \emph{Messung} (englisch POVM, \emph{positive operator-valued measure}). Na
 \begin{equation}\label{eq:observableA}
 	\sum_x x\,\tr(\rho\,\op{F}_x) = \tr(\rho\,\op{A}), \qquad \op{A} = \sum_x x\,\op{F}_x,
 \end{equation}
-und $\op{A}$ ist hermitesch. Den Operator $\op{A}$ führen wir ein, um mit der übrigen Literatur konsistent zu bleiben. Fast jedes Lehrbuch geht den umgekehrten Weg: vom hermiteschen Operator über den Spektralsatz zu Projektoren, die Ja-Nein-Messungen beschreiben, und so zu P3. Im projektorwertigen Fall ist die Messung umgekehrt schon durch $\op{A}$ bestimmt: Die $\op{F}_x$ sind die Projektoren auf die Eigenräume von $\op{A}$, und nach dem Spektralsatz gehört so zu jedem hermiteschen Operator eine projektorwertige Messung. Leider heißt auch der hermitesche Operator selbst „Observable“. Man liest deshalb häufig als Definition, dass die Observablen genau die hermiteschen Operatoren sind. Das ist der projektorwertige Spezialfall; der Detektor mit $\op{F} = q\ketbra{0}{0}$ ist darin nicht enthalten.
+und $\op{A}$ ist hermitesch. Den Operator $\op{A}$ führen wir ein, um mit der übrigen Literatur konsistent zu bleiben. Fast jedes Lehrbuch geht den umgekehrten Weg: vom hermiteschen Operator über den Spektralsatz zu Projektoren, die Ja-Nein-Messungen beschreiben, und so zu P3. Im projektorwertigen Fall ist die Messung sogar schon durch $\op{A}$ bestimmt: Die $\op{F}_x$ sind die Projektoren auf die Eigenräume von $\op{A}$, und nach dem Spektralsatz gehört so zu jedem hermiteschen Operator eine projektorwertige Messung. Leider heißt auch der hermitesche Operator selbst „Observable“. Man liest deshalb häufig als Definition, dass die Observablen genau die hermiteschen Operatoren sind. Das ist der projektorwertige Spezialfall; der Detektor mit $\op{F} = q\ketbra{0}{0}$ ist darin nicht enthalten.
 
 Der hermitesche Operator ist ein extrem indirekter Weg, eine Messung zu beschreiben. Fragt man Experimentalphysiker, welche hermitesche Matrix sie in ihrem Experiment messen, so ist die Antwort: Was ich mache, ist eine Messung mit meinem Detektor. Gemessen wird, welcher Detektor anspricht; den Mittelwert gibt die Statistik vieler Wiederholungen an jeweils neu präparierten Systemen, und $\tr(\rho\,\op{A})$ ist die Formel, mit der die Theorie ihn berechnet. Die Detektoren aus P3 passen deshalb besser zu realen Experimenten, besonders in der Quantenoptik.
 
