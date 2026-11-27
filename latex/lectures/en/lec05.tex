@@ -73,7 +73,10 @@ The finite dimension is essential: in infinitely many dimensions there are Hermi
 	\begin{equation}
 		\op{U} = \ketbra{0}{\phi_0} + \ketbra{1}{\phi_1} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix} + \frac{1}{\sqrt{2}}\begin{pmatrix} 0 & 0 \\ 1 & -1 \end{pmatrix} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix},
 	\end{equation}
-	the \emph{Hadamard matrix}; one checks $\op{U}\pauli{x}\op{U}\adj = \diag(1,-1)$. If one exchanges the two eigenvectors, the same recipe gives a different unitary matrix, and the diagonal form becomes $\diag(-1,1)$: the diagonalisation is not unique.
+	the \emph{Hadamard matrix}; one checks $\op{U}\pauli{x}\op{U}\adj = \diag(1,-1)$. If one exchanges the two eigenvectors, the same recipe gives a different unitary matrix, and the diagonal form becomes $\diag(-1,1)$: the diagonalisation is not unique. Conversely $\pauli{x}$ is assembled from its eigenprojectors, the spectral decomposition in matrices:
+	\begin{equation*}
+		\pauli{x} = 1\cdot\ketbra{\phi_0}{\phi_0} + (-1)\cdot\ketbra{\phi_1}{\phi_1} = \frac12\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} - \frac12\begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}.
+	\end{equation*}
 \end{example}
 
 \input{figures/fig_vl05_diagonal}

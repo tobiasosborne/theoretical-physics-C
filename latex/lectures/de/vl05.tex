@@ -73,7 +73,10 @@ Die endliche Dimension ist wesentlich: In unendlich vielen Dimensionen gibt es h
 	\begin{equation}
 		\op{U} = \ketbra{0}{\phi_0} + \ketbra{1}{\phi_1} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix} + \frac{1}{\sqrt{2}}\begin{pmatrix} 0 & 0 \\ 1 & -1 \end{pmatrix} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix},
 	\end{equation}
-	die \emph{Hadamard-Matrix}; man rechnet $\op{U}\pauli{x}\op{U}\adj = \diag(1,-1)$ nach. Vertauscht man die beiden Eigenvektoren, so liefert dasselbe Rezept eine andere unitäre Matrix, und die Diagonalform wird $\diag(-1,1)$: Die Diagonalisierung ist nicht eindeutig.
+	die \emph{Hadamard-Matrix}; man rechnet $\op{U}\pauli{x}\op{U}\adj = \diag(1,-1)$ nach. Vertauscht man die beiden Eigenvektoren, so liefert dasselbe Rezept eine andere unitäre Matrix, und die Diagonalform wird $\diag(-1,1)$: Die Diagonalisierung ist nicht eindeutig. Umgekehrt setzt sich $\pauli{x}$ aus seinen Eigenprojektoren zusammen, die Spektralzerlegung in Matrizen:
+	\begin{equation*}
+		\pauli{x} = 1\cdot\ketbra{\phi_0}{\phi_0} + (-1)\cdot\ketbra{\phi_1}{\phi_1} = \frac12\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} - \frac12\begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}.
+	\end{equation*}
 \end{beispiel}
 
 \input{figures/fig_vl05_diagonal}
