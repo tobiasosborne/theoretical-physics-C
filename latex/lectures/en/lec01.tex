@@ -138,7 +138,7 @@ and calls $\chi_S$ the \emph{indicator function} of $S$. Hold on to this: indica
 \begin{equation}\label{eq:indicatorfunction}
 	\mathbb{E}[\chi_S] = \sum_{x \in X} p(x)\, \chi_S(x) = \sum_{x \in S} p(x) = \mathbb{P}[S].
 \end{equation}
-Probabilities are therefore special expectation values. Conversely $\mathbb{P}$ fixes all expectation values, since $p(x) = \mathbb{P}[\{x\}]$.
+Probabilities are therefore special expectation values. Conversely $\mathbb{P}$ fixes all expectation values, since $p(x) = \mathbb{P}[\{x\}]$. The answer ``no'' belongs to the complement $X \setminus S$: one has $\chi_{X \setminus S} = 1 - \chi_S$, so by linearity $\mathbb{P}[X \setminus S] = 1 - \mathbb{P}[S]$, in short $\mathbb{P}[\text{no}] = 1 - \mathbb{P}[\text{yes}]$; in quantum mechanics a detector $\op{F}$ for ``yes'' has the operator $\mathbb{I} - \op{F}$ for ``no'', and the second condition of P3 in Lecture~6, $\mathbb{I} - \op{F} \geq 0$, makes sure that it is itself a detector.
 
 \webdemo{c01.demo.indikator}{A yes-no measurement. Above, the indicator function $\ind{S}$ of an event $S$; below, the weights $\pw(x)$ as an outline and the products $\pw(x)\,\ind{S}(x)$ hatched: the indicator function leaves only the bars over $S$ standing, and their heights add up to $\Ex[\ind{S}] = \Prob[S]$. Click outcomes to change $S$, take the complement, or choose another weight; with three outcomes all eight events appear in a table.}
 
