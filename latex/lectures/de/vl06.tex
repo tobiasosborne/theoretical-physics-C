@@ -74,6 +74,18 @@ Die Standardmessung auf heutigen Quantenrechnern ist die Z-Messung, benannt nach
 Mit Wahrscheinlichkeit $p$ erhalten wir einen Treffer. Das rechtfertigt, die Diagonaleinträge einer Dichtematrix als Wahrscheinlichkeiten zu lesen, und zwar für die Messung in der Basis, in der man die Matrix hinschreibt.
 \end{beispiel}
 
+\begin{beispiel}[Zwei Präparationen, ein Detektor]
+Wir vergleichen zwei Präparationen eines Qubits,
+\begin{equation}
+	\rho_1 = \begin{pmatrix} \tfrac12 & 0 \\ 0 & \tfrac12\end{pmatrix}, \qquad \rho_2 = \ketbra{\psi}{\psi} = \frac12\begin{pmatrix} 1 & 1 \\ 1 & 1\end{pmatrix}, \qquad \ket{\psi} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1\end{pmatrix}.
+\end{equation}
+Mit dem Detektor $\op{F} = \ketbra{0}{0}$ geben beide dieselbe Ansprechhäufigkeit, $\tr(\rho_1\op{F}) = \tr(\rho_2\op{F}) = \tfrac12$; das ist das vorige Beispiel mit $p = \tfrac12$, und $\tr(\rho\,\op{F}) = p$ hängt nicht von $x$ ab. Wer nur den Detektor $\op{F}$ besitzt, kann die beiden Präparationen nicht unterscheiden: Für ihn sind sie effektiv gleich. Ein zweiter Detektor trennt sie. Der Vektor $\ket{\psi}$ ist $\ket{e_+}$ aus Vorlesung~3; $\op{G} = \ketbra{e_+}{e_+}$ und $\mathbb{I}-\op{G} = \ketbra{e_-}{e_-}$ sind Projektoren, $\op{G}$ ist also ein Detektor, und
+\begin{equation}
+	\tr(\rho_1\op{G}) = \tfrac12, \qquad \tr(\rho_2\op{G}) = \abs{\braket{e_+}{\psi}}^2 = 1.
+\end{equation}
+Der Detektor $\op{G}$ sieht die Nebendiagonaleinträge, die $\op{F}$ nicht sieht.
+\end{beispiel}
+
 Ein Messapparat liefert oft eines von mehreren Ergebnissen $x$ aus einer Menge $X$; $x$ ist jetzt ein Messergebnis, kein Basisindex. Für jedes Ergebnis fragt man, ob es eingetreten ist; das gibt Detektoren $\op{F}_x$ mit
 \begin{equation}
 	\op{F}_x \geq 0, \qquad \sum_{x\in X}\op{F}_x = \mathbb{I},
@@ -90,7 +102,7 @@ Der hermitesche Operator ist ein extrem indirekter Weg, eine Messung zu beschrei
 Eine Messung mit zwei Ergebnissen, $\{\op{F}, \mathbb{I}-\op{F}\}$, kann man auch als Spiel ausprobieren; das ist eine freiwillige Übung, die der Rest der Vorlesung nicht braucht.
 \end{webonly}
 
-\webdemo{c02.demo.distinguish}{Gegeben sind zwei Präparationen $\omega_1$, $\omega_2$ mit bekannten Wahrscheinlichkeiten $\pi_1$, $\pi_2$. Sie ziehen den Effekt $e$ und legen damit die Messung $\{e, 1-e\}$ fest: bei ,,ja`` raten Sie $\omega_1$, bei ,,nein`` $\omega_2$. Das Spiel gibt die Erfolgswahrscheinlichkeit $\pi_1\,e(\omega_1) + \pi_2\,(1-e(\omega_2))$ exakt an und zeigt nach dem Bestätigen den besten möglichen Wert; die Level laufen im klassischen Bit, im Quadratbit und im Qubit.}
+\webdemo{c02.demo.distinguish}{Gegeben sind zwei Präparationen $\omega_1$, $\omega_2$ mit bekannten Wahrscheinlichkeiten $\pi_1$, $\pi_2$. Sie ziehen den Effekt $e$ und legen damit die Messung $\{e, 1-e\}$ fest: bei ,,ja`` raten Sie $\omega_1$, bei ,,nein`` $\omega_2$; es ist die Frage des Beispiels mit $\rho_1$ und $\rho_2$, welcher Detektor zwei Präparationen trennt. Das Spiel gibt die Erfolgswahrscheinlichkeit $\pi_1\,e(\omega_1) + \pi_2\,(1-e(\omega_2))$ exakt an und zeigt nach dem Bestätigen den besten möglichen Wert; die Level laufen im klassischen Bit, im Quadratbit und im Qubit.}
 
 \subsection{Zeitentwicklung}
 Ein Zustand charakterisiert nicht ein einzelnes System, sondern ein Präparationsverfahren, das zu jeder Zeit in Gang gesetzt werden kann. Für ein abgeschlossenes System, dessen Bedingungen sich nicht mit der Zeit ändern, zählt nur der \emph{relative} Zeitversatz zwischen Präparation und Messung; das ist eine Annahme über das System, keine Folge der Reproduzierbarkeit.

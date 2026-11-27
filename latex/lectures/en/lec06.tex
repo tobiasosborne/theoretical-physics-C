@@ -74,6 +74,18 @@ The standard measurement on today's quantum computers is the Z measurement, name
 with probability $p$ we get a hit. This justifies reading the diagonal entries of a density matrix as probabilities, namely for the measurement in the basis in which one writes the matrix down.
 \end{example}
 
+\begin{example}[Two preparations, one detector]
+We compare two preparations of a qubit,
+\begin{equation}
+	\rho_1 = \begin{pmatrix} \tfrac12 & 0 \\ 0 & \tfrac12\end{pmatrix}, \qquad \rho_2 = \ketbra{\psi}{\psi} = \frac12\begin{pmatrix} 1 & 1 \\ 1 & 1\end{pmatrix}, \qquad \ket{\psi} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1\end{pmatrix}.
+\end{equation}
+With the detector $\op{F} = \ketbra{0}{0}$ both give the same response frequency, $\tr(\rho_1\op{F}) = \tr(\rho_2\op{F}) = \tfrac12$; that is the previous example with $p = \tfrac12$, and $\tr(\rho\,\op{F}) = p$ does not depend on $x$. Whoever has only the detector $\op{F}$ cannot tell the two preparations apart: for them they are effectively equal. A second detector separates them. The vector $\ket{\psi}$ is $\ket{e_+}$ of Lecture~3; $\op{G} = \ketbra{e_+}{e_+}$ and $\mathbb{I}-\op{G} = \ketbra{e_-}{e_-}$ are projectors, so $\op{G}$ is a detector, and
+\begin{equation}
+	\tr(\rho_1\op{G}) = \tfrac12, \qquad \tr(\rho_2\op{G}) = \abs{\braket{e_+}{\psi}}^2 = 1.
+\end{equation}
+The detector $\op{G}$ sees the off-diagonal entries that $\op{F}$ does not see.
+\end{example}
+
 A measuring apparatus often delivers one of several outcomes $x$ from a set $X$; $x$ is now an outcome, not a basis index. For every outcome one asks whether it has occurred; that gives detectors $\op{F}_x$ with
 \begin{equation}
 	\op{F}_x \geq 0, \qquad \sum_{x\in X}\op{F}_x = \mathbb{I},
@@ -90,7 +102,7 @@ The Hermitian operator is an extremely indirect way of describing a measurement.
 A measurement with two outcomes, $\{\op{F}, \mathbb{I}-\op{F}\}$, can also be tried out as a game; this is an optional exercise that the rest of the lecture does not need.
 \end{webonly}
 
-\webdemo{c02.demo.distinguish}{Two preparations $\omega_1$, $\omega_2$ are given, with known probabilities $\pi_1$, $\pi_2$. You move the effect $e$ and thereby fix the measurement $\{e, 1-e\}$: on ``yes'' you guess $\omega_1$, on ``no'' $\omega_2$. The game states the success probability $\pi_1\,e(\omega_1) + \pi_2\,(1-e(\omega_2))$ exactly and, once you confirm, shows the best possible value; the levels run in the classical bit, the square bit and the qubit.}
+\webdemo{c02.demo.distinguish}{Two preparations $\omega_1$, $\omega_2$ are given, with known probabilities $\pi_1$, $\pi_2$. You move the effect $e$ and thereby fix the measurement $\{e, 1-e\}$: on ``yes'' you guess $\omega_1$, on ``no'' $\omega_2$; it is the question of the example with $\rho_1$ and $\rho_2$, which detector separates two preparations. The game states the success probability $\pi_1\,e(\omega_1) + \pi_2\,(1-e(\omega_2))$ exactly and, once you confirm, shows the best possible value; the levels run in the classical bit, the square bit and the qubit.}
 
 \subsection{Time Evolution}
 A state characterises not a single system but a preparation procedure that can be set going at any time. For a closed system whose conditions do not change with time, only the \emph{relative} time delay between preparation and measurement counts; that is an assumption about the system, not a consequence of reproducibility.
