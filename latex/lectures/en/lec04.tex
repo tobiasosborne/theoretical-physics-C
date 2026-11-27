@@ -21,7 +21,7 @@ The first example is time evolution. If a system is prepared at time $t = 0$ in 
 Trivial but very useful are the \emph{identity operator} $\mathbb{I}$ with $\mathbb{I}\ket{\psi} = \ket{\psi}$ and the \emph{zero operator} $\widehat{0}$ with $\widehat{0}\,\ket{\psi} = 0$ for all $\ket{\psi}\in\Hil$; in the finite-dimensional case these are the identity matrix and the matrix of zeros. A zero written down does not show what is meant. We therefore agree:
 
 \begin{merksatz}[Notation]
-	A \emph{hat} always means an operator, $\op{A}$; the \emph{bar} of the ket notation a vector, $\ket{\psi}$; a symbol without decoration a number. Without a hat remain the identity operator $\mathbb{I}$, the ket-bras below, and two kinds of operators that only appear later: the states and the Pauli matrices.
+	A \emph{hat} always means an operator, $\op{A}$; the \emph{bar} of the ket notation a vector, $\ket{\psi}$; a symbol without decoration a number. Without a hat remain the identity operator $\mathbb{I}$, the ket-bras and the Pauli matrices below, and the states, which only appear later.
 \end{merksatz}
 The lectures from Lecture~10 on are still in the old version and often write operators without a hat.
 
@@ -66,7 +66,7 @@ $\op{A}$ is Hermitian if and only if $\braket{\psi}{\op{A}\psi}$ is real for eve
 \begin{equation}\label{eq:bdagb}
 	\braket{\psi}{\op{B}\adj\op{B}\psi} = \braket{\op{B}\psi}{\op{B}\psi} \geq 0.
 \end{equation}
-Because $\op{P} = \op{P}\adj\op{P}$, every projector $\op{P}$ is therefore positive as well. The proof of the uncertainty relation in Lecture~9 begins with the same step. An isometric operator $\op{V}$ leaves the inner product invariant, $\braket{\op{V}\phi}{\op{V}\psi} = \braket{\phi}{\psi}$. In finite dimension every isometry is unitary, and Hermitian, positive and unitary operators, projectors and isometries are normal.
+Because $\op{P} = \op{P}\adj\op{P}$, every projector $\op{P}$ is therefore positive as well. The proof of the uncertainty relation in Lecture~9 begins with the same step. An isometric operator $\op{V}$ leaves the inner product invariant, $\braket{\op{V}\phi}{\op{V}\psi} = \braket{\phi}{\psi}$. In finite dimension every isometry from $\Hil$ to $\Hil$ is unitary, and Hermitian, positive and unitary operators, projectors and isometries are normal.
 
 \subsection{Matrix elements and ket-bras}
 Let $\{\ket{\phi_x}\}_{x\in X}$ be a basis of $\Hil$ with a finite index set. The \emph{matrix elements} of $\op{A}$ in this basis are the numbers $[\op{A}]_{xy}$ in
@@ -96,6 +96,26 @@ If the basis is clear from the context, the letter $\phi$ carries no information
 	\op{A} = \sum_{x,y\in X}\melem{x}{\op{A}}{y}\,\ketbra{x}{y}.
 \end{equation}
 Check them by applying both sides to an arbitrary vector. The equation for $\mathbb{I}$ is one of the most helpful in quantum mechanics. Physically it only says that one equals one, but one may insert this complicated one at any point of a calculation.
+
+\subsection{Examples on \texorpdfstring{$\mathbb{C}^2$}{C2}}
+\begin{example}
+	Let $\Hil = \mathbb{C}^2$ with $\vb{v}\adj\vb{w}$, and let
+	\begin{equation*}
+		\op{M} = \begin{pmatrix} 1 & 3+i \\ 3-i & 2 \end{pmatrix}, \qquad
+		\op{P} = \frac12\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}, \qquad
+		\pauli{y} = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \qquad
+		\op{U} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}.
+	\end{equation*}
+	Transposing $\op{M}$ swaps the entries $3+i$ and $3-i$, conjugating undoes this; $\op{M}$ is Hermitian. $\op{P}$ is a projector; check $\op{P}^2 = \op{P}$. The Pauli matrix $\pauli{y}$ and the Hadamard matrix $\op{U}$ are Hermitian, and their square is $\mathbb{I}$; hence both are unitary.
+
+	The definition of ``isometric'' applies equally to a linear map $\op{V}\colon\Hil_1\to\Hil_2$ between two Hilbert spaces, with the adjoint $\op{V}\adj\colon\Hil_2\to\Hil_1$ as for the ket: $\op{V}\adj\op{V}$ is the identity operator on $\Hil_1$. An example from $\mathbb{C}^2$ to $\mathbb{C}^3$ is
+	\begin{equation*}
+		\op{V} = \begin{pmatrix} \frac{1}{\sqrt{2}} & 0 \\ \frac{1}{\sqrt{2}} & 0 \\ 0 & 1 \end{pmatrix}, \qquad
+		\op{V}\adj = \begin{pmatrix} \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}} & 0 \\ 0 & 0 & 1 \end{pmatrix}, \qquad
+		\op{V}\adj\op{V} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}.
+	\end{equation*}
+	$\op{V}$ is not unitary: $\op{V}\adj$ maps the column with the entries $1$, $-1$, $0$ to zero, so $\op{V}\op{V}\adj \neq \mathbb{I}$.
+\end{example}
 
 \subsection{Three operators on \texorpdfstring{$\mathbb{C}^3$}{C3}}
 \begin{example}
