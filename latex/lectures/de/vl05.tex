@@ -34,7 +34,11 @@ Allgemeine Matrizen sind mühsam und vertauschen nicht miteinander; diagonale Op
 
 	$\op{A}$ heißt \emph{diagonal} in der Orthonormalbasis $\{\ket{x}\}$, wenn $\melem{x}{\op{A}}{y} = \delta_{xy}\,a_x$, also $\op{A} = \sum_x a_x\ketbra{x}{x}$, und \emph{unitär diagonalisierbar}, wenn es eine Orthonormalbasis gibt, in der $\op{A}$ diagonal ist. Wir schreiben $\diag(a_1,\dots,a_n)$ für die Diagonalmatrix.
 \end{definition}
-Ein Eigenvektor, den man aus einem Gleichungssystem gewinnt, hat fast nie die Norm $1$; man teilt durch seine Norm und hat wieder einen Eigenvektor. Ein diagonaler Operator multipliziert jede Komponente mit ihrer eigenen Zahl, $\op{A}\ket{\Psi} = \sum_x a_x\braket{x}{\Psi}\ket{x}$; jeder Basisvektor ist also ein Eigenvektor. Das gilt auch umgekehrt, und so sind Diagonalisieren und Eigenvektoren-Suchen dieselbe Aufgabe. Sei $\{\ket{x}\}$ eine feste Orthonormalbasis und $\{\ket{\phi_x}\}$ eine Orthonormalbasis aus Eigenvektoren mit denselben Indizes, $\op{A}\ket{\phi_x} = a_x\ket{\phi_x}$. Dann ist
+Ein Eigenvektor, den man aus einem Gleichungssystem gewinnt, hat fast nie die Norm $1$; man teilt durch seine Norm und hat wieder einen Eigenvektor. Ein diagonaler Operator multipliziert jede Komponente mit ihrer eigenen Zahl, $\op{A}\ket{\Psi} = \sum_x a_x\braket{x}{\Psi}\ket{x}$; jeder Basisvektor ist also ein Eigenvektor. Direkt aus $\melem{x}{\op{A}}{y} = \delta_{xy}\,a_x$ folgt das mit der Vollständigkeitsrelation:
+\begin{equation*}
+	\op{A}\ket{y} = \sum_x \ket{x}\melem{x}{\op{A}}{y} = \sum_x a_x\,\delta_{xy}\ket{x} = a_y\ket{y}.
+\end{equation*}
+Das gilt auch umgekehrt, und so sind Diagonalisieren und Eigenvektoren-Suchen dieselbe Aufgabe. Sei $\{\ket{x}\}$ eine feste Orthonormalbasis und $\{\ket{\phi_x}\}$ eine Orthonormalbasis aus Eigenvektoren mit denselben Indizes, $\op{A}\ket{\phi_x} = a_x\ket{\phi_x}$. Dann ist
 \begin{equation}
 	\op{U} = \sum_x \ketbra{x}{\phi_x}
 \end{equation}
