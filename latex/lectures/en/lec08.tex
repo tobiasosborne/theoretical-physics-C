@@ -93,15 +93,15 @@ A warning belongs here. The single plane wave is \emph{not} an element of $L^2(\
 \end{exercise}
 
 \subsection{Momentum Space}
-So far we have considered only position measurements. How does one obtain the statistics of \emph{momentum measurements} from the wave function? Let us apply the momentum operator to a plane wave:
+So far we have considered only position measurements. How does one obtain the statistics of \emph{momentum measurements} from the wave function? For this we need momentum detectors, and for them kets that play for momentum the role of the $\ket{x}$. We find them by applying the momentum operator to a plane wave:
 \begin{equation}
 	-i\hbar\frac{d}{dx}\,e^{ikx} = \hbar k\,e^{ikx}.
 \end{equation}
-The plane wave is an ``eigenvector'' of $\op{p}$ with eigenvalue $p = \hbar k$; it describes a particle with the sharp momentum $\hbar k$. We give it a ket, $\ket{\Psi_p}$, with the wave function
+The plane wave is an ``eigenvector'' of $\op{p}$ with eigenvalue $p = \hbar k$; it stands, idealised like $\ket{x}$, for a particle with the sharp momentum $\hbar k$. We give it a ket, $\ket{\Psi_p}$, with the wave function
 \begin{equation}\label{eq:ebenewelle}
 	\braket{x}{\Psi_p} = \frac{1}{\sqrt{2\pi\hbar}}\,e^{\frac{i}{\hbar}px}, \qquad \op{p}\ket{\Psi_p} = p\ket{\Psi_p}, \qquad \braket{\Psi_p}{\Psi_{p'}} = \delta(p-p').
 \end{equation}
-The prefactor is chosen so that the third equation holds: $\braket{\Psi_p}{\Psi_{p'}} = \frac{1}{2\pi\hbar}\int e^{\frac{i}{\hbar}(p'-p)x}\,dx$, and this is Eq.~(\ref{eq:deltafourier}) with the integration variable $x/\hbar$. Like $\ket{x}$, $\ket{\Psi_p}$ is not an element of $\Hil$. The kets $\ket{\Psi_p}$ play for $\op{p}$ exactly the role that the $\ket{x}$ play for $\op{x}$: they form the \emph{momentum basis}.
+The second equation is the counterpart of $\op{x}\ket{y} = y\ket{y}$, Eq.~(\ref{eq:xeigen}). The prefactor is chosen so that the third equation holds: $\braket{\Psi_p}{\Psi_{p'}} = \frac{1}{2\pi\hbar}\int e^{\frac{i}{\hbar}(p'-p)x}\,dx$, and this is Eq.~(\ref{eq:deltafourier}) with the integration variable $x/\hbar$. Like $\ket{x}$, $\ket{\Psi_p}$ is not an element of $\Hil$. The kets $\ket{\Psi_p}$ play for $\op{p}$ exactly the role that the $\ket{x}$ play for $\op{x}$: they form the \emph{momentum basis}.
 
 \begin{intuition}
 	Think of an ordinary vector, decomposed with respect to two different bases: the same vector, two completely different lists of numbers. It is the same here. The coefficients of $\ket{\Psi}$ are called the \emph{wave function} in the position basis and the \emph{momentum wave function} in the basis of plane waves.
@@ -131,14 +131,25 @@ The figure shows the Gaussian wave packet at time $t=0$, three times over, with 
 a Gaussian distribution about $p = 0$, and the product of the two standard deviations is $\sigma\,\sigma_p = \hbar/2$.
 
 \subsubsection{Statistics of Momentum Measurements}
-The moments of the momentum measurement can be computed from the position wave function:
+A momentum detector is built like a position detector, only with the kets of the momentum basis: whether the momentum lies in the interval $[c,d]$ is measured by
+\begin{equation}
+	\begin{split}
+		\op{F}^{(p)}_{[c,d]} &= \int_c^d \ketbra{\Psi_p}{\Psi_p}\,dp, \\
+		\mathbb{P}\bigl[p\in[c,d]\bigr] &= \melem{\Psi(t)}{\op{F}^{(p)}_{[c,d]}}{\Psi(t)} = \int_c^d \abs{\Phi(p,t)}^2\,dp.
+	\end{split}
+\end{equation}
+\begin{merksatz}
+	$\abs{\Phi(p,t)}^2$ is the probability density of the momentum measurement, just as $\abs{\Psi(x,t)}^2$ is that of the position measurement.
+\end{merksatz}
+Like the position measurement in Lecture~7, the momentum measurement is a grid of such detectors, now on the momentum axis: one divides it into small cells, prepares, looks to see which detector responds, records the momentum of the cell and repeats this many times on freshly prepared particles. By the same calculation as there, for small cells the mean tends to the first moment of the density $\abs{\Phi(p,t)}^2$, that is, to $\int p\,\abs{\Phi(p,t)}^2\,dp$.
+The same moments can also be computed from the position wave function, with the momentum operator:
 \begin{equation}\label{eq:pmomenteort}
 	\begin{split}
 		\langle\op{p}\rangle &= \int_{-\infty}^{\infty} \Psi^*(x,t)\Bigl(-i\hbar\frac{\partial}{\partial x}\Bigr)\Psi(x,t)\,dx, \\
 		\langle\op{p}^2\rangle &= \int_{-\infty}^{\infty} \Psi^*(x,t)\Bigl(-\hbar^2\frac{\partial^2}{\partial x^2}\Bigr)\Psi(x,t)\,dx.
 	\end{split}
 \end{equation}
-In the momentum basis it is easier. In $\langle\op{p}\rangle$ we insert the expansion~(\ref{eq:impulswf}) for $\Psi$ and $\Psi^*$. The derivative acts only on the plane wave and gives the factor $p$, and the integral over $x$ gives the delta function of Eq.~(\ref{eq:ebenewelle}):
+That both routes give the same result is seen in the momentum basis. In $\langle\op{p}\rangle$ we insert the expansion~(\ref{eq:impulswf}) for $\Psi$ and $\Psi^*$. The derivative acts only on the plane wave and gives the factor $p$, and the integral over $x$ gives the delta function of Eq.~(\ref{eq:ebenewelle}):
 \begin{equation}
 	\begin{split}
 		\langle\op{p}\rangle &= \int_{-\infty}^{\infty}\!\!\int_{-\infty}^{\infty} p\,\Phi^*(p',t)\,\Phi(p,t)\Bigl(\frac{1}{2\pi\hbar}\int_{-\infty}^{\infty} e^{\frac{i}{\hbar}(p-p')x}\,dx\Bigr)dp\,dp' \\
@@ -149,16 +160,7 @@ In the same way one obtains
 \begin{equation}\label{eq:pmomente}
 	\langle\op{p}^2\rangle = \int_{-\infty}^{\infty} p^2\,\abs{\Phi(p,t)}^2\,dp.
 \end{equation}
-These are the formulae for the moments of a probability density, just as $\langle\op{x}\rangle = \int x\,\abs{\Psi(x,t)}^2\,dx$ in position space. Behind them stands, as in Lecture~7, a detector: whether the momentum lies in the interval $[c,d]$ is measured by
-\begin{equation}
-	\begin{split}
-		\op{F}^{(p)}_{[c,d]} &= \int_c^d \ketbra{\Psi_p}{\Psi_p}\,dp, \\
-		\mathbb{P}\bigl[p\in[c,d]\bigr] &= \melem{\Psi(t)}{\op{F}^{(p)}_{[c,d]}}{\Psi(t)} = \int_c^d \abs{\Phi(p,t)}^2\,dp.
-	\end{split}
-\end{equation}
-\begin{merksatz}
-	$\abs{\Phi(p,t)}^2$ is the probability density of the momentum measurement, just as $\abs{\Psi(x,t)}^2$ is that of the position measurement.
-\end{merksatz}
+These are the formulae for the moments of a probability density, just as $\langle\op{x}\rangle = \int x\,\abs{\Psi(x,t)}^2\,dx$ in position space. The mean of the grid of momentum detectors is therefore $\langle\op{p}\rangle = \tr(\rho\,\op{p})$; in this sense the auxiliary operator $\op{p}$ of Lecture~7 stands for the momentum measurement.
 Compare the effort: first differentiate, multiply by $\Psi^*$ and integrate over $x$, or simply integrate $\abs{\Phi(p,t)}^2$ with the weight $p$. By Eq.~(\ref{eq:impulszeit}) the momentum statistics of the free particle do not change with time. This is the quantum mechanical version of momentum conservation.
 
 \subsection{A Particle in Three Dimensions}
@@ -219,4 +221,4 @@ The whole difference is the Leibniz rule: in one case you differentiate first an
 \end{equation}
 These are the \emph{canonical commutation relations}; to them are added $[\op{x}_j,\op{x}_k] = 0$ and $[\op{p}_j,\op{p}_k] = 0$.
 
-For the table they mean that there is no universally valid ``quantisation prescription'' for classical quantities. The entries of the table are precisely those functions of position and momentum for which the order of the operators plays no role. For the classical quantity $x\,p_x$, by contrast, quantum mechanics offers three candidates side by side, $\op{x}\op{p}_x$, $\op{p}_x\op{x}$ and the symmetric mean $\tfrac12(\op{x}\op{p}_x + \op{p}_x\op{x})$, and all three are different operators. Here one more requirement helps: an observable should be Hermitian, and that is true only of the symmetric mean. For more complicated expressions even this requirement does not fix the order. This is the \emph{operator-ordering problem}. The difference $\op{x}\op{p}_x - \op{p}_x\op{x}$ is classically exactly zero and quantum mechanically equal to $i\hbar\,\mathbb{I}$. With $\hbar \approx 1.05\cdot10^{-34}\,\mathrm{J\,s}$ this is tiny by everyday standards, but not zero, and this difference is observable. It goes under the heading of \emph{uncertainty}, the topic of the next lecture.
+For the table they mean that there is no universally valid ``quantisation prescription'' for classical quantities. The entries of the table are precisely those functions of position and momentum for which the order of the operators plays no role. For the classical quantity $x\,p_x$, by contrast, quantum mechanics offers three candidates side by side, $\op{x}\op{p}_x$, $\op{p}_x\op{x}$ and the symmetric mean $\tfrac12(\op{x}\op{p}_x + \op{p}_x\op{x})$, and all three are different operators. Here one more requirement helps: the operator should be Hermitian, so that its expectation values are real, and that is true only of the symmetric mean. For more complicated expressions even this requirement does not fix the order. This is the \emph{operator-ordering problem}. The difference $\op{x}\op{p}_x - \op{p}_x\op{x}$ is classically exactly zero and quantum mechanically equal to $i\hbar\,\mathbb{I}$. With $\hbar \approx 1.05\cdot10^{-34}\,\mathrm{J\,s}$ this is tiny by everyday standards, but not zero, and it has consequences that can be observed: in the statistics of position and momentum measurements on identically prepared particles. They go under the heading of \emph{uncertainty}, the topic of the next lecture.
