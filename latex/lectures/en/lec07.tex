@@ -17,7 +17,13 @@ So far the Hilbert space has been finite-dimensional. For a particle on the line
 \begin{equation}
 	\int_{-\infty}^{\infty} \abs{\Psi(x)}^2\,dx < \infty, \qquad \braket{\Phi}{\Psi} = \int_{-\infty}^{\infty} \Phi^*(x)\Psi(x)\,dx.
 \end{equation}
-The ket $\ket{\Psi}$ stands for the function $\Psi$. Dirac, and most physicists with him, go one step further and write the value of the function at the point $x$ as a scalar product with an ``improper'' bra,
+That $L^2(\mathbb{R})$ is infinite-dimensional is shown by the functions $f_j$, $j\in\mathbb{Z}$, with $f_j(x) = 1$ for $j-1<x<j$ and $f_j(x) = 0$ otherwise: they are square-integrable and orthonormal, $\braket{f_j}{f_k} = \delta_{jk}$, so infinitely many orthonormal vectors. This system is not complete in the sense of Lecture~3. The function $g$ with $g(x) = 1$ for $0<x<\tfrac12$, $g(x) = -1$ for $\tfrac12<x<1$ and $g(x) = 0$ otherwise has $\norm{g} = 1$, but $\braket{f_j}{g} = 0$ for every $j$.
+
+\begin{exercise}
+	Show that the functions $f_j$ are square-integrable and that $\braket{f_j}{f_k} = \delta_{jk}$ holds, for all $j,k\in\mathbb{Z}$.
+\end{exercise}
+
+The ket $\ket{\Psi}$ stands for the function $\Psi$. We would also like a ket $\ket{x}$ that stands for a particle located at the point $x$ with certainty. Strictly speaking no such state exists, because a position can never be fixed with one hundred per cent precision; $\ket{x}$ will not be an element of $\Hil$, and we must calculate with it carefully. Dirac, and most physicists with him, start from the bra: they write the value of the function at the point $x$ as a scalar product with an ``improper'' bra,
 \begin{equation}
 	\braket{x}{\Psi} = \Psi(x).
 \end{equation}
@@ -34,12 +40,14 @@ The function $\Psi$ is thus the list of coefficients of $\ket{\Psi}$ in the posi
 	\braket{\Psi}{\Psi} = \int_{-\infty}^{\infty}\!\!\int_{-\infty}^{\infty} \Psi^*(x)\Psi(y)\braket{x}{y}\,dx\,dy = \int_{-\infty}^{\infty} \abs{\Psi(x)}^2\,dx.
 \end{equation}
 
+\subsection{A Particle in One Dimension}
+The most important system that quantum mechanics describes successfully is the particle in one dimension. As always we dutifully work through the postulates. P0 stays as it is; to be determined for the particle are the Hilbert space (P1), the states (P2), the detectors (P3), their response frequencies (P4) and the Hamiltonian (P5).
+
+\emph{P1 and P2.} The Hilbert space is $\Hil = L^2(\mathbb{R})$. For the time being we calculate only with pure states $\rho = \ketbra{\Psi}{\Psi}$; every density operator is a mixture of pure states, and for mixtures one averages the probabilities obtained in this way. Why do we not describe the particle straight away by a probability density $p\geq0$ with $\int p\,dx = 1$? The densities do not form a vector space: for two densities $p$ and $q$, $\alpha p + \beta q$ with $\alpha,\beta>0$ is again non-negative, but with $\alpha>0$, $\beta<0$ in general it is not, because where $p = 0$ and $q > 0$ the sum is negative. Moreover, many wave functions belong to one density: $\Psi = \sqrt{p}$ and $\Psi = \sqrt{p}\,e^{i\theta(x)}$ with an arbitrary real function $\theta$ both give $\abs{\Psi}^2 = p$, and at P4 we shall see that $\abs{\Psi}^2$ is the density of the position measurement. So the wave function carries more than the density.
+
 \webdemo{c03.demo.komplex}{A wave function assigns a complex number to every position $x$. Drawn as a curve it therefore needs three dimensions: the $x$ axis and, perpendicular to it, the complex plane. Shown is $f(x) = m(x)\,e^{ikx}$ with an envelope $m(x)$. Change $k$: the curve winds more tightly around the axis, its distance $\abs{f(x)} = m(x)$ from the axis stays. The two buttons show the real part and the imaginary part on their own.}
 
-\subsection{A Particle in One Dimension}
-The most important system that quantum mechanics describes successfully is the particle in one dimension. As always we dutifully work through the postulates.
-
-\emph{P1 and P2.} The Hilbert space is $\Hil = L^2(\mathbb{R})$. For the time being we calculate only with pure states $\rho = \ketbra{\Psi}{\Psi}$; every density operator is a mixture of pure states, and for mixtures one averages the probabilities obtained in this way. Only normalised wave functions are allowed, $\braket{\Psi}{\Psi} = 1$. So far the wave function is therefore nothing but notation; it acquires meaning only through measurements.
+Only normalised wave functions are allowed, $\braket{\Psi}{\Psi} = 1$. So far the wave function is therefore nothing but notation; it acquires meaning only through measurements.
 
 \webdemo{c03.demo.partialintegrale}{Which functions are square-integrable? Plotted is $\int_{-X}^{X}\abs{f(x)}^2\,dx$ against $X$, for the Gaussian and for $f(x) = (1+\abs{x})^{-s}$. Let $X$ grow and change $s$: for $s > \tfrac12$ the integral stays bounded, for $s \leq \tfrac12$ it grows beyond every bound. Only in the first case can $f$ be normalised and is admissible as a wave function.}
 
@@ -56,7 +64,7 @@ These operators do not cover all physically possible detectors, but they are the
 		&= \int_a^b \abs{\Psi(z)}^2\,dz.
 	\end{split}
 \end{equation}
-For $a\to-\infty$, $b\to\infty$ this is the normalisation, $\mathbb{P}[x\in\mathbb{R}] = 1$. Because $\abs{\Psi(x)}^2$ is non-negative,
+For $a\to-\infty$, $b\to\infty$ this is the normalisation, $\mathbb{P}[x\in\mathbb{R}] = 1$: by Eq.~(\ref{eq:posentwicklung}) the detector for the whole line is $\op{F}_{\mathbb{R}} = \mathbb{I}$, and it always responds. Because $\abs{\Psi(x)}^2$ is non-negative,
 \begin{equation}
 	\eqbox{p(x) = \abs{\Psi(x)}^2}
 \end{equation}

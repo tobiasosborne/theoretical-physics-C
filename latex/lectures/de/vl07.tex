@@ -17,7 +17,13 @@ Bisher war der Hilbertraum endlichdimensional. Für ein Teilchen auf der Geraden
 \begin{equation}
 	\int_{-\infty}^{\infty} \abs{\Psi(x)}^2\,dx < \infty, \qquad \braket{\Phi}{\Psi} = \int_{-\infty}^{\infty} \Phi^*(x)\Psi(x)\,dx.
 \end{equation}
-Der Ket $\ket{\Psi}$ steht für die Funktion $\Psi$. Dirac und mit ihm die meisten Physiker gehen einen Schritt weiter und schreiben den Wert der Funktion an der Stelle $x$ als Skalarprodukt mit einem „uneigentlichen“ Bra,
+Dass $L^2(\mathbb{R})$ unendlichdimensional ist, zeigen die Funktionen $f_j$, $j\in\mathbb{Z}$, mit $f_j(x) = 1$ für $j-1<x<j$ und $f_j(x) = 0$ sonst: Sie sind quadratintegrierbar und orthonormal, $\braket{f_j}{f_k} = \delta_{jk}$, also unendlich viele orthonormale Vektoren. Vollständig im Sinn von Vorlesung~3 ist dieses System nicht. Die Funktion $g$ mit $g(x) = 1$ für $0<x<\tfrac12$, $g(x) = -1$ für $\tfrac12<x<1$ und $g(x) = 0$ sonst hat $\norm{g} = 1$, aber $\braket{f_j}{g} = 0$ für jedes $j$.
+
+\begin{übung}
+	Zeigen Sie, dass die Funktionen $f_j$ quadratintegrierbar sind und dass $\braket{f_j}{f_k} = \delta_{jk}$ gilt, für alle $j,k\in\mathbb{Z}$.
+\end{übung}
+
+Der Ket $\ket{\Psi}$ steht für die Funktion $\Psi$. Wir hätten gern außerdem einen Ket $\ket{x}$, der für ein Teilchen steht, das sich mit Sicherheit an der Stelle $x$ befindet. Einen solchen Zustand gibt es streng genommen nicht, denn eine Position lässt sich nie mit hundertprozentiger Genauigkeit festlegen; $\ket{x}$ wird kein Element von $\Hil$ sein, und wir müssen mit ihm vorsichtig rechnen. Dirac und mit ihm die meisten Physiker beginnen beim Bra: Sie schreiben den Wert der Funktion an der Stelle $x$ als Skalarprodukt mit einem „uneigentlichen“ Bra,
 \begin{equation}
 	\braket{x}{\Psi} = \Psi(x).
 \end{equation}
@@ -34,12 +40,14 @@ Die Funktion $\Psi$ ist also die Liste der Koeffizienten von $\ket{\Psi}$ in der
 	\braket{\Psi}{\Psi} = \int_{-\infty}^{\infty}\!\!\int_{-\infty}^{\infty} \Psi^*(x)\Psi(y)\braket{x}{y}\,dx\,dy = \int_{-\infty}^{\infty} \abs{\Psi(x)}^2\,dx.
 \end{equation}
 
+\subsection{Ein Teilchen in einer Dimension}
+Das wichtigste System, das die Quantenmechanik erfolgreich beschreibt, ist das Teilchen in einer Dimension. Wie immer gehen wir pflichtgemäß die Postulate durch. P0 bleibt, wie es ist; für das Teilchen zu bestimmen sind der Hilbertraum (P1), die Zustände (P2), die Detektoren (P3), ihre Ansprechhäufigkeiten (P4) und der Hamiltonoperator (P5).
+
+\emph{P1 und P2.} Der Hilbertraum ist $\Hil = L^2(\mathbb{R})$. Wir rechnen zunächst nur mit reinen Zuständen $\rho = \ketbra{\Psi}{\Psi}$; jeder Dichteoperator ist eine Mischung reiner Zustände, und für Mischungen mittelt man die so erhaltenen Wahrscheinlichkeiten. Warum beschreiben wir das Teilchen nicht gleich durch eine Wahrscheinlichkeitsdichte $p\geq0$ mit $\int p\,dx = 1$? Die Dichten bilden keinen Vektorraum: Für zwei Dichten $p$ und $q$ ist $\alpha p + \beta q$ mit $\alpha,\beta>0$ wieder nichtnegativ, mit $\alpha>0$, $\beta<0$ aber im Allgemeinen nicht, denn wo $p = 0$ und $q > 0$ ist, wird die Summe negativ. Außerdem gehören zu einer Dichte viele Wellenfunktionen: $\Psi = \sqrt{p}$ und $\Psi = \sqrt{p}\,e^{i\theta(x)}$ mit einer beliebigen reellen Funktion $\theta$ geben beide $\abs{\Psi}^2 = p$, und bei P4 werden wir sehen, dass $\abs{\Psi}^2$ die Dichte der Ortsmessung ist. Die Wellenfunktion trägt also mehr als die Dichte.
+
 \webdemo{c03.demo.komplex}{Eine Wellenfunktion ordnet jedem Ort $x$ eine komplexe Zahl zu. Als Kurve braucht sie deshalb drei Dimensionen: die $x$-Achse und senkrecht dazu die komplexe Ebene. Gezeigt ist $f(x) = m(x)\,e^{ikx}$ mit einer Einhüllenden $m(x)$. Ändern Sie $k$: Die Kurve windet sich enger um die Achse, ihr Abstand $\abs{f(x)} = m(x)$ von der Achse bleibt. Die beiden Knöpfe zeigen den Realteil und den Imaginärteil für sich.}
 
-\subsection{Ein Teilchen in einer Dimension}
-Das wichtigste System, das die Quantenmechanik erfolgreich beschreibt, ist das Teilchen in einer Dimension. Wie immer gehen wir pflichtgemäß die Postulate durch.
-
-\emph{P1 und P2.} Der Hilbertraum ist $\Hil = L^2(\mathbb{R})$. Wir rechnen zunächst nur mit reinen Zuständen $\rho = \ketbra{\Psi}{\Psi}$; jeder Dichteoperator ist eine Mischung reiner Zustände, und für Mischungen mittelt man die so erhaltenen Wahrscheinlichkeiten. Erlaubt sind nur normierte Wellenfunktionen, $\braket{\Psi}{\Psi} = 1$. Die Wellenfunktion ist damit bislang nur Notation; Bedeutung bekommt sie erst durch die Messungen.
+Erlaubt sind nur normierte Wellenfunktionen, $\braket{\Psi}{\Psi} = 1$. Die Wellenfunktion ist damit bislang nur Notation; Bedeutung bekommt sie erst durch die Messungen.
 
 \webdemo{c03.demo.partialintegrale}{Welche Funktionen sind quadratintegrierbar? Aufgetragen ist $\int_{-X}^{X}\abs{f(x)}^2\,dx$ gegen $X$, für die Gaußfunktion und für $f(x) = (1+\abs{x})^{-s}$. Lassen Sie $X$ wachsen und ändern Sie $s$: Für $s > \tfrac12$ bleibt das Integral beschränkt, für $s \leq \tfrac12$ wächst es über jede Grenze. Nur im ersten Fall lässt sich $f$ normieren und ist als Wellenfunktion zulässig.}
 
@@ -56,7 +64,7 @@ Diese Operatoren decken nicht alle physikalisch möglichen Detektoren ab, sie si
 		&= \int_a^b \abs{\Psi(z)}^2\,dz.
 	\end{split}
 \end{equation}
-Für $a\to-\infty$, $b\to\infty$ ist das die Normierung, $\mathbb{P}[x\in\mathbb{R}] = 1$. Weil $\abs{\Psi(x)}^2$ nicht negativ ist, ist
+Für $a\to-\infty$, $b\to\infty$ ist das die Normierung, $\mathbb{P}[x\in\mathbb{R}] = 1$: Der Detektor für die ganze Gerade ist nach Gl.~(\ref{eq:posentwicklung}) $\op{F}_{\mathbb{R}} = \mathbb{I}$, er spricht immer an. Weil $\abs{\Psi(x)}^2$ nicht negativ ist, ist
 \begin{equation}
 	\eqbox{p(x) = \abs{\Psi(x)}^2}
 \end{equation}
