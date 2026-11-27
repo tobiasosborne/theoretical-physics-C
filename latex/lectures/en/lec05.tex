@@ -94,6 +94,12 @@ For a polynomial, $\op{A}^k = \sum_x a_x^k\ketbra{\phi_x}{\phi_x}$ shows that th
 \end{equation}
 On every eigenvector $\op{U}_t$ acts as multiplication by a \emph{phase}. The chain is: the $E_x$ are real because $\op{\Ham}$ is Hermitian; therefore the phases have modulus $1$; therefore $\op{U}_t\adj\op{U}_t = \sum_x \abs{e^{-itE_x/\hbar}}^2\ketbra{\phi_x}{\phi_x} = \mathbb{I}$, and $\op{U}_t$ changes the norm of no vector. In finite dimension $\op{U}_t$ is also the sum of the exponential series $\sum_n \frac{1}{n!}\bigl(\frac{-it}{\hbar}\bigr)^n\op{\Ham}^n$, because every partial sum is a polynomial in $\op{\Ham}$, so on $\ket{\phi_x}$ it acts as the partial sum of the scalar series for $e^{-itE_x/\hbar}$, and these finitely many series converge.
 
+Differentiating with respect to $t$ acts only on the phase, since the projectors $\ketbra{\phi_x}{\phi_x}$ do not depend on $t$. Differentiating the finite sum term by term gives
+\begin{equation*}
+	i\hbar\frac{\dd}{\dd t}\op{U}_t = \sum_x E_x\, e^{-\frac{it}{\hbar}E_x}\ketbra{\phi_x}{\phi_x} = \op{\Ham}\op{U}_t, \qquad \op{U}_0 = \sum_x \ketbra{\phi_x}{\phi_x} = \mathbb{I}.
+\end{equation*}
+Check the middle equation by writing $\op{\Ham}\op{U}_t$ as a double sum and using $\braket{\phi_x}{\phi_y} = \delta_{xy}$. So the operator $\op{U}_t$ solves a differential equation of first order in time with the initial value $\mathbb{I}$. The equation for the vector $\op{U}_t\ket{\Psi}$, the Schrödinger equation, follows in Lecture~8.
+
 \begin{example}
 	Let $\op{\Ham} = \varepsilon\pauli{x}$ with an energy $\varepsilon>0$. With the eigenvalues $\pm\varepsilon$ and the eigenvectors from above,
 	\begin{equation}

@@ -94,6 +94,12 @@ Für ein Polynom stimmt das mit dem Einsetzen überein, denn $\op{A}^k = \sum_x 
 \end{equation}
 Auf jedem Eigenvektor wirkt $\op{U}_t$ als Multiplikation mit einer \emph{Phase}. Die Kette ist: Die $E_x$ sind reell, weil $\op{\Ham}$ hermitesch ist; deshalb haben die Phasen den Betrag $1$; deshalb ist $\op{U}_t\adj\op{U}_t = \sum_x \abs{e^{-itE_x/\hbar}}^2\ketbra{\phi_x}{\phi_x} = \mathbb{I}$, und $\op{U}_t$ ändert die Norm keines Vektors. In endlicher Dimension ist $\op{U}_t$ auch die Summe der Exponentialreihe $\sum_n \frac{1}{n!}\bigl(\frac{-it}{\hbar}\bigr)^n\op{\Ham}^n$, denn jede Teilsumme ist ein Polynom in $\op{\Ham}$, wirkt also auf $\ket{\phi_x}$ als die Teilsumme der Zahlenreihe für $e^{-itE_x/\hbar}$, und diese endlich vielen Reihen konvergieren.
 
+Nach $t$ abgeleitet wird nur die Phase, denn die Projektoren $\ketbra{\phi_x}{\phi_x}$ hängen nicht von $t$ ab. Leitet man die endliche Summe gliedweise ab, so wird
+\begin{equation*}
+	i\hbar\frac{\dd}{\dd t}\op{U}_t = \sum_x E_x\, e^{-\frac{it}{\hbar}E_x}\ketbra{\phi_x}{\phi_x} = \op{\Ham}\op{U}_t, \qquad \op{U}_0 = \sum_x \ketbra{\phi_x}{\phi_x} = \mathbb{I}.
+\end{equation*}
+Die mittlere Gleichung prüfen Sie, indem Sie $\op{\Ham}\op{U}_t$ als Doppelsumme ausschreiben und $\braket{\phi_x}{\phi_y} = \delta_{xy}$ benutzen. Der Operator $\op{U}_t$ löst also eine Differentialgleichung erster Ordnung in der Zeit mit dem Anfangswert $\mathbb{I}$. Die Gleichung für den Vektor $\op{U}_t\ket{\Psi}$, die Schrödingergleichung, folgt in Vorlesung~8.
+
 \begin{beispiel}
 	Sei $\op{\Ham} = \varepsilon\pauli{x}$ mit einer Energie $\varepsilon>0$. Mit den Eigenwerten $\pm\varepsilon$ und den Eigenvektoren von oben ist
 	\begin{equation}
