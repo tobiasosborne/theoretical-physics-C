@@ -1,0 +1,273 @@
+\section{Sitzung VL 05, Donnerstag, 5. November 2026}
+
+\tafelfoto{VL05_1_084515}
+\subsection*{Operatoren}
+\textbf{\underline{Erinnerung}:} ket/bra-notation!
+\[
+  \text{Operatoren}\equiv\text{Matrizen}\quad(\dim\Hil<\infty)
+\]
+Darunter klein: „endlich dimensional“, $\dim\Hil=n$.
+Von „Operatoren“ ein Pfeil nach unten zu:
+
+\textbf{\underline{Notation}:}\quad $\op{A}$ \quad $\longrightarrow$\quad
+\kreide{orange}{„Operator“}
+\anm{Der Hut über $A$ ist orange eingekreist, der Pfeil und „Operator“ sind orange.}
+\[
+  \text{Hilberträume}=\underline{\text{Zustände}}\quad(\text{Kinematik}),\qquad
+  \text{Operatoren}=\underline{\text{Dynamik}}
+\]
+Rechts:
+\[
+  \underline{v}=\begin{pmatrix}v_1\\\vdots\\v_n\end{pmatrix}\ \longleftrightarrow\
+  \eingekreist{\ket{v}},\qquad
+  \underline{v}^{+}=(v_1^*\cdots v_{\eingekreist{n}}^*)\ \longleftrightarrow\
+  \eingekreist{\bra{v}}
+\]
+\[
+  \braket{v}{w}=(v_1^*\cdots v_n^*)\begin{pmatrix}w_1\\w_2\\\vdots\\w_n\end{pmatrix}
+  =\sum v_j^*w_j\qquad\text{bra (c) ket.}
+\]
+\[
+  \eingekreist{\ketbra{w}{v}}=\begin{pmatrix}w_1\\w_2\\\vdots\\w_n\end{pmatrix}
+  (v_1^*\ v_2^*\cdots v_n^*)
+  =\begin{pmatrix}w_1v_1^* & w_1v_2^* & \cdots\\ \vdots & & \\ \vdots & & \end{pmatrix}
+  \qquad\text{ket-bra}
+\]
+$w_1$ und $v_1^*$ orange eingekreist und durch einen orangen Bogen verbunden.
+
+\tafelfoto{VL05_2_085539}
+„Zum Zeitpunkt $t=0$ befindet sich das System im Zustand $\ket{\psi}$.“
+\qquad $T$ sei später \ldots\ $\eingekreist{\ket{\psi}}\to\ket{\phi}$
+\[
+  \underline{\text{Zeitentwicklung(soperator)}}:\ U_T
+\]
+\tafelskizze[0.4]{VL05_2_zeitentw}{Drei Klammerpaare als Matrix und Spalten:
+$(\ U_T\ )(\ \psi\ )=(\ \phi\ )$.}
+
+\textbf{\underline{Rechenregeln}:}
+\begin{enumerate}
+  \item[(i)] $\op{A}+\op{B}$ (Elementweise) $\Rightarrow$ Matrixaddition
+  \item[(ii)] $\op{A}\cdot\op{B}$ $=$ Matrixprodukt
+  \item[(iii)] $\mathbb{I}=\begin{pmatrix}1&&0\\&\ddots&\\0&&1\end{pmatrix}$
+  \item[(iv)] Kreuz-operation: \quad \underline{Matrix}
+    \[M=\begin{pmatrix}m_{11}&m_{12}&\cdots\\m_{21}&m_{22}&\\&&\\&&m_{nn}\end{pmatrix}^{+}
+    =\begin{pmatrix}m_{11}^*&m_{21}^*&\cdots\\m_{12}^*&m_{22}^*&\\\vdots&&\\&&m_{nn}^*\end{pmatrix}\]
+\end{enumerate}
+Unter einem Bogen, der (iii) und (iv) abschließt:
+\[
+  M^{+}=(M^{T})^{*}
+\]
+
+\tafelfoto{VL05_3_090555}
+% Die rechte Spalte (Spalte/Ket, Zeile/Bra, Bra-Ket, Ket-Bra) steht noch von Foto 1.
+\[
+  (\ket{v})^{+}=\bra{v}
+\]
+\[
+  (\braket{v}{w})^{+}=(\bra{v}\ \ket{w})^{+}=(\ket{w})^{+}(\bra{v})^{+}
+\]
+\[
+  \braket{v}{w}^{*}=\braket{w}{v}
+\]
+\anm{In der zweiten Zeile endet die Rechnung mit $(\ket{w})^{+}(\bra{v})^{+}$; ein
+weiterer Schritt steht nicht da.}
+
+\textbf{\underline{Weitere Rechenregeln}:}\quad
+\[
+  (\op{A}+\op{B})^{+}=\op{A}^{+}+\op{B}^{+},\qquad
+  (z\op{A})^{+}=z^{*}\op{A}^{+},\qquad
+  (\op{A}^{+})^{+}=\op{A},\qquad\text{wobei } z\in\mathbb{C}
+\]
+\anm{Vor $(\op{A}+\op{B})^{+}$ eine weggewischte Klammer, vermutlich „(i)“.}
+
+\textbf{\underline{Beobachtung}:}
+\[
+  \eingekreist{\braket{\phi}{\op{A}\psi}}=\braket{\op{A}^{+}\phi}{\psi}.
+\]
+\tafelskizze[0.42]{VL05_3_beobachtung}{Von der Gleichung ein Pfeil in einen
+gerahmten Kasten. Oben links $(\ \phi\ )$, daneben in eckigen Klammern
+$[(\ \op{A}\ )(\ \psi\ )]$; darunter
+$\overset{!\,\text{\unsicher{Ü}}}{=}\ (\phi)^{+}[(\op{A})(\psi)]$, dann ein
+Gleichheitszeichen und ein geschlängelter Pfeil nach oben zu
+$(\op{A}^{+}\phi)^{+}(\psi)$, das oben rechts in einer Ausbuchtung des Kastens steht.
+Zwischen dem Pfeil und $(\op{A}^{+}\phi)^{+}(\psi)$ ein senkrechtes Zeichen mit
+„\unsicher{Ü}“.}
+\anm{Die beiden kleinen Beschriftungen sind derselbe Buchstabe, ein „ü“ mit zwei
+Punkten, vor dem ersten ein „!“; kein „in“. Gelesen als „Ü“ (Übung) wie über dem
+Gleichheitszeichen in VL02, Foto 6, und vor „$P\cdot\op{P}\overset{?}{=}\op{P}$“ auf
+Foto 5 dieser Sitzung. Möglich ist auch ein senkrecht geschriebenes
+Gleichheitszeichen.}
+
+\tafelfoto{VL05_4_091716}
+\subsection*{Dynamik $=$ Operator (Nur Besondere Operatoren!)}
+Ein Operator $\op{A}$ heißt
+\begin{enumerate}
+  \item[(1)] hermitesch: \quad $\op{A}^{+}=\op{A}$
+  \item[(2)] \eingekreist{positiv}: \quad
+    $\braket{\psi}{\op{A}\psi}\geq 0\quad\forall\,\ket{\psi}\in\Hil$
+    \hfill\kreide{gruen}{Präparation (P2)}
+  \item[(3)] \eingekreist{Projektor}: \quad $\op{A}^2=\op{A}^{+}=\op{A}$
+    \quad\kreide{rosa}{$\Longrightarrow$ „Messungen“}
+    \hfill\kreide{rosa}{(P3 \& P4)}
+  \item[(4)] Isometrisch: \quad $\op{A}^{+}\op{A}=\mathbb{I}$
+  \item[(5)] \eingekreist{Unitär} \quad $\op{A}^{+}\op{A}=\op{A}\op{A}^{+}=\mathbb{I}$
+    \quad\kreide{gelb}{$\Longrightarrow$ Dynamik in der QM.}
+    \hfill\kreide{gelb}{(P5)}
+  \item[(6)] normal: \quad $\op{A}^{+}\op{A}=\op{A}\op{A}^{+}$.
+\end{enumerate}
+Kreise: „positiv“ grün, „Projektor“ rosa, „Unitär“ gelb. Zwischen „positiv“ und
+„Projektor“ ein kleiner geschwungener Strich.
+
+\tafelskizze[0.9]{VL05_4_spur}{Die Matrix der Spur: Einträge $a_{11}$, $a_{12}$,
+\ldots, $a_{21}$, $a_{22}$, $a_{33}$, \ldots, $a_{nn}$; die Diagonale ist violett
+umrandet, zwischen den Diagonaleinträgen violette Pluszeichen.}
+$\boxed{\underline{\text{Spur}}}$\quad $\tr(\op{A})\in\mathbb{C}$.
+\[
+  \tr(\underline{\underline{A}})=\sum_{j=1}^{n}[\underline{\underline{A}}]_{jj}
+  =\tr\begin{pmatrix}a_{11}&a_{12}&\cdots\\a_{21}&a_{22}&\\&&\ddots\\&&&a_{nn}\end{pmatrix}
+  =a_{11}+\cdots+a_{nn}
+\]
+wobei $[\underline{\underline{A}}]_{jk}=a_{jk}$.
+\anm{In dieser Zeile steht die Matrix als doppelt unterstrichenes $A$, ohne Hut.}
+
+\tafelfoto{VL05_5_092818}
+\[
+  [\op{A}]_{jk}\ \text{„}=\text{“}\ \langle e_j|\op{A}\,e_k\rangle\qquad
+  \text{wobei}\quad \ket{e_j}=\begin{pmatrix}0\\0\\\vdots\\1\\0\\\vdots\\0\end{pmatrix}\leftarrow j
+\]
+\tafelskizze[0.5]{VL05_5_matrixelement}{Unter $[\op{A}]_{jk}$ ein senkrechtes
+Gleichheitszeichen und $a_{jk}$; dann $\overset{\text{Ü}}{=}$ die Zeile
+$(0\,0\cdots1\,0\cdots0)$ mit einem Pfeil von $j$ auf die $1$, mal die Matrix mit
+$a_{11}$, $a_{12}$, $a_{13}$, $a_{22}$, \ldots, mal die Spalte
+$(0,0,\ldots,1,0,\ldots,0)^{\mathsf T}$ mit dem Pfeil „$\leftarrow k$“ auf die $1$.}
+\[
+  \tr(\op{A})=\sum_{j=1}^{n}\langle e_j|\op{A}\,e_j\rangle
+\]
+
+\textbf{\underline{Beispiele}:} \quad (Rahmen links und oben)
+\begin{enumerate}
+  \item[(1)] $\Hil=\mathbb{C}^2$: \quad Beispiel:\quad
+    $\begin{pmatrix}1&3+i\\3-i&2\end{pmatrix}\equiv\op{A}$
+  \item[(2)] $P=\dfrac{1}{\sqrt2}\begin{pmatrix}1&1\\1&1\end{pmatrix}$
+    \qquad $\bigl(\text{Ü: }P\cdot\op{P}\overset{?}{=}\op{P}\bigr)$
+    \qquad links darunter: (positiv) (2) \& (Projektor) \& (3)
+  \item[(4)] $\begin{pmatrix}\frac1{\sqrt2}&0\\\frac1{\sqrt2}&0\\0&1\end{pmatrix}\equiv\op{A}$,
+    \qquad $\op{A}:\mathbb{C}^2\to\mathbb{C}^3$
+    \[
+      \op{A}^{+}=\begin{pmatrix}\frac1{\sqrt2}&\frac1{\sqrt2}&0\\0&0&1\end{pmatrix},\qquad
+      \op{A}^{+}\op{A}=\begin{pmatrix}1&0\\0&1\end{pmatrix}
+    \]
+\end{enumerate}
+\anm{Die Nummern sind die der Klassen von Foto~4: (1) hermitesch, (2) positiv,
+(3) Projektor, (4) isometrisch. Die Matrix in (1) hat keine eigene Aussage
+„$\op{A}^{+}=\op{A}$“ neben sich.}
+\anm{Vorfaktor in (2): $1/\sqrt2$, klar lesbar; links davon ist etwas weggewischt.
+Mit $1/\sqrt2$ ist $P^2=\sqrt2\,P\neq P$; ein Projektor ist die Matrix mit dem Faktor
+$\tfrac12$. Vermutlich ein Versehen an der Tafel, das die Übung daneben aufdecken
+soll; nicht entschieden. Das erste $P$ in der Übung und das $P$ der Definition haben
+keinen Hut.}
+
+\tafelfoto{VL05_6_093308}
+\[
+  \underline{\text{unitär}}:\ \Hil=\mathbb{C}^2;\ \text{Bsp}\qquad
+  \underbrace{U=}_{\text{„Pauli y“}}\begin{pmatrix}0&-i\\i&0\end{pmatrix};\qquad
+  U'=\underbrace{\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}}_{\text{„Hadamard Gatter“}}
+\]
+
+\tafelfoto{VL05_7_094707}
+\subsection*{Postulate der QM (Entwurf 1)}
+\begin{description}
+  \item[\underline{P0}] QM ist eine Probabilistische Theorie.
+  \item[\underline{P1}] Jedem QM System ordnen wir einen Hilbertraum $\Hil$ zu.
+    \hfill(Zustandsraum)
+  \item[\underline{P2}] \underline{Präparationen}: Ein \underline{Präparierverfahren}
+    wird charakterisiert durch eine \underline{Dichtematrix}.
+    Das ist ein \underline{Positiver} \underline{Operator} $\underline{\rho}$,
+    \underline{mit} $\underline{\tr(\rho)}=\underline{1}$.
+    \quad (Spezialfall: „Reine Zustände“ $\rho=\ketbra{\psi}{\psi}$, wobei
+    $\ket{\psi}\in\Hil$)
+  \item[\underline{P3}] \underline{Detektoren}: $=$ „ja“ oder „nein“ (Ergebnisse?;
+    \quad gegeben durch: \eingekreist{$\op{F}$} positiv \& $\mathbb{I}-\op{F}$ positiv.
+  \item[\underline{P4}] „Bornsche Regel“\quad
+    $\mathbb{P}[\text{„ja“}]=\tr(\rho\op{F})$
+  \item[\underline{P5}] Dynamik: Unitär matrix $\op{U}_t$:\quad
+    $\rho_t\equiv U_t\rho\,U_t^{+}$
+\end{description}
+\anm{Unterstreichungen in P2 ab „Positiver“ orange. Die Klammer nach „Ergebnisse?“
+ist nicht geschlossen, dahinter ein Komma oder Semikolon. In P5 trägt $\op{U}_t$ den
+Hut, in $\rho_t\equiv U_t\rho\,U_t^{+}$ nicht.}
+
+\subsection*{Abgleich mit dem Skript}
+\abgleich{a}
+Vorlesung~3, „Dirac-Notation“ (\skript{vl03}{6--30}): Spalte/Ket, Zeile/Bra, Bra-Ket.
+Vorlesung~4: „Operatoren und der Hut“ (\skript{vl04}{6--23}), „Der adjungierte
+Operator“ (\skript{vl04}{26--37}), „Klassen von Operatoren“ (\skript{vl04}{39--49}),
+Matrixelemente und Ket-Bra (\skript{vl04}{59--75}). Vorlesung~5, „Spur“
+(\skript{vl05}{8--15}); die Hadamard-Matrix (\skript{vl05}{66--68}). Vorlesung~6,
+die Postulate P1--P5 (\skript{vl06}{17--26}, \skript{vl06}{49--51},
+\skript{vl06}{60--62}, \skript{vl06}{98--104}).
+
+\abgleich{b}
+\begin{itemize}
+  \item „Hilberträume $=$ Zustände (Kinematik), Operatoren $=$ Dynamik“ und
+    „Operatoren $\equiv$ Matrizen ($\dim\Hil<\infty$)“ als Leitsätze (Foto 1).
+    Gehört zu \skript{vl04}{7} und \skript{vl04}{17}.
+  \item Der Zeitentwicklungsoperator schon hier, als Matrix auf einer Spalte:
+    „Zum Zeitpunkt $t=0$ \ldots\ im Zustand $\ket{\psi}$“, $U_T$ bildet $\ket{\psi}$ auf
+    $\ket{\phi}$ ab (Foto 2). Im Skript erst \skript{vl05}{80--84} und P5.
+  \item Rechenregeln (i)--(iv) als Matrixrechnung: Addition elementweise, Produkt,
+    Einheitsmatrix, $M^{+}=(M^{T})^{*}$ mit ausgeschriebenen Einträgen (Foto 2).
+    Das Skript nennt die Regel für $M^{+}$ in einem Satz (\skript{vl04}{31}).
+  \item Bra und Bra-Ket als Kreuz-Operation: $(\ket{v})^{+}=\bra{v}$,
+    $(\braket{v}{w})^{+}=(\ket{w})^{+}(\bra{v})^{+}$, $\braket{v}{w}^{*}=\braket{w}{v}$
+    (Foto 3). Im Skript steht $\bra{v}=(\ket{v})^{\dagger}$ (\skript{vl03}{27}) und die
+    konjugierte Symmetrie (\skript{vl03}{77}), nicht die Rechnung mit der
+    Produktregel.
+  \item Die Definition des Adjungierten als „Beobachtung“, im Kasten mit Spalten
+    nachgerechnet (Foto 3). Im Skript ist sie die Definition (\skript{vl04}{29}).
+  \item Die Zuordnung Klasse $\to$ Postulat in Farbe: positiv $\to$ Präparation (P2),
+    Projektor $\to$ Messungen (P3 \& P4), unitär $\to$ Dynamik (P5) (Foto 4). Das
+    Skript hat die Zuordnung ohne Postulatnummern (\skript{vl04}{49}).
+  \item Die Spur zuerst als Summe der Diagonaleinträge
+    $a_{11}+\cdots+a_{nn}$ mit Bild, dann als $\sum_j\langle e_j|\op{A}e_j\rangle$;
+    das Matrixelement als Zeile $\times$ Matrix $\times$ Spalte (Fotos 4, 5). Das
+    Skript definiert die Spur über eine Orthonormalbasis (\skript{vl05}{13}).
+  \item Beispiele auf $\mathbb{C}^2$: die hermitesche Matrix
+    $\begin{pmatrix}1&3+i\\3-i&2\end{pmatrix}$, der „Projektor“ (Vorfaktor siehe
+    Anm.), die Isometrie $\mathbb{C}^2\to\mathbb{C}^3$ mit
+    $\op{A}^{+}\op{A}=\mathbb{I}$, die unitären Beispiele Pauli $y$ und Hadamard
+    (Fotos 5, 6). Das Skript hat dafür die drei Operatoren auf $\mathbb{C}^3$
+    (\skript{vl04}{84--110}); Pauli $y$ kommt in \texttt{vl01}--\texttt{vl08} nicht vor.
+  \item Die Isometrie zwischen zwei verschiedenen Räumen, die nicht unitär ist. Das
+    Skript definiert „isometrisch“ nur für Operatoren auf $\Hil$ und sagt: „In
+    endlicher Dimension ist jede Isometrie unitär“ (\skript{vl04}{57}).
+  \item Die Postulate als „Entwurf 1“ (Foto 7), mit P3 in Worten „$\op{F}$ positiv \&
+    $\mathbb{I}-\op{F}$ positiv“ und P5 als $\rho_t\equiv U_t\rho U_t^{+}$ ohne
+    Hamiltonoperator.
+\end{itemize}
+
+\abgleich{c}
+Die Linearität in der Definition des Operators, Einsoperator und Nulloperator, der
+Merksatz zur Notation (\skript{vl04}{8--23}); $(\op{A}\op{B})^{\dagger}=\op{B}^{\dagger}\op{A}^{\dagger}$
+(\skript{vl04}{35}); die Folgerungen aus den Klassen (\skript{vl04}{51--57}); Kets und
+Bras als Abbildungen, Vollständigkeitsrelation (\skript{vl04}{67--82}); die
+Eigenwerte der Klassen (\skript{vl04}{112--133}); die Basisunabhängigkeit der Spur,
+$\tr(\op{A}\op{B})=\tr(\op{B}\op{A})$, $\tr(\ketbra{\Psi}{\Phi})=\braket{\Phi}{\Psi}$
+(\skript{vl05}{16--24}); zu den Postulaten die Erläuterungen, das Qubit-Beispiel, die
+POVM, der Hamiltonoperator und das Heisenbergbild (\skript{vl06}{27--120}).
+
+\abgleich{d}
+\begin{itemize}
+  \item Kreuz: Tafel $^{+}$, Skript $^{\dagger}$.
+  \item Matrix eines Operators: Tafel $\underline{\underline{A}}$ (Foto 4) und
+    $[\op{A}]_{jk}$ (Foto 5); Skript $[\op{A}]_{xy}$ (\skript{vl04}{62}).
+    Basisvektoren: Tafel $\ket{e_j}$, $j=1,\ldots,n$; Skript $\ket{x}$, $\ket{\phi_x}$.
+  \item Hüte: In P5 ist $\op{U}_t$ einmal mit, einmal ohne Hut geschrieben; $U_T$ auf
+    Foto 2 und $U$, $U'$ auf Foto 6 ohne Hut, $P$ teils ohne Hut.
+  \item P1: Tafel „Jedem QM System“, Skript „Jeder Sorte quantenmechanischer Systeme“
+    (\skript{vl06}{20}). P2: Tafel „durch eine Dichtematrix“, Skript „durch einen
+    Zustand, bzw. eine Dichtematrix“ (\skript{vl06}{25}). P4: Tafel
+    $\mathbb{P}[\text{„ja“}]$, „Bornsche Regel“; Skript „Ansprechhäufigkeit“
+    (\skript{vl06}{61}).
+  \item Name: Tafel „Hadamard Gatter“, Skript „Hadamard-Matrix“ (\skript{vl05}{68}).
+\end{itemize}

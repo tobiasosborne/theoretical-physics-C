@@ -1,0 +1,139 @@
+\section{Tafelanschrieb VL 06, 06.11.2026}
+
+\tafelfoto{VL06_1_090636}
+\subsection*{Die Postulate der QM}
+
+\begin{description}
+\item[P0] QM $=$ probabilistische Theorie (Wahrscheinlichkeitstheorie).
+\item[P1] Zustandsraum $=$ Hilbertraum $\Hil$.
+\item[P2] Präparationen: Dichteoperator $\rho\geq 0$ (positiv), $\tr(\rho)=1$. Darunter: \emph{Präparierverfahren}.
+\item[P3] Detektoren: $F$ (positiv) $=$ „ja“, $\mathbb{I}-F$ (positiv) $=$ „nein“ ($F\geq 0$, $\mathbb{I}-F\geq 0$).
+\item[P4] Born'sche Regeln:
+\[
+  P_{\mathrm{ja}}=\tr(\rho F),\qquad P_{\mathrm{nein}}=\tr\bigl(\rho(\mathbb{I}-F)\bigr).
+\]
+\item[P5] Dynamik $\Rightarrow$ unitärer Operator $U_t=$ „Zeitentwicklungsoperator“.
+\end{description}
+
+Rechts steht ein \textbf{Plan}: Teil I (einzelne Teilchen), Teil II ($2\to$ unendlich Teilchen), Teil III. Bei Teil I: QM, mikroskopische Physik; Elementarteilchen: $e^-$, $\gamma$, \ldots, H, \ldots, $g$ (Graviton?). Dann „P6, P7“, $N=10^{23}$, „Statistische Physik“, makroskopische Physik $\downarrow$ Thermodynamik.
+\begin{skizze}
+Rechts neben dem Plan: ein kleines Rechteck mit einem Punkt darin; darunter ein nach unten gerichteter Pfeil zu einem größeren Rechteck mit mehreren Punkten, dann darunter weitere Punkte. Daneben steht „Schwierig!“. Eine geschweifte Klammer fasst Teil I und Teil II zusammen; Teil III ist darunter separat markiert. Eine weitere Klammer führt von der mikroskopischen zur makroskopischen Physik und zur Thermodynamik.
+\end{skizze}
+
+\tafelfoto{VL06_2_092311}
+\subsection*{P5: Schrödinger}
+
+\textbf{Dynamik:}
+\[
+  \frac{dU_t}{dt}=-i\hbar\,\op{H}U_t
+  \qquad (\text{Schrödinger-Gl.})\quad \text{?}
+\]
+\anm{So auf der Tafel; neben der Formel steht ein eingekreistes Fragezeichen. Der Faktor ist als $-i\hbar$ geschrieben.}
+(Fortsetzung rechts:) Hamiltonoperator $\Leftrightarrow$ jedem System,
+\[
+  \op{H}^{+}=\op{H}
+  \qquad\Longrightarrow\qquad \text{setze }U_0=\mathbb{I}\quad\Longrightarrow\quad U_t.
+\]
+
+\begin{skizze}
+Am rechten Rand eine schematische Matrix mit $\op{A}$ zwischen Klammern, daneben ein Vektor $w$; ein Pfeil mit „Beliebig!“ zeigt auf den Vektor. Darunter steht in gelber Kreide $\neq\lambda w$.
+\end{skizze}
+
+\textbf{Eigenwerte \& Eigenvektoren.} Von $\op{A}$ zum \emph{Eigenwert} $\lambda\in\mathbb{C}$, wenn
+\[
+  \op{A}\ket{v}=\lambda\ket{v}.
+\]
+\begin{definition}
+Ein Vektor $\ket{v}\neq 0$ heißt \emph{Eigenvektor}, wenn
+\[
+  \eqbox{\op{A}\ket{v}=\lambda\ket{v}}.
+\]
+\end{definition}
+Rechts in gelber Kreide: „Beliebig!“ mit Pfeil auf $\ket{v}$.
+
+\textbf{Diagonal:} $\op{A}$ heißt diagonal in der Orthonormalbasis $\{\ket{x}\}$, wenn
+\[
+  \langle x|\op{A}|y\rangle=\delta_{x,y}\,a_x.
+\]
+Darunter: „gilt für alle“ $\op{A}^{+}\op{A}=\op{A}\op{A}^{+}$ $\Rightarrow$ „normal“.
+
+\tafelfoto{VL06_3_093408}
+% Foto 3 setzt den auf Foto 2 begonnenen Tafelanschrieb fort.
+Die vorigen Gleichungen werden fortgesetzt:
+\[
+  (*)\Rightarrow\quad \op{A}\ket{y}=a_y\ket{y},\qquad
+  (*)\Rightarrow\quad \op{A}=\sum_z a_z\ketbra{z}{z}.
+\]
+\[
+\begin{aligned}
+  \langle x|\op{A}|y\rangle
+    &=\sum_z a_z\langle x|z\rangle\langle z|y\rangle
+      &&\text{(„Kronecker“, }\delta_{z,y}\text{; daneben }\delta_{x,z}\text{)}\\
+    &=a_x\delta_{x,y}.
+\end{aligned}
+\]
+
+\textbf{Orthonormalbasis:}
+\[
+\begin{array}{ll}
+  (i) & \langle x|y\rangle=0,\quad x\neq y,\\
+  (ii) & \|x\|=\langle x|x\rangle=1,\\
+  (iii) & \forall\,|v\rangle\in\Hil:\quad |v\rangle=\displaystyle\sum_x v_x|x\rangle.
+\end{array}
+\]
+
+\textbf{Beispiel:}
+\[
+  \op{A}=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+\[
+  \ket{x_0}=\frac{1}{\sqrt{2}}\bigl(\ket{0}+\ket{1}\bigr),\quad a_0=1,
+  \qquad
+  \ket{x_1}=\frac{1}{\sqrt{2}}\bigl(\ket{0}-\ket{1}\bigr),\quad a_1=-1.
+\]
+\[
+  \op{A}=1\ketbra{x_0}{x_0}+(-1)\ketbra{x_1}{x_1}
+  =\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}
+   -\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}
+  =\sigma_x.
+\]
+
+\tafelfoto{VL06_4_094416}
+\textbf{Angenommen:} \unsicher{($\op{H}$) [oder: (A?)]}
+\[
+  \op{H}=\sum_x h_x\ketbra{x}{x}.
+\]
+Unter $h_x$: „Eigenwerte“; unter $\ketbra{x}{x}$: „Eigenvektoren“. Rechts: „(Hamiltonoperator $\Rightarrow$ hermitesch) $\Rightarrow$ Normal.“
+
+\[
+  i\hbar\,\frac{dU_t}{dt}:=\op{H}U_t
+  \qquad\text{(mit Pfeilen auf $\op{H}$ und $U_t$: „Matrix“)}
+\]
+\textbf{Lösung:}
+\[
+  \eqbox{U_t=\sum_x e^{-\frac{it}{\hbar}h_x}\ketbra{x}{x}}.
+\]
+
+\textbf{LHS}
+\[
+\begin{aligned}
+  \frac{d}{dt}U_t\; &\overset{?}{=}\;
+     \sum_x\frac{d}{dt}\left(e^{-\frac{it}{\hbar}h_x}\right)\ketbra{x}{x}
+   =\sum_x\left(-\frac{i h_x}{\hbar}\right)e^{-\frac{it}{\hbar}h_x}\ketbra{x}{x}.
+\end{aligned}
+\]
+\anm{Die Tafel schreibt links nur $dU_t/dt$, obwohl oben $i\hbar\,dU_t/dt$ steht; rechts steht der Faktor $i\hbar$. So wiedergegeben.}
+\textbf{RHS}
+\[
+\begin{aligned}
+  i\hbar\,\op{H}U_t
+   &=\left(\sum_x h_x\ketbra{x}{x}\right)
+     \left(\sum_{x'}e^{-\frac{it}{\hbar}h_{x'}}\ketbra{x'}{x'}\right)\cdot i\hbar\\
+   &=\sum_x i\hbar h_x e^{-\frac{it}{\hbar}h_x}\ketbra{x}{x}.
+\end{aligned}
+\]
+
+\subsection*{Abgleich mit dem Skript}
+Die Postulate P0--P5 und der Zeitentwicklungsoperator entsprechen Vorlesung 6, „Die Postulate der Quantenmechanik“, besonders den Abschnitten „Die Postulate“ und „Zeitentwicklung“ (\texttt{latex/lectures/de/vl06.tex}, Zeilen 11--106). Eigenwerte, Eigenvektoren, Diagonalisierung, das $\sigma_x$-Beispiel und die Spektralzerlegung der Dynamik entsprechen Vorlesung 5, „Eigenwerte und Diagonalisierung“ sowie „Funktionalkalkül“ (\texttt{latex/lectures/de/vl05.tex}, Zeilen 26--95).
+
+Auf der Tafel stehen zusätzlich die knappe Postulatenübersicht mit den Ja/Nein-Formeln zu P3--P4, der Plan von Einzelteilchen über Vielteilchen zur statistischen und thermodynamischen Physik samt „Schwierig!“, die Herleitung der Spektralformel für $\langle x|\op{A}|y\rangle$ aus der Orthonormalität und die ausgeschriebene Matrixrechnung zu $\sigma_x$. Die Dynamik wird auf der Tafel über die Differentialgleichung hergeleitet; im Skript steht die Spektralformel für $U_t$ bereits im Funktionalkalkül. Nicht auf der Tafel stehen die ausführliche Einordnung und Begründung der Postulate, der Spektralsatz und dessen allgemeiner Beweis, die Eindeutigkeitshinweise zur Diagonalisierung sowie die Erklärungen zum Funktionalkalkül und zur Unitarität von $U_t$.

@@ -1,0 +1,172 @@
+\section{Tafelanschrieb VL 07, 12. November 2026}
+
+\tafelfoto{VL07_1_084725}
+\subsection*{Postulate der QM}
+\begin{merksatz}[P0]
+Die QM ist eine probabilistische Theorie.
+\end{merksatz}
+\begin{merksatz}[P1]
+Jeder Sorte QM Systeme wird ein Hilbertraum $\Hil$ zugeordnet.
+\end{merksatz}
+\begin{skizze}
+Drei verbundene Kästen: Präp. $\longrightarrow$ Dyn. $\longrightarrow$ Mess., danach ein Pfeil nach rechts. Daneben stehen $\mathbb{P}[\text{„ja“}]=?$ und $\mathbb{P}[\text{„nein“}]=?$.
+\end{skizze}
+\subsection*{Beispiele}
+\begin{enumerate}
+\item Für ein \underline{Qubit} ist $\Hil=\mathbb{C}^2$.
+\item Für ein \underline{Qudit} ist $\Hil=\mathbb{C}^d$.
+\item \underline{Spin-$\frac12$-Teilchen}: $\Hil=\mathbb{C}^2$.
+\item \underline{Spin-$\frac d2$-Teilchen}: $\Hil=\mathbb{C}^d$.
+\item Ein Teilchen im \underline{1D Raum}: $\Hil=L^2(\mathbb{R})$ (Raum der quadratintegrierbaren Funktionen),
+\[
+L^2(\mathbb{R})=\left\{f:\mathbb{R}\to\mathbb{C}\;\middle|\;\int_{-\infty}^{\infty}|f(x)|^2\,dx<\infty\right\},\qquad
+\langle f|g\rangle=\int_{-\infty}^{\infty} f^*(x)g(x)\,dx.
+\]
+\end{enumerate}
+
+\tafelfoto{VL07_2_090053}
+\subsection*{1D: Freiheitsgrade Position}
+P0: Prob. Theorie von Teilchen. Wahrscheinlichkeitsverteilungen.
+\begin{skizze}
+Eine horizontale Positionsachse nach rechts, mit zwei glockenförmigen gelben Kurven $p(x)$; rechts ein Pfeil und $\mathbb{R}$, darunter „Position“. Auf der linken Glocke sind zwei Positionen $x$ und $y$ markiert, dazwischen ein Fragezeichen über einem violetten Doppelpfeil; die Fläche unter der Kurve zwischen ihnen ist orange schraffiert.
+\end{skizze}
+\[
+p(x)\geq 0,\qquad \int_{-\infty}^{\infty}p(x)\,dx=1.
+\]
+Befindet sich das Teilchen zwischen $x$ \& $y$?
+\[
+\mathbb{P}[\text{Detektor}\Rightarrow\text{„ja“}]=\int_x^y p(z)\,dz
+\quad\kreide{orange}{=\text{ Fläche unter }p}.
+\]
+\[
+\mathcal{P}=\left\{p:\mathbb{R}\to\mathbb{R}^+\;\middle|\;\int_{-\infty}^{\infty}p(x)\,dx=1\right\}
+\]
+und
+\[
+L^2(\mathbb{R})=\left\{f:\mathbb{R}\to\mathbb{C}\;\middle|\;\int_{-\infty}^{\infty}|f(x)|^2\,dx<\infty\right\}
+\quad\longrightarrow\quad\text{Zustände der QM, 1D Teilchen}.
+\]
+Rechts am Rand steht „ja oder nein?“ und darunter „Position“.
+
+\tafelfoto{VL07_3_091254}
+„$\mathcal{P}$ ist kein Vektorraum!“
+\[
+r(x)\equiv\alpha p(x)+\beta q(x),\qquad x\in\mathbb{R},\quad p(x)\geq0,\quad q(x)\geq0,
+\]
+mit $\alpha,\beta>0$ $(!)$; bei $p(x),q(x)\geq0$ steht ein Häkchen.
+
+\subsection*{Der kleinste Vektorraum}
+\[
+L^2(\mathbb{R})\equiv\text{„minimaler“ oder „kleinster“ Vektorraum aufgebaut von }\mathcal{P}.
+\]
+\begin{beispiel}
+Angenommen: $p(x)\geq0$ und $\int_{-\infty}^{\infty}p(x)\,dx=1$. Mehrere Möglichkeiten, z.B.
+\[
+f(x)=\sqrt{p(x)},\qquad g(x)=\sqrt{p(x)}\,\unsicher{e^{2\theta(x)}}\qquad \theta(x)\in\unsicher{(0,2\pi)}.
+\]
+\[
+\int_{-\infty}^{\infty}|f(x)|^2\,dx=\int_{-\infty}^{\infty}|\sqrt{p}|^2\,dx=1<\infty.
+\]
+\end{beispiel}
+\anm{Im eingekreisten Exponenten bei $g$ ist kein $i$ erkennbar; möglicherweise steht dort $2i\theta(x)$. Das Intervallende ist ebenfalls unsicher: möglicherweise $[0,2\pi)$ statt $(0,2\pi)$.}
+
+\tafelfoto{VL07_4_091412}
+% Detailaufnahme derselben Positionsskizze wie in VL07_2_090053; deren übriger Inhalt ist dort vollständig transkribiert.
+\begin{skizze}
+Zusätzliche Details der wiederholten Skizze: Senkrechte Achse mit „Re“ nach oben und „Im“ nach unten. Die Kurve $g$ ist rot und oszilliert um die Achse; daneben ist die gelbe Dichte $p(x)$ eingezeichnet. Die Positionen $x,y$ und der violette Doppelpfeil mit Fragezeichen entsprechen Foto 2. Ein roter Pfeil zeigt auf $g$, dazu der Hinweis „$\to$ Web Kurs“.
+\end{skizze}
+
+\tafelfoto{VL07_5_093157}
+\subsection*{Beispiel: in 3D. Bemerkung $L^2(\mathbb{R})$}
+\[
+L^2(\mathbb{R}^3)=\left\{f:\mathbb{R}^3\to\mathbb{C}\;\middle|\;\int_{-\infty}^{\infty}\!\int_{-\infty}^{\infty}\!\int_{-\infty}^{\infty}|f(x)|^2\,dx<\infty\right\}.
+\]
+\[
+u(x)=1\quad\forall x,\qquad u\notin L^2(\mathbb{R}),\qquad
+\int_{-\infty}^{\infty}|u(x)|^2\,dx=\int_{-\infty}^{\infty}1\,dx=\infty.
+\]
+\begin{merksatz}[P2]
+Ein Präparierverfahren wird charakterisiert durch einen Zustand bzw. Dichtematrix. Das ist ein positiver $\rho$ auf $\Hil$ mit $\tr(\rho)=1$. Speziell für reine Zustände ist
+\[
+\rho=|\psi\rangle\langle\psi|\quad\text{wobei }|\psi\rangle\in\Hil.
+\]
+Sonderfall:
+\[
+\rho=|\psi\rangle\langle\psi|\quad\Longleftrightarrow\quad |\psi\rangle\in\Hil.
+\]
+\end{merksatz}
+Auf der rechten Seite steht außerdem
+\[
+f(x)=\begin{cases}\dfrac{1}{x^s},&x>1,\\[2pt]0,&x\leq1,\end{cases}
+\qquad s<\tfrac12.
+\]
+Darunter: „$\psi$ welcher $s$?“ und „Zustand bzw. Dichtematrix ist für reine Zustände idealisiert!“; Pfeil zu „Ohne Rauschen. Ohne Umgebung.“
+\anm{Die Tafel gibt bei der Frage nach der Integrierbarkeit ausdrücklich $s<\tfrac12$ an; dies widerspricht dem Konvergenzverhalten des Integrals.}
+
+\tafelfoto{VL07_6_094106}
+\begin{merksatz}[P3]
+Ein Detektor ist gegeben durch einen Operator $\hat{F}:\Hil\to\Hil$ mit $0\leq\hat{F}\leq\mathbb{I}$.
+\end{merksatz}
+\begin{merksatz}[P4]
+Die Ansprechhäufigkeit eines Detektors $\hat{F}$ an einem gemäß $\rho$ präparierten System ist
+\[
+P_{\mathrm{ja}}=\tr(\rho\hat{F}).
+\]
+In einem reinen Zustand $|\psi\rangle$ spezialisiert dieser Ausdruck zu $\langle\psi|\hat{F}|\psi\rangle$.
+\end{merksatz}
+\begin{skizze}
+Drei Kästen, verbunden von links nach rechts: „Prep.“, „Dyn.“ und „Mess.“.
+\end{skizze}
+\subsection*{Beispiel: Qubit}
+\textbf{Detektor:} „Qubit befindet sich in Zustand $|0\rangle$“
+\[
+\hat{F}=|0\rangle\langle0|.
+\]
+\textbf{Präp.:}
+\[
+\text{(i)}\quad\rho=\begin{pmatrix}p&0\\0&1-p\end{pmatrix},\qquad 0\leq p\leq1,
+\]
+\[
+\text{(ii)}\quad\rho=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}
+\equiv |\psi\rangle\langle\psi|=\begin{pmatrix}1/\sqrt2\\1/\sqrt2\end{pmatrix}
+\begin{pmatrix}1/\sqrt2&1/\sqrt2\end{pmatrix}.
+\]
+
+\tafelfoto{VL07_7_094844}
+\begin{enumerate}
+\item[(i)]
+\[
+\mathbb{P}[\text{„}|0\rangle\text{“}]=\text{„ja“}]=\tr(\rho\hat{F})
+=\tr\!\left[\begin{pmatrix}1&0\\0&0\end{pmatrix}
+\begin{pmatrix}p&0\\0&1-p\end{pmatrix}\right]=p,
+\]
+\[
+\mathbb{P}[\text{„Nicht }|0\rangle\text{“}]=1-\tr(\rho\hat{F})=1-p.
+\]
+\item[(ii)]
+\[
+\mathbb{P}[\text{„ja“}]=\tr(\rho\hat{F})
+=\tr\!\left[\begin{pmatrix}1&0\\0&0\end{pmatrix}
+\begin{pmatrix}\frac12&\frac12\\\frac12&\frac12\end{pmatrix}\right]=\frac12.
+\]
+\end{enumerate}
+Setzen wir $p=\frac12$: kein Unterschied zwischen
+\[
+\begin{pmatrix}\frac12&0\\0&\frac12\end{pmatrix}
+\quad\&\quad
+\begin{pmatrix}\frac12&\frac12\\\frac12&\frac12\end{pmatrix}.
+\]
+Wenn wir nur $\hat{F}$-Detektoren besitzen $\Rightarrow$ effektiv gleich.
+
+\textbf{Detektor 2:}
+\[
+\hat{C}=|+\rangle\langle+|=\begin{pmatrix}\frac12&\frac12\\\frac12&\frac12\end{pmatrix},\qquad
+q=\tr(\rho\hat{C})=\begin{cases}\frac12,&\text{(i)},\\1,&\text{(ii)}.\end{cases}
+\]
+
+\subsection*{Abgleich mit dem Skript}
+\begin{itemize}
+\item \textbf{VL01}, Abschnitt „Was eine physikalische Theorie liefert“ (\texttt{latex/lectures/de/vl01.tex}, Zeilen 49--56): P0 und das Präparation-Dynamik-Messung-Schema. Abschnitt „Wahrscheinlichkeit für Physiker“ (Zeilen 63--71) liefert den allgemeinen Wahrscheinlichkeitsrahmen.
+\item \textbf{VL06}, Abschnitt „Die Postulate“ (\texttt{latex/lectures/de/vl06.tex}, Zeilen 11--29 und 49--85): P0 bis P4, Hilbertraum, Zustände, Detektoren und Spurregel. Im Skript fehlen die Tafelbeispiele Spin-$\frac12$, die Aussage „$\mathcal{P}$ ist kein Vektorraum“, die Beschreibung von $L^2$ als „kleinster“ Vektorraum, die vielen Wellenfunktionen gleicher Dichte sowie die beiden konkreten Qubit-Präparationen samt Vergleich der Detektoren $F$ und $C$.
+\item \textbf{VL07}, Abschnitt „Die Positionsbasis“ (\texttt{latex/lectures/de/vl07.tex}, Zeilen 15--35) und „Ein Teilchen in einer Dimension“ (Zeilen 39--67): $L^2(\mathbb{R})$, Positionsverteilung und deren Integral als Wahrscheinlichkeit. Die Tafel ergänzt dazu die Menge $\mathcal{P}$ der Dichten, die Skizze mit dem Intervall $[x,y]$, die Phasenmehrdeutigkeit bei fester Dichte und den 3D-Gegenversuch mit der konstanten Funktion bzw. $x^{-s}$. Die Tafel behandelt nicht die Positionsbasis mit Dirac-Delta, den Ortsdetektor als Integralprojektor, Orts-/Impuls-/Energieoperatoren oder P5.
+\end{itemize}

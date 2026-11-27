@@ -1,0 +1,208 @@
+\section{Sitzung VL 06, Freitag, 6. November 2026}
+
+\tafelfoto{VL06_1_090636}
+\subsection*{Die Postulate der QM}
+\begin{description}
+  \item[P0] QM $=$ Probabilistische Theorie (Wahrscheinlichkeitstheorie)
+  \item[\underline{P1}] Zustandsraum $=$ Hilbertraum $\Hil$
+  \item[\underline{P2}] Präparationen: \quad \underline{Präparierverfahren}:\\
+    \underline{Dichte operator}: \quad $\rho\geq 0$ (Positiv); \ $\tr(\rho)=1$.
+  \item[\underline{P3}] \underline{Detektoren}: \quad
+    $F$ (positiv) $=$ „ja“; \ $\mathbb{I}-F$ (positiv) $=$ „nein“\\
+    \hspace*{8em}$(F\geq 0)$\hspace*{8em}$(\mathbb{I}-F\geq 0)$
+  \item[\underline{P4}] \underline{Born'sche Regeln}: \quad
+    $p_{\mathrm{ja}}=\tr(\rho\cdot F)$; \quad
+    $\unsicher{\mathbb{P}}_{\mathrm{nein}}=\tr\bigl(\rho\cdot(\mathbb{I}-F)\bigr)$
+  \item[\underline{P5}] Dynamik $\Rightarrow$ „Unitär operator $U_t\equiv$
+    „Zeitentwicklungsoperator“.
+\end{description}
+\anm{Das erste Symbol in P4 ist ein kleines $p$, das zweite hat einen zusätzlichen
+Strich, eher $\mathbb{P}$. Unter P4 ein waagrechter Strich über die halbe Tafel.
+In P0 ist das Wort „Theorie“ als „Theorze“ geschrieben.}
+
+\tafelskizze[0.42]{VL06_1_plan}{Rechts „\underline{Plan}.“ Eine geschwungene Linie
+trennt die Postulate vom Plan; an ihrem oberen Ende „(1)“. Drei Teile mit
+geschweiften Klammern: „\underline{Teil I}“ (Einzelne Teilchen), „\underline{Teil II}“
+$2\to$ unendlich Teilchen, „Teil III“. Daneben, durch einen senkrechten Pfeil nach
+unten verbunden: „\underline{QM}: Mikroskopische Physik: (Elementarteilchen: $e^-$,
+$\gamma$, \ldots, H, \ldots, $g$ (Graviton?))“; „P6, P7.“; „$N=10^{23}$“, daneben
+„Schwierig!“ und zwei Kästchen, oben eines mit einem Punkt, ein gepunkteter Pfeil
+nach unten zu einem mit vielen Punkten; „\underline{Statistische Physik}:“
+(eingerahmt); „Makroskopische Physik“ mit Pfeil nach unten; „\underline{Thermodynamik}.“}
+
+\tafelfoto{VL06_2_092311}
+\eingekreist{P5'}\quad \underline{Schrödinger}.
+\hfill \underline{Hamiltonoperator}: $\Leftrightarrow$ Jedem System
+\qquad $\op{H}^{+}=\op{H}$
+
+\textbf{\underline{Dynamik}:}
+\[
+  \frac{dU_t}{dt}=-i\hbar\,\op{H}\,U_t\ \ \eingekreist{?}
+  \quad\Longrightarrow\quad \text{Setze } U_0=\mathbb{I}.\ \to\ U_t
+  \qquad(\text{Schrödinger gl.})
+\]
+\anm{Der Faktor ist $-i\hbar$, klar lesbar, kein $-i/\hbar$; daneben ein eingekreistes
+Fragezeichen. Auf Foto~4 steht die Gleichung als
+$i\hbar\,\frac{dU_t}{dt}\overset{!}{=}\op{H}U_t$; mit $U_t=\sum_x e^{-\frac{it}{\hbar}h_x}\ketbra{x}{x}$
+(Foto~4) passt nur $-\frac{i}{\hbar}$. Vermutlich ein Versehen an der Tafel, das
+auf Foto~4 berichtigt ist.}
+Rechts eine geschweifte Klammer über die Zeilen; darunter ein waagrechter Strich
+über die ganze Tafel.
+
+\textbf{\underline{Eigenwerte} \& \underline{Eigenvektoren}.}\quad
+\underline{Def}: Ein Vektor $\ket{v}\neq0$ heißt \underline{Eigenvektor} von $\op{A}$
+zum \underline{Eigenwert} $\lambda\in\mathbb{C}$, wenn
+\[
+  \kreidebox{gelb}{\op{A}\ket{v}=\lambda\ket{v}}
+\]
+\tafelskizze[0.25]{VL06_2_beliebig}{In Gelb: eine Matrix $\underline{\underline{\op{A}}}$
+mal eine Spalte $\underline{w}$, über der Spalte „Beliebig!“ mit Pfeil; darunter
+$\neq\lambda\,\underline{w}$.}
+
+$\op{A}$ heißt \underline{diagonal} in der \underline{Orthonormalbasis} $\{\ket{x}\}$, wenn
+\[
+  \langle x|\op{A}|y\rangle=\delta_{x,y}\,a_x.\qquad(*)
+\]
+(gilt für alle $\op{A}^{+}\op{A}=\op{A}\op{A}^{+}$ $\Rightarrow$ „normal“)
+\anm{„$(*)$“ steht unter $|y\rangle$; der Rahmen um die Eigenwertgleichung ist gelb.}
+
+\tafelfoto{VL06_3_093408}
+\[
+  (*)\Rightarrow\ \op{A}\ket{y}=a_y\ket{y}.
+\]
+\[
+  (*)\Rightarrow\ \op{A}=\sum\eingekreist{a_z}\ketbra{z}{z}\qquad a_z\in\mathbb{C}
+\]
+Von $\op{A}$ ein Bogen zurück zu $\langle x|\op{A}|y\rangle$:
+\[
+  \langle x|\op{A}|y\rangle=\sum_z\eingekreist{a_z}\,
+  \underbrace{\eingekreist{\braket{x}{z}}}_{\delta_{x,z}}
+  \eingekreist{\braket{z}{y}}
+  =a_x\,\delta_{x,y}
+\]
+Über $\braket{z}{y}$: „Kronecker“ $\downarrow\ \delta_{z,y}$.
+
+\textbf{Orthonormal\underline{basis}:}
+\begin{enumerate}
+  \item[(i)] $\braket{x}{y}=0$, \quad $x\neq y$
+  \item[(ii)] $\|x\|=\braket{x}{x}=1$
+  \item[(iii)] $\forall\,\ket{v}\in\Hil$: \quad $\ket{v}=\sum_x v_x\ket{x}$.
+\end{enumerate}
+
+\textbf{\underline{Beispiel}:}\quad
+$\op{A}=\begin{pmatrix}0&1\\1&0\end{pmatrix}$
+\[
+  \ket{x_0}=\frac1{\sqrt2}\bigl(\ket{0}+\ket{1}\bigr),\quad a_0=1;\qquad
+  \ket{x_1}=\frac1{\sqrt2}\bigl(\ket{0}-\ket{1}\bigr),\quad a_1=-1
+\]
+Über $\ket{0}$ und $\ket{1}$ Doppelpfeile von $\begin{pmatrix}1\\0\end{pmatrix}$ und
+$\begin{pmatrix}0\\1\end{pmatrix}$.
+\[
+  \op{A}\overset{\text{Ü}}{=}1\cdot\ketbra{x_0}{x_0}+(-1)\,\ketbra{x_1}{x_1}
+  =\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}
+  -\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}
+\]
+\anm{Über dem ersten Gleichheitszeichen „Ü“. Die Zeile endet mit der zweiten Matrix;
+ein „$=\sigma_x$“ steht nicht da.}
+
+\tafelfoto{VL06_4_094416}
+\textbf{\underline{Angenommen}:} \unsicher{$(**)$}\quad
+$\op{H}=\sum_x h_x\ketbra{x}{x}$
+\qquad(Hamiltonoperator $\Rightarrow$ hermitesch) $\Rightarrow$ Normal.
+
+Unter $h_x$ ein Pfeil von „\underline{Eig.werte}“, unter $\ketbra{x}{x}$ eine Klammer mit
+„Eigenvektoren“.
+\anm{In der Klammer nach „Angenommen“ zwei Sternchen, schnell geschrieben; ein
+einzelnes $(*)$ wie auf Foto~3 ist nicht ganz auszuschließen. Kein $\op{H}$, kein $A$.}
+\[
+  i\hbar\,\frac{dU_t}{dt}\overset{!}{=}\eingekreist{\op{H}\,U_t}
+\]
+Über $\op{H}$ und $U_t$ je ein Pfeil von „Matrix“.
+\anm{Vor $\op{H}$ ist etwas weggewischt; Reste eines $\hbar$ sind zu sehen.}
+
+\textbf{\underline{Lösung}:}
+\[
+  \kreidebox{gelb}{U_t=\sum_x e^{-\frac{it}{\hbar}h_x}\ketbra{x}{x}}
+\]
+
+\underline{LHS}
+\[
+  \frac{d}{dt}U_t\overset{?}{=}\sum_x\frac{d}{dt}\Bigl(e^{-\frac{it\,h_x}{\hbar}}\Bigr)\ketbra{x}{x}
+  =\sum_x\Bigl(\frac{-ih_x}{\hbar}\Bigr)e^{-\frac{it\,h_x}{\hbar}}\ketbra{x}{x}
+\]
+\anm{Links steht nur $\frac{d}{dt}U_t$, ohne das $i\hbar$ der Gleichung darüber; so an
+der Tafel.}
+
+\underline{RHS}
+\[
+  i\hbar\,\op{H}U_t\overset{?}{=}
+  \Bigl(\sum_x h_x\ketbra{x}{x}\Bigr)
+  \Bigl(\sum_{x'}e^{-\frac{it}{\hbar}h_{x'}}\ketbra{x'}{x'}\Bigr)\cdot i\hbar
+  \overset{\text{Ü}}{=}\sum_x i\hbar\,h_x\,e^{-\frac{it\,h_x}{\hbar}}\ketbra{x}{x}
+\]
+
+\subsection*{Abgleich mit dem Skript}
+\abgleich{a}
+Vorlesung~6, „Die Postulate“ und „Zeitentwicklung“ (\skript{vl06}{11--26},
+\skript{vl06}{49--52}, \skript{vl06}{60--62}, \skript{vl06}{98--106}). Der Plan:
+Vorlesung~1, \skript{vl01}{59}. Eigenwerte, Eigenvektoren, „diagonal“:
+Vorlesung~5, \skript{vl05}{26--33}; das Beispiel $\begin{pmatrix}0&1\\1&0\end{pmatrix}$:
+\skript{vl05}{59--69}. Orthonormalbasis: Vorlesung~3, \skript{vl03}{84--106}.
+Die Lösung $U_t=\sum_x e^{-ith_x/\hbar}\ketbra{x}{x}$: \skript{vl05}{80--84}. Die
+Differentialgleichung für die Zeitentwicklung: Vorlesung~8, \skript{vl08}{8--21}.
+
+\abgleich{b}
+\begin{itemize}
+  \item Der Plan des Kurses mit Teil I (einzelne Teilchen), Teil II ($2\to$ unendlich
+    Teilchen), Teil III; Elementarteilchen bis zum Graviton mit Fragezeichen; „P6, P7“
+    für Mehrteilchensysteme; $N=10^{23}$ „Schwierig!“; statistische Physik,
+    makroskopische Physik, Thermodynamik (Foto 1). Das Skript hat die Leiter nur in
+    einem Satz und als Web-Demo (\skript{vl01}{59--61}); „P6, P7“ kommt im Skript nicht
+    vor.
+  \item P3 als Paar „$F$ (positiv) $=$ ja, $\mathbb{I}-F$ (positiv) $=$ nein“ und P4 mit
+    beiden Wahrscheinlichkeiten, $p_{\mathrm{ja}}=\tr(\rho F)$ und
+    $\mathbb{P}_{\mathrm{nein}}=\tr(\rho(\mathbb{I}-F))$ (Foto 1). Das Skript schreibt
+    $0\leq\op{F}\leq\mathbb{I}$ und erklärt es (\skript{vl06}{50--52}); die Formel
+    für „nein“ steht nicht da.
+  \item Die Zeitentwicklung als Differentialgleichung für den Operator $U_t$ mit
+    Anfangswert $U_0=\mathbb{I}$ („P5'“, Foto 2), und die Probe, dass
+    $U_t=\sum_x e^{-ith_x/\hbar}\ketbra{x}{x}$ sie löst, LHS gegen RHS (Foto 4). Das
+    Skript leitet in \skript{vl08}{9--21} die Gleichung für $\ket{\Psi(t)}$ aus P5 her,
+    in der Gegenrichtung, und hat keine Gleichung für $U_t$ selbst.
+  \item Das Bild „Matrix mal beliebiger Vektor $\neq\lambda w$“ zur Eigenwertgleichung
+    (Foto 2).
+  \item Die Rechnung $\langle x|\op{A}|y\rangle=\sum_z a_z\braket{x}{z}\braket{z}{y}=a_x\delta_{x,y}$
+    aus $\op{A}=\sum_z a_z\ketbra{z}{z}$ und die Folgerung $\op{A}\ket{y}=a_y\ket{y}$
+    (Foto 3). Das Skript nennt beide Formen gleichwertig (\skript{vl05}{31}) und sagt
+    „jeder Basisvektor ist also ein Eigenvektor“ (\skript{vl05}{33}), ohne diese Rechnung.
+  \item Das Beispiel $\sigma_x$ (an der Tafel $\op{A}$) wird als
+    $1\cdot\ketbra{x_0}{x_0}+(-1)\ketbra{x_1}{x_1}$ mit ausgeschriebenen Matrizen
+    zusammengesetzt (Foto 3); das Skript baut daraus $\op{U}$ (Hadamard)
+    (\skript{vl05}{65--68}).
+\end{itemize}
+
+\abgleich{c}
+Der Kasten „Zum Status der Postulate“, die Warnung zu Zuständen und Wellenfunktionen,
+Mischungen, das Qubit-Beispiel und die Übung (\skript{vl06}{13--47}); die Erklärung von
+$0\leq\op{F}\leq\mathbb{I}$, Effekte, POVM, Observablen (\skript{vl06}{52--85});
+der Erwartungswert in P5, Schrödinger- und Heisenbergbild (\skript{vl06}{99--104});
+der Eigenraum, die Konstruktion von $\op{U}=\sum_x\ketbra{x}{\phi_x}$, die
+Orthogonalität der Eigenvektoren, der Spektralsatz (\skript{vl05}{29--57}); der
+Funktionalkalkül allgemein (\skript{vl05}{77--84}).
+
+\abgleich{d}
+\begin{itemize}
+  \item Der Hamiltonoperator heißt an der Tafel $\op{H}$, im Skript $\op{\Ham}$
+    (\skript{vl06}{99}); seine Eigenwerte an der Tafel $h_x$, im Skript $E_x$
+    (\skript{vl05}{80}).
+  \item $U_t$ an der Tafel ohne Hut, $\op{H}$ und $\op{A}$ mit Hut; $F$ in P3, P4 ohne
+    Hut. Im Skript $\op{U}_t$, $\op{F}$.
+  \item P1: Tafel „Zustandsraum $=$ Hilbertraum“. Das Skript warnt ausdrücklich: „Der
+    Hilbertraum beschreibt \emph{nicht} unmittelbar die Zustände“, die Zustände sind
+    Operatoren (\skript{vl06}{27}); in den Web-Teilen heißt „Zustandsraum“ die Menge
+    aller Zustände (\skript{vl06}{55}).
+  \item P4: Tafel „Born'sche Regeln“, Skript ohne Namen (\skript{vl06}{61}).
+  \item Norm: Tafel $\|x\|=\braket{x}{x}$, Skript $\norm{\psi}=\sqrt{\braket{\psi}{\psi}}$
+    (\skript{vl03}{70}).
+  \item Die Kronecker-Deltas mit Komma im Index, $\delta_{x,y}$; Skript $\delta_{xy}$.
+\end{itemize}

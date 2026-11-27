@@ -1,0 +1,32 @@
+# Crops of the drawings on the board, cut by blackboard/build.sh into blackboard/build/skizzen/.
+# One line per crop: name  photograph  geometry (ImageMagick WxH+X+Y, pixels of the full photograph).
+# The photographs are the student's and are not committed; neither are the crops.
+#
+# VL02
+VL02_1_ball        VL02_1_091009  1300x820+80+430
+VL02_1_ablauf      VL02_1_091009  2150x560+1280+380
+VL02_4_wuerfel     VL02_4_093141  560x330+1840+1080
+# VL03
+VL03_2_raeume      VL03_2_090423  640x620+2510+400
+VL03_5_skalar      VL03_5_094319  1150x410+1280+15
+# VL05
+VL05_2_zeitentw    VL05_2_085539  1050x260+1620+420
+VL05_3_beobachtung VL05_3_090555  1120x780+1180+470
+VL05_4_spur        VL05_4_091716  2250x420+1300+950
+VL05_5_matrixelement VL05_5_092818 1330x460+170+60
+# VL06
+VL06_1_plan        VL06_1_090636  1700x1260+1950+60
+VL06_2_beliebig    VL06_2_092311  680x620+2880+660
+# VL07
+VL07_1_ablauf      VL07_1_084725  1150x170+1820+190
+VL07_2_skizze      VL07_2_090053  1750x260+620+20
+VL07_4_skizze      VL07_4_091412  1750x300+600+0
+VL07_6_ablauf      VL07_6_094106  760x200+350+590
+# VL08
+VL08_1_postulate   VL08_1_084313  3300x380+80+40
+VL08_2_fj          VL08_2_085206  1250x240+2350+20
+VL08_3_ortsket     VL08_3_090912  1600x260+500+530
+# VL09
+VL09_1_wellen      VL09_1_085015  1260x300+70+960
+VL09_3_xop         VL09_3_090447  760x540+560+620
+VL09_6_raster      VL09_6_094241  1250x430+340+620

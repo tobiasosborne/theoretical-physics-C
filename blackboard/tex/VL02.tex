@@ -1,0 +1,257 @@
+\section{Sitzung VL 02, Freitag, 23. Oktober 2026}
+
+% Reihenfolge: Fotos 1, 4, 2, 3, 5, 6. Foto 4 (09:31) zeigt eine andere Tafel
+% als Foto 3 (09:30); ihr Inhalt (Ergebnismenge, Präparation, Ja-Nein-Messung,
+% Würfel) wird auf Foto 2 (09:20) schon vorausgesetzt.
+\anm{Reihenfolge nach dem Inhalt: Fotos 1, 4, 2, 3, 5, 6. Die Tafel von Foto~4
+wurde erst nach Foto~3 fotografiert, aber vor der von Foto~2 beschrieben: Foto~2
+setzt $X=\{1,\ldots,6\}$ und die Ja-Nein-Fragen von Foto~4 voraus.}
+
+\tafelfoto{VL02_1_091009}
+\begin{merksatz}
+Die QM ist eine \underline{probabilistische} Theorie: Sie liefert Vorhersagen in
+Form von \underline{Wahrscheinlichkeiten}.
+\end{merksatz}
+% Rahmen gelb, Unterstreichungen rot.
+
+Experimente $\Longrightarrow$
+
+\tafelskizze[0.42]{VL02_1_ball}{Links eine senkrechte Achse mit der Marke $p$,
+unten $x=$„$0$“. Am oberen Ende einer weißen, nach rechts abfallenden Rampe
+sitzt eine schraffierte Kugel. Ein gelber Pfeil führt von der Kugel nach rechts
+zu einer schmalen, hohen Spitze, die mehrfach in Orange nachgezogen ist; um ihren
+Fuß mehrere gelbe Kreise. Eine geschweifte Linie unter der Achse reicht von
+$x=$„$0$“ bis zur Spitze und trägt die Marke $D$. Unter der Spitze in Gelb:
+$M\ 1{,}3\,\mathrm{m}$.}
+
+\tafelskizze[0.8]{VL02_1_ablauf}{Drei Kästen, durch Linien verbunden; unter
+den ersten beiden „Präparation $+$ Durchführung“, beide gelb umrahmt, unter dem
+dritten „Messung“; vom dritten ein Pfeil zu „Ergebnis.“}
+
+Unter dem gelben Rahmen in Gelb: „Präparation“.
+\[
+  1\ \text{„Experiment“}\ \longrightarrow\ \text{Ein Ergebnis \ldots\ z.\,B. } 1{,}3\,\mathrm{m}
+\]
+Unter der $1$ ein gelber gestrichelter Pfeil nach unten. Darunter in Gelb:
+\[
+  \kreide{gelb}{1{,}3;\ 1{,}4;\ 1{,}29\ \ldots}
+\]
+
+\tafelfoto{VL02_4_093141}
+\subsection*{Ergebnisse \& Präparationen}
+\begin{itemize}
+  \item[$*$] Die Menge der möglichen Ergebnisse
+    $X=\{\text{Positionen } x\geq 0\}$, „Zustandsraum“
+  \item[$*$] Präparationen $\to$ Wahrscheinlichkeitsverteilung $p:X\to\mathbb{R}^+$
+  \item[$*$] Messungen. $\to$ „ja/nein“ \qquad
+    $1{,}2\leq\text{Ballposition}\leq 1{,}4$
+\end{itemize}
+Rechts daneben: $S\subset X$; unter $S$ ein Pfeil von „ja“ nach oben, daneben
+„sonst „nein““.
+
+\subsection*{Wahrscheinlichkeiten}
+\[
+  p(x)\geq 0,\quad x\in X;\qquad \sum_{x\in X}p(x)=1
+\]
+
+\textbf{\underline{Beispiel}:} $X=\{1,2,3,4,5,6\}$ \quad
+$\leftarrow$ „Ergebnisraum“
+\[
+  p(1)=\tfrac16,\qquad p(2)=\tfrac16\ \ldots
+\]
+\tafelskizze[0.22]{VL02_4_wuerfel}{Ein Kasten, darin unten ein kleiner Würfel.}
+
+Das Beispiel ist durch Linien vom übrigen Anschrieb abgetrennt.
+
+\tafelfoto{VL02_2_092014}
+\[
+  S\subset X\qquad \text{Teilmengen } S\ \Longleftrightarrow\ \text{„ja/nein“ Fragen}
+\]
+Messungen $=$ alle möglichen Teilmengen; z.\,B. $X=\{1,2,3,4,5,6\}$ \hfill
+\eingekreist{$2^6$}
+\[
+  \eingekreist{\varnothing},\quad \{1\},\quad \{1,2\},\ \ldots\ \ldots\quad
+  \eingekreist{\{1,2,3,4,5,6\}}
+\]
+\anm{Unter $\{1\}$ steht ein senkrechtes Gleichheitszeichen und darunter $S$,
+über dem Summenzeichen der nächsten Zeile; unter der eingekreisten Menge ebenfalls
+ein senkrechtes Gleichheitszeichen, ohne etwas darunter.}
+\[
+  \mathbb{P}[\text{„ja“}]=\sum_{x\in S}p(x)
+  \qquad\Big\downarrow\qquad
+  \mathbb{P}[S]=\sum_{x\in S}p(x)
+\]
+Von $\{1,2\}$ ein Doppelpfeil nach unten zu:
+\[
+  \text{z.\,B. } \mathbb{P}[\text{„ja“}]=\sum_{x\in\{1,2\}}p(x)
+  =p(1)+p(2)=\tfrac16+\tfrac16=\tfrac13
+\]
+\[
+  \mathbb{P}[\text{„nein“}]=1-\mathbb{P}[\text{„ja“}]
+\]
+Rechts, durch einen senkrechten Strich abgetrennt:
+\[
+  S_{\mathrm{ja}}=\{1,2\}\ \ \text{„ja“},\qquad
+  S_{\mathrm{nein}}=\{3,4,5,6\},\qquad
+  S_{\mathrm{nein}}=X\setminus S_{\mathrm{ja}}
+\]
+
+\tafelfoto{VL02_3_093048}
+\[
+  \mathbb{P}=\text{Wahrscheinlichkeitsmaß}\quad\longleftarrow\quad
+  \text{Verteilung: } p:X\to\mathbb{R}^+
+\]
+\[
+  \mathbb{P}:\mathcal{P}(X)\to\mathbb{R}^+
+\]
+Unter $\mathcal{P}(X)$ ein Pfeil von: „Menge aller Teilmengen von $X$.“
+
+Für disjunkte Teilmengen:
+\[
+  \underline{\mathbb{P}[S_1\cup S_2]}=\mathbb{P}[S_1]+\mathbb{P}[S_2].
+\]
+Darüber „Unabhängigkeit“ mit einem Pfeil auf diese Gleichung.
+\anm{Der Haken nach „Unabhängigkeit“ ist ein Pfeil nach links unten, kein
+Fragezeichen; das Wort ist keine Überschrift.}
+\[
+  \text{z.\,B. } S_1=\{1,2\},\quad S_2=\{3,4\},\qquad S_1\cup S_2=\{1,2,3,4\}
+\]
+Rechts, durch einen senkrechten Strich abgetrennt:
+\[
+  S_1\cap S_2=\{2\};\qquad
+  \text{z.\,B. } S_1=\{1,2\},\quad S_2=\{2,3\},\qquad
+  S_1\cup S_2=\{1,2,3\}
+\]
+\[
+  \mathbb{P}[S_1\cup S_2]\neq\mathbb{P}[\{1,2\}]+\mathbb{P}[\{2,3\}].
+\]
+
+\tafelfoto{VL02_5_094111}
+\subsection*{Erwartungswert:}
+\underline{z.\,B.} $f=$ „Gewinn“ \qquad $f:X\to\mathbb{R}$ \qquad
+$f=$ „Observable“ (\underline{Beliebige} \underline{Funktionen})
+\[
+  f(1)=-1\,\text{€},\quad f(2)=0\,\text{€},\quad f(3)=1\,\text{€},\quad
+  f(4)=2\,\text{€},\quad f(5)=f(6)=3\,\text{€}.
+\]
+Im Schnitt wie viel \unsicher{$\Rightarrow$}?
+\anm{Zwischen „viel“ und dem Fragezeichen ein kurzes Zeichen, eher $\Rightarrow$
+oder $=$; ein €-Zeichen ist nicht zu erkennen.}
+Darunter ein senkrechtes Gleichheitszeichen von „Im Schnitt“ zu
+\[
+  \mathbb{E}[f]\equiv\sum_{x\in X}p(x)f(x).
+\]
+
+$N$ Wiederholungen:
+\[
+  \frac1N\sum_{j=1}^{N}f(x_j)\approx\sum_{x\in X}
+  \eingekreist{\dfrac{N(x)}{N}}\,f(x).
+\]
+\anm{In der eingekreisten Bruchzahl ist $N(x)$ noch einmal eingekreist; unter
+dem Kreis ein durchgestrichenes Zeichen, darunter $p(x)$, das mit einem Strich
+auf die eingerahmte Gleichung unten zeigt.}
+\[
+  \text{Häufigkeit von } x:\quad \frac{N(x)}{N_{\mathrm{ges}}}\approx p(x)
+  \qquad
+  \eqbox{\lim_{N\to\infty}\frac{N(x)}{N_{\mathrm{ges}}}=p(x)}
+\]
+% Rahmen nur oben und links.
+
+\tafelfoto{VL02_6_095009}
+\subsection*{Varianz.}
+\[
+  \begin{array}{llll}
+    & & \text{Erwartungswert} \\[2pt]
+    (N=\infty) & \text{Theoretisch} & \mathbb{E}[f]=\displaystyle\sum_{x\in X}p(x)f(x), \\[12pt]
+    (N\text{-mal}) & \text{Praktisch} & \displaystyle\sum_{x\in X}\frac{N(x)}{N}f(x)
+  \end{array}
+\]
+\anm{Vor der zweiten Summe ist etwas weggewischt.}
+\[
+  \text{Wie groß?}\qquad \mathbb{E}[f]-\sum_{x\in X}\frac{N(x)}{N}f(x)
+\]
+\[
+  \operatorname{Var}[f]=\mathbb{E}\bigl[(f-\mathbb{E}[f])^2\bigr]
+  \overset{\text{Ü}}{=}\mathbb{E}[f^2]-\mathbb{E}[f]^2.
+\]
+\anm{Über dem zweiten Gleichheitszeichen steht „Ü“ (Übung), kein Ausrufezeichen.}
+
+\textbf{\underline{Kontinuierliche}:}
+\begin{gather*}
+  p(x)\geq 0,\qquad \int_{-\infty}^{\infty}p(x)\,dx\equiv 1;\qquad
+  \mathbb{P}[[a,b]]\equiv\int_a^b p(x)\,dx;\\
+  \mathbb{E}[f]\equiv\int_{-\infty}^{\infty}p(x)f(x)\,dx.
+\end{gather*}
+\anm{Alle drei Gleichheitszeichen dieser Zeile haben drei Striche.}
+
+\subsection*{Abgleich mit dem Skript}
+\abgleich{a}
+Vorlesung~1, \texttt{vl01.tex}: Merksatz „Die wichtigste Aussage“
+(\skript{vl01}{41--43}); Kasten „Jedes Experiment in drei Schritten“
+(\skript{vl01}{52--57}); „Ergebnisse und Präparationen“ (\skript{vl01}{66--71}),
+das Würfelbeispiel (\skript{vl01}{87--89}) und die Additivität mit
+Wahrscheinlichkeitsmaß (\skript{vl01}{95--99}); „Messungen und Erwartungswert“
+(\skript{vl01}{101--114}); „Ja-Nein-Messungen“ (\skript{vl01}{128--137}); „Varianz
+und Determinismus“, nur die Definition (\skript{vl01}{145--150}); „Kontinuierliche
+Ergebnisse“, nur die Formeln (\skript{vl01}{174--181}).
+
+\abgleich{b}
+\begin{itemize}
+  \item Das Kugel-Experiment als durchgehendes Beispiel (Fotos 1, 4): eine Kugel
+    rollt eine Rampe hinab, das Ergebnis ist eine Position, z.\,B.
+    $1{,}3\,\mathrm{m}$; Wiederholungen geben $1{,}3;\ 1{,}4;\ 1{,}29$; die
+    Ergebnismenge ist $X=\{\text{Positionen } x\geq 0\}$; eine Ja-Nein-Messung ist
+    „$1{,}2\leq\text{Ballposition}\leq 1{,}4$“. Das Skript hat nur Würfel und den
+    Lichtstrahl (\skript{vl01}{53}).
+  \item Ja-Nein-Fragen entsprechen den Teilmengen, also gibt es beim Würfel
+    $2^6$ davon (Foto 2). Das Skript sagt die Entsprechung
+    (\skript{vl01}{129}), nicht die Anzahl.
+  \item $\mathbb{P}[\text{„nein“}]=1-\mathbb{P}[\text{„ja“}]$ mit
+    $S_{\mathrm{nein}}=X\setminus S_{\mathrm{ja}}$ (Foto 2); im Skript nicht
+    ausgeschrieben.
+  \item $\mathbb{P}$ als Abbildung auf der Menge aller Teilmengen,
+    $\mathbb{P}:\mathcal{P}(X)\to\mathbb{R}^+$, gegenüber der Verteilung
+    $p:X\to\mathbb{R}^+$ (Foto 3). Das Skript nennt $\mathbb{P}$ ein Maß
+    (\skript{vl01}{99}), ohne $\mathcal{P}(X)$.
+  \item Ein Gegenbeispiel zur Additivität für nicht disjunkte Mengen:
+    $S_1=\{1,2\}$, $S_2=\{2,3\}$ (Foto 3). Das Skript sagt es nur in Worten
+    (\skript{vl01}{99}).
+  \item Das Gewinnbeispiel $f(1)=-1\,$€, \ldots, $f(5)=f(6)=3\,$€ mit der Frage
+    „Im Schnitt wie viel?“ (Foto 5); ausgerechnet wird es an der Tafel nicht.
+  \item „Theoretisch ($N=\infty$)“ gegen „Praktisch ($N$-mal)“ und die Frage, wie
+    groß $\mathbb{E}[f]-\sum_x\frac{N(x)}{N}f(x)$ ist (Foto 6). Im Skript steht
+    die Frage nach der Abweichung nur im Web-Teil mit einer Schranke
+    (\skript{vl01}{118--124}).
+\end{itemize}
+
+\abgleich{c}
+Die Vorgeschichte und der erste Merksatz (\skript{vl01}{9--39}); die Leiter der
+Theorien (\skript{vl01}{59}); die Punktgewichte (Web-Teil, \skript{vl01}{77--83});
+die Übung zu zwei Würfeln (\skript{vl01}{91--93}); die Linearität von
+$\mathbb{E}$ (\skript{vl01}{106}); die Indikatorfunktion $\chi_S$ und
+$\mathbb{E}[\chi_S]=\mathbb{P}[S]$ (\skript{vl01}{129--137}); die Übung
+\skript{vl01}{141--143}; $\operatorname{Var}\geq0$, das Würfelbeispiel und
+$\operatorname{Var}[\chi_S]$ (\skript{vl01}{150--160}); der Merksatz zum
+Determinismus (\skript{vl01}{164--166}); die Bedingung $a\leq b$, der Hinweis,
+dass $p(x)$ keine Wahrscheinlichkeit ist, die Gaußverteilung und die Momente
+(\skript{vl01}{182--202}).
+
+\abgleich{d}
+\begin{itemize}
+  \item Die Ergebnismenge heißt an der Tafel „Zustandsraum“ (Foto 4) und
+    „Ergebnisraum“ (Foto 4); im Skript „Ergebnismenge (Stichprobenraum)“
+    (\skript{vl01}{67}).
+  \item Die Präparation heißt an der Tafel „Wahrscheinlichkeitsverteilung“
+    bzw. „Verteilung“, im Skript „Gewicht“ (\skript{vl01}{67}).
+  \item Mittelwert der Messreihe: an der Tafel
+    $\frac1N\sum_j f(x_j)\approx\sum_x\frac{N(x)}{N}f(x)$; im Skript ist das eine
+    exakte Gleichung, „gilt exakt“ (\skript{vl01}{110--113}).
+  \item Die Tafel rahmt $\lim_{N\to\infty}N(x)/N_{\mathrm{ges}}=p(x)$ ein; das
+    Skript sagt nur, $h_N(x)$ liege „mit hoher Wahrscheinlichkeit nahe bei
+    $p(x)$“, und nennt das eine Deutung (\skript{vl01}{114}).
+  \item Die Tafel schreibt $\equiv$ in $\mathbb{E}[f]\equiv\sum_x p(x)f(x)$ und
+    in allen drei Formeln des kontinuierlichen Falls; das Skript hat $=$
+    (\skript{vl01}{104}, \skript{vl01}{176--181}).
+  \item Relative Häufigkeit: Tafel $N(x)/N$ und $N(x)/N_{\mathrm{ges}}$, Skript
+    $h_N(x)=N(x)/N$ (\skript{vl01}{110}).
+\end{itemize}

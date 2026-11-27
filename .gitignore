@@ -75,3 +75,7 @@ archive/admin/
 dev/docs/plan/research/sources-inventory/REPORT.md
 *.pyc
 *.stdout
+
+# ── Blackboard photographs of the running lecture (a student's photos) ──
+blackboard/photos/
+blackboard/build/

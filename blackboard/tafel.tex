@@ -1,0 +1,81 @@
+% Macros for the transcriptions of the blackboard (blackboard/raw/, blackboard/tex/).
+% Read by blackboard/build.sh after the style of the lecture notes, so every macro and
+% environment of the notes (\ket, \op, definition, beispiel, merksatz, \eqbox ...) works.
+%
+%   \tafelfoto{VL09_3_090447}      the photograph the following text was read from
+%   \unsicher{...}                 a reading the transcriber is not sure of
+%   \unleserlich                   something is written there and cannot be read
+%   \kreide{gelb}{...}             written in coloured chalk (gelb, rot, blau, gruen, orange, rosa, violett)
+%   \anm{...}                      a remark of the transcriber, not on the board
+%   \begin{skizze} ... \end{skizze}   a drawing on the board, described in words
+%
+% Added for the unified notes (blackboard/tex/):
+%
+%   \tafelskizze[w]{name}{text}    a drawing: the crop `name' of the photograph (cut by
+%                                  build.sh from tex/skizzen.txt into build/skizzen/) next to
+%                                  the description `text'; w = width as a fraction of the line
+%                                  (default 0.45; above 0.6 the crop stands above the text).
+%                                  Without the crop file only the description is printed.
+%   \eingekreist[gelb]{...}        circled on the board (text or maths), optional chalk colour
+%   \haken                         a tick on the board
+%   \abgleich{a|b|c|d}             the four fixed parts of "Abgleich mit dem Skript"
+%   \skript{vl07}{15--37}          a place in the script: file latex/lectures/de/vl07.tex, lines
+\usepackage{marginnote}
+\usetikzlibrary{shapes.geometric}
+\usepackage[normalem]{ulem}   % \sout: crossed out on the board
+\usepackage{cancel}     % \bcancel: struck through on the board
+\usepackage{longtable}  % overview table
+\usepackage{enumitem}   % [resume] in the overview lists
+\definecolor{kreide-gelb}{HTML}{B8860B}
+\definecolor{kreide-rot}{HTML}{C0392B}
+\definecolor{kreide-blau}{HTML}{1F5FBF}
+\definecolor{kreide-gruen}{HTML}{2E7D32}
+\definecolor{kreide-orange}{HTML}{D35400}
+\definecolor{kreide-rosa}{HTML}{C2185B}
+\definecolor{kreide-violett}{HTML}{6A1B9A}
+\newcommand{\kreide}[2]{{\color{kreide-#1}#2}}
+\newcommand{\tafelfoto}[1]{\par\medskip\noindent
+  {\footnotesize\ttfamily\color{black!55}[Foto \detokenize{#1}]}\par\nobreak\smallskip}
+\newcommand{\unsicher}[1]{\ifmmode\underline{#1}^{\scriptscriptstyle ?}\else
+  \underline{#1}\textsuperscript{?}\fi}
+\newcommand{\unleserlich}{\ifmmode\text{[\,unleserlich\,]}\else[\,unleserlich\,]\fi}
+\newcommand{\anm}[1]{{\footnotesize\itshape\color{black!60}[Anm.: #1]}}
+\newenvironment{skizze}{\begin{quote}\footnotesize\textbf{Skizze.}\ }{\end{quote}}
+
+% ── unified form ──────────────────────────────────────────────
+\providecommand{\tafelskizzendir}{blackboard/build/skizzen}
+\newcommand{\tafelskizzebild}[2]{\includegraphics[width=#1]{\tafelskizzendir/#2.jpg}%
+  \\[-1pt]{\scriptsize\ttfamily\color{black!45}[Ausschnitt \detokenize{#2}]}}
+\newcommand{\tafelskizze}[3][0.45]{\par\smallskip\noindent
+  \IfFileExists{\tafelskizzendir/#2.jpg}{%
+    \ifdim #1pt>0.6pt
+      \begin{center}\tafelskizzebild{#1\linewidth}{#2}\end{center}%
+      \begin{skizze}#3\end{skizze}%
+    \else
+      \begin{minipage}[t]{#1\linewidth}\vspace{0pt}\centering
+        \tafelskizzebild{\linewidth}{#2}\end{minipage}\hfill
+      \begin{minipage}[t]{\dimexpr 0.96\linewidth-#1\linewidth\relax}\vspace{0pt}
+        \footnotesize\textbf{Skizze.}\ #3\end{minipage}\par\medskip
+    \fi}%
+  {\begin{skizze}#3\end{skizze}}}
+\newcommand{\eingekreist}[2][black]{\relax\ifmmode
+  \tikz[baseline=(n.base)]\node[draw=\kreidefarbe{#1},ellipse,inner sep=0.6pt](n){$#2$};%
+  \else\tikz[baseline=(n.base)]\node[draw=\kreidefarbe{#1},ellipse,inner sep=0.6pt](n){#2};\fi}
+\newcommand{\kreidefarbe}[1]{\ifcsname\string\color@kreide-#1\endcsname kreide-#1\else #1\fi}
+\newcommand{\haken}{\ensuremath{\checkmark}}
+\newcommand{\skript}[2]{\texttt{#1.tex}, Z.~#2}
+\newcommand{\abgleich}[1]{\par\medskip\noindent\textbf{%
+  \ifx a#1(a) Abschnitte des Skripts, die die Tafel abdeckt\fi
+  \ifx b#1(b) Auf der Tafel, nicht im Skript\fi
+  \ifx c#1(c) Im Skript, nicht auf der Tafel\fi
+  \ifx d#1(d) Notation und Konventionen\fi}\par\nobreak\smallskip}
+% The style labels each \section "Vorlesung N" with a running counter; here a section is a
+% session of the board, so the label line says "Tafelanschrieb" and carries no number.
+\renewcommand{\tpcchapterword}{Tafelanschrieb}
+\makeatletter
+\expandafter\patchcmd\csname\string\tpcscript@lecture\endcsname{\tpcchapterword\ \thechapter\par}{\tpcchapterword\par}{}%
+  {\PackageWarning{tafel}{label line of \string\section\space not patched}}
+\makeatother
+% \kreidebox{gelb}{...}: framed in coloured chalk (maths inside); \kreidestrich{gelb}{...}: underlined in colour
+\newcommand{\kreidebox}[2]{{\setlength{\fboxsep}{3pt}\fcolorbox{kreide-#1}{white}{\ensuremath{\displaystyle #2}}}}
+\newcommand{\kreidestrich}[2]{{\color{kreide-#1}\underline{\color{black}#2}}}

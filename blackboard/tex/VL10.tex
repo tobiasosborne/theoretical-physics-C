@@ -1,0 +1,287 @@
+\section{Sitzung VL 10, Freitag, 20. November 2026}
+
+\tafelfoto{VL10_1_084531}
+\subsection*{Teilchen in 1D}
+\begin{description}
+  \item[\kreidebox{gelb}{\mathrm{P1}}]
+    $\Hil=L^2(\mathbb{R})=\Bigl\{f:\mathbb{R}\to\mathbb{C}\ \Bigm|\
+    \int_{-\infty}^{\infty}|f(x)|^2\,dx<\infty\Bigr\}$\ ;
+  \item[\kreidebox{gelb}{\mathrm{P2}}] Präparationen: \quad
+    $\rho\equiv\ketbra{\psi}{\psi}$, wobei $\ket{\psi}\in\Hil$, \ (reine Zustände)\\
+    Darstellung: \
+    $\ket{\psi}=\int_{-\infty}^{\infty}\eingekreist{\psi(x)}\,\ket{x}\,dx$
+    \qquad $\langle x|y\rangle=\delta(x-y)$, \ $\ket{x}\notin\Hil$
+  \item[P3] (Orts)Detektoren: \quad
+    $\op{F}_{\unsicher{[a,b)}}=\int_a^b\ketbra{x}{x}\,dx$
+  \item[\kreidebox{gelb}{\mathrm{P4}}]
+    \[
+      \mathbb{P}[\text{Teilchen in }[a,b]]\equiv\tr\bigl(\rho\,F_{[a,b]}\bigr)
+      =\tr\bigl(\ket{\psi}\boxed{\bra{\psi}\,\op{F}}\bigr)
+    \]
+    \[
+      =\int_a^b\langle\psi|x\rangle\langle x|\psi\rangle\,dx
+      =\int_a^b|\psi(x)|^2\,dx
+    \]
+\end{description}
+Unter $\rho$ ein blauer Pfeil von \kreide{blau}{„Präp“}, unter $F_{[a,b]}$ ein orangener
+von \kreide{orange}{„Messung.“}. Unter $\tr(\ket{\psi}\bra{\psi}\op{F})$ ein rosa Pfeil,
+der $\ket{\psi}$ nach hinten bringt, und $\langle\psi|\op{F}|\psi\rangle$. Ein Bogen führt
+von der Definition von $\op{F}$ in das Integral. Unter $|\psi(x)|^2$ ein Pfeil von
+„$P(x)$ \underline{Wahrscheinli[chkeitsdichte]}“.
+\anm{Im Index von $\op{F}$ bei P3 ist die rechte Klammer eher rund, $[a,b)$; bei P4
+steht $[a,b]$, dort ohne Hut. Das Wort unter $P(x)$ läuft über den Tafelrand.}
+
+\underline{Hilfsoperatoren} (Nicht \textsuperscript{(direkt)} Messbar!)
+\[
+  \op{x}\overset{!}{=}\int_{-\infty}^{\infty}x\,\ketbra{x}{x}\,dx\ ;\quad
+  \overset{\longleftrightarrow}{\phantom{=}}\quad
+  \langle y|\op{x}|\psi\rangle\equiv y\cdot\psi(y)
+  \quad\Big|\quad
+  \langle y|\op{p}|\psi\rangle\equiv-i\hbar\,\frac{d\psi(y)}{dy}
+\]
+\anm{„(direkt)“ steht klein über „Nicht“. Über dem Semikolon ein gebogener
+Doppelpfeil zwischen $\op{x}$ und $\langle y|\op{x}|\psi\rangle$.}
+
+\tafelfoto{VL10_2_090148}
+\[
+  \eingekreist{\langle x\rangle}=\tr(\op{x}\,\rho)=\langle\psi|\op{x}|\psi\rangle
+  =\int_{-\infty}^{\infty}x\,\underline{|\psi(x)|^2}\,dx.
+\]
+Von $\langle x\rangle$ ein Doppelpfeil nach unten:\quad
+\underline{Info von Exp?} $\Leftarrow$ Sammlung von Detektoren.
+
+\subsection*{Der Impulsraum.}
+\[
+  \ket{\psi}\in\Hil\ ;\qquad \text{„Positionsbasis“}\ \ket{x}\ \Rightarrow\
+  \ket{\psi}=\int_{-\infty}^{\infty}\psi(x)\,\ket{x}\,dx.
+\]
+In einem Rahmen (Ecke links oben):
+\[
+  \Hil=\mathbb{C}^2;\quad \underline{\text{Basis 1}}\quad
+  \ket{0}=\begin{pmatrix}1\\0\end{pmatrix};\ \ket{1}=\begin{pmatrix}0\\1\end{pmatrix};
+\]
+\[
+  \ket{\bar0}=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}\quad
+  \ket{\bar1}=\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}
+\]
+Unter Basis 1 in Gelb: \kreide{gelb}{„Positionsbasis für $\mathbb{C}^2$“}; über
+$\ket{\bar1}$: \kreide{gelb}{„Impulsbasis“}.
+\[
+  \ket{\psi}=\psi(0)\ket{0}+\psi(1)\ket{1}
+  \ \overset{!}{=}\
+  \ket{\psi}=\eingekreist{\tilde\psi(0)}\,\ket{\bar0}+\tilde\psi(1)\,\ket{\bar1}
+\]
+\[
+  \Rightarrow\begin{pmatrix}\psi(0)\\\psi(1)\end{pmatrix}
+  \qquad\overset{\text{Ü}}{\Longrightarrow}
+\]
+\[
+  \tilde\psi(0)=\frac1{\sqrt2}\bigl(\psi(0)+\psi(1)\bigr)\qquad
+  \tilde\psi(1)=\frac1{\sqrt2}\bigl(\psi(0)-\psi(1)\bigr)
+\]
+Gelbe Pfeile von \kreide{gelb}{„Wellenfunktion“} auf $\psi(0)$ und $\psi(1)$, von
+\kreide{gelb}{„Fourier transformation von $\psi$“} auf $\tilde\psi(0)$ und $\tilde\psi(1)$.
+\anm{Das „!“ steht unter dem Gleichheitszeichen zwischen den beiden Zerlegungen, das
+„Ü“ unter dem Folgepfeil.}
+
+\tafelfoto{VL10_3_093259}
+\underline{Definition}: \qquad Ein Teilchen mit Impuls\,\textsuperscript{$\wedge$}
+\underline{genau} $k$:
+\anm{Nach „Impuls“ ein hochgestelltes Einfügezeichen.}
+\[
+  \ket{\Psi_k}=\text{„Ein Teilchen mit genau Impuls $k$“}
+\]
+\[
+  \langle\Psi_k|\Psi_\ell\rangle=\delta(k-\ell)\quad\text{(Dirac)}
+\]
+\[
+  (?)\int_{-\infty}^{\infty}\tilde\psi(k)\,\ket{\Psi_k}\,dk\ =\
+  \Big|\ \eingekreist{\ket{\psi}}=\int_{-\infty}^{\infty}\psi(x)\,\ket{x}\,dx\
+  \Rightarrow\psi(x)
+\]
+\anm{Über dem rechten Teil steht „\underline{RHS}“ (davor ein weggewischtes Wort); von
+dort führt ein senkrechter Strich zum eingekreisten $\ket{\psi}$.}
+
+Haben wir $\psi(x)$, \unsicher{Wir} erhalten wir $\tilde\psi(k)$?
+\anm{Gemeint ist vermutlich „wie“; wie in VL09, Foto~4.}
+\[
+  \eingekreist[gelb]{\langle\Psi_k|}\,\underline{\op{p}|\psi\rangle}=k\,\tilde\psi(k)\ (*)
+  \qquad \kreidebox{rosa}{\op{p}\ket{\Psi_k}=k\ket{\Psi_k}}
+\]
+
+Rechts, durch einen senkrechten Strich getrennt: \ Vgl.\ Teilchen an der Stelle $x$
+\[
+  \to\ \ket{x}\notin\Hil,\qquad \langle x|y\rangle=\delta(x-y)
+\]
+\[
+  \langle y|\op{x}|\psi\rangle=y\,\psi(y)\quad\Big|\quad
+  \langle x|\op{x}|y\rangle=y\,\delta(x-y)\ \Rightarrow\
+  \kreidebox{gelb}{\op{x}\ket{y}=y\ket{y}}
+\]
+Unter $y\,\psi(y)$ ein Pfeil von $\op{x}$ $\Rightarrow$ Multiplikationsoperator.
+
+\tafelfoto{VL10_4_093654}
+\[
+  \eingekreist[gelb]{\langle y|\op{p}|\psi\rangle\equiv-i\hbar\,\frac{d\psi(y)}{dy}}
+  \qquad\qquad
+  \text{Ziel:}\quad \ket{\Psi_k}=\int_{-\infty}^{\infty}\ \cdot\ \ket{x}\,dx.
+\]
+\anm{Der Integrand im „Ziel“ ist leer (nur ein kleiner Strich); ein langer Strich
+führt von dort hinunter zum $\psi(x)^*$ der dritten Zeile.}
+$\Downarrow$
+\[
+  \bigl(\langle\Psi_k|\op{p}|\psi\rangle\bigr)^{*}=\langle\psi|\op{p}|\Psi_k\rangle
+  \qquad
+  \ket{\psi}=\int_{-\infty}^{\infty}\psi(x)\ket{x}\ \Rightarrow\
+  \bra{\psi}=\int_{-\infty}^{\infty}\psi^*(x)\bra{x}\,dx
+\]
+\anm{Nach $\langle\psi|\op{p}|\Psi_k\rangle$ ein weggewischter Ausdruck
+$=(-i\hbar\ldots)$.}
+\[
+  =\int_{-\infty}^{\infty}\psi(x)^*\langle x|\op{p}|\Psi_k\rangle\,dx
+  =\int_{-\infty}^{\infty}\psi(x)^*\Bigl(-i\hbar\,\frac{d\,\eingekreist[rosa]{\Psi_k(x)}}{dx}\Bigr)dx
+\]
+\[
+  \overset{\text{Part.}}{\underset{\text{Int.}}{=}}
+  \int_{-\infty}^{\infty}\frac{d\psi^*(x)}{dx}\bigl(i\hbar\,\Psi_k(x)\bigr)\,dx
+\]
+\[
+  \overset{!}{=}\ k\,\tilde\psi(k)
+\]
+mit einem Bogen von $k\tilde\psi(k)$ zurück zur Zeile darüber.
+\[
+  \langle x|\op{p}|\Psi_k\rangle=\langle x|k|\Psi_k\rangle=k\,\langle x|\Psi_k\rangle
+  =k\,\Psi_k(x).
+\]
+$\Swarrow$
+\[
+  \kreidebox{gelb}{-i\hbar\,\frac{d\Psi_k(x)}{dk}=k\,\Psi_k(x)}
+  \qquad
+  \kreidebox{gelb}{\Psi_k(x)\overset{!}{=}\frac{e^{\,i\,x\,k/\hbar}}{\sqrt{2\pi\hbar}}}
+\]
+\anm{Im linken Kasten steht im Nenner $dk$, nicht $dx$; nach der Zeile darüber
+($\langle x|\op{p}|\Psi_k\rangle$ mit $-i\hbar\,d/dx$) ist $dx$ gemeint, also ein
+Versehen an der Tafel. Im Exponenten rechts ist vor $i$ etwas weggewischt; das
+$/\hbar$ ist schräg geschrieben.}
+
+\tafelfoto{VL10_5_094942}
+\[
+  \ket{\psi}\in\Hil
+\]
+\[
+  \text{(i)}\quad \ket{\psi}=\int_{-\infty}^{\infty}\tilde\psi(k)\,\ket{\Psi_k}\,dk
+  \qquad\qquad
+  \text{(ii)}\quad \ket{\psi}=\int_{-\infty}^{\infty}\eingekreist{\psi(x)}\,\ket{x}\,dx.
+\]
+Von $\psi(x)$ ein Pfeil zu „Vollständige Beschreibung“.
+\[
+  \eingekreist[orange]{\tilde\psi(k)}=\frac1{\sqrt{2\pi\hbar}}
+  \underbrace{\int_{-\infty}^{\infty}\psi(x)\,e^{-\frac{i}{\hbar}kx}\,dx}_{\text{Fourier Transf.}}
+  \qquad
+  \langle x|\psi\rangle=\psi(x),\qquad \langle\Psi_k|\psi\rangle=\tilde\psi(k)
+\]
+Unter $\tilde\psi(k)$ in Orange: \kreide{orange}{„Voll.\ Besch.“}, dann $\Downarrow$:
+\[
+  \psi(x)=\frac1{\sqrt{2\pi\hbar}}\int_{\unsicher{\infty}}^{\infty}\tilde\psi(k)\,
+  e^{\frac{i}{\hbar}kx}\,dk.
+\]
+Pfeile: von $\langle x|\psi\rangle$ zu (ii), von $\langle\Psi_k|\psi\rangle$ zu (i), und
+mit „Ü“ von $\langle\Psi_k|\psi\rangle$ zur Formel für $\tilde\psi(k)$.
+\anm{Die untere Grenze im Integral für $\psi(x)$ ist als „$\infty$“ ohne Minus zu sehen.}
+\[
+  \underline{\mathrm{P5}}:\quad
+  \kreidebox{gelb}{U_t=\eingekreist{e^{-\frac{it\op{H}}{\hbar}}}\qquad
+  \op{H}=\frac{\op{p}^{\,2}}{2m}}\quad\text{Freies Teilchen}
+\]
+\[
+  \ket{\psi_t}=U_t\,\ket{\psi_{t=0}}\qquad\qquad
+  \op{p}\ket{\Psi_k}=k\ket{\Psi_k}.
+\]
+
+\tafelfoto{VL10_6_095002}
+% Schmaler Streifen eines anderen Tafelfelds, 20 s nach Foto 5; der Inhalt steht auf
+% Foto 5 nicht.
+\anm{Foto~6 ist nicht dasselbe Tafelfeld wie Foto~5: Es zeigt einen Streifen, dessen
+Inhalt auf Foto~5 nicht steht; er setzt P5 fort.}
+\[
+  \op{U}_t\ket{\Psi_k}=e^{-\frac{it\op{H}}{\hbar}}\ket{\Psi_k}
+  =e^{-\frac{it}{\hbar}\frac{\op{p}^{\,2}}{2m}}\ket{\Psi_k}
+  =e^{-\frac{it}{\hbar}\frac{k^2}{2m}}\ket{\Psi_k}.
+\]
+\[
+  \ket{\psi_t}=U_t\ket{\psi}=\int_{-\infty}^{\infty}\tilde\psi(k)\,
+  e^{-\frac{it}{\hbar}\frac{k^2}{2m}}\,\ket{\Psi_k}\,dk
+\]
+\anm{Vor $\op{U}_t$ links ein weggewischtes „$(\langle y|$“ und eine gelbe Klammer.
+Am rechten Rand „$\langle|d$“, schwach.}
+
+\subsection*{Abgleich mit dem Skript}
+\abgleich{a}
+Vorlesung~7: Positionsbasis und P1--P4 für das Teilchen (\skript{vl07}{15--63}),
+$\op{x}$ und $\langle\op{x}\rangle$ (\skript{vl07}{88--97}), $\op{p}$ (\skript{vl07}{101--109}),
+freier Hamiltonoperator (\skript{vl07}{111--115}). Vorlesung~8: „Der Impulsraum“
+(\skript{vl08}{95--121}), die Fourier-Transformation (\skript{vl08}{29--48}), die Lösung
+für das freie Teilchen in drei Schritten (\skript{vl08}{63--69}). Vorlesung~3, die Basen
+$\ket{e_\pm}$ von $\mathbb{C}^2$ (\skript{vl03}{9--21}, \skript{vl03}{106}).
+
+\abgleich{b}
+\begin{itemize}
+  \item Die Impulsbasis zuerst in $\mathbb{C}^2$: $\ket{0},\ket{1}$ als „Positionsbasis
+    für $\mathbb{C}^2$“, $\ket{\bar0},\ket{\bar1}$ als „Impulsbasis“, und
+    $\tilde\psi(0)$, $\tilde\psi(1)$ als „Fourier transformation von $\psi$“ (Foto 2).
+    Das Skript hat dieselbe Basis als $\ket{e_\pm}$ (\skript{vl03}{17}) und die Intuition
+    „derselbe Vektor, zwei Zahlenlisten“ (\skript{vl08}{107}), nennt aber
+    $\ket{e_\pm}$ nicht Impulsbasis und $(\alpha\pm\beta)/\sqrt2$ nicht
+    Fourier-Transformation. Ort: vor \skript{vl08}{96} oder im Kasten
+    \skript{vl08}{106--108}.
+  \item $\ket{\Psi_k}$ per Definition als „Teilchen mit genau Impuls $k$“ mit
+    $\langle\Psi_k|\Psi_\ell\rangle=\delta(k-\ell)$ und $\op{p}\ket{\Psi_k}=k\ket{\Psi_k}$,
+    dann die Wellenfunktion $\Psi_k(x)$ hergeleitet: aus
+    $\langle\Psi_k|\op{p}|\psi\rangle=k\tilde\psi(k)$, komplex konjugiert, partiell
+    integriert, auf die Differentialgleichung $-i\hbar\,d\Psi_k/dx=k\Psi_k$ und
+    $\Psi_k(x)=e^{ixk/\hbar}/\sqrt{2\pi\hbar}$ (Fotos 3, 4). Das Skript geht den anderen
+    Weg: Es wendet $\op{p}$ auf die ebene Welle an und gibt ihr dann den Ket
+    (\skript{vl08}{96--104}). Ort: \skript{vl08}{96--104}.
+  \item $\op{x}\ket{y}=y\ket{y}$ aus $\langle x|\op{x}|y\rangle=y\delta(x-y)$, als Gegenstück
+    zu $\op{p}\ket{\Psi_k}=k\ket{\Psi_k}$ (Foto 3). Das Skript sagt nur „Ein
+    Eigenvektor $\op{x}\ket{u}=\lambda\ket{u}$ hätte als Wellenfunktion eine
+    Deltafunktion“ (\skript{vl07}{99}).
+  \item Die Zeitentwicklung des freien Teilchens auf Ket-Ebene:
+    $\op{U}_t\ket{\Psi_k}=e^{-\frac{it}{\hbar}\frac{k^2}{2m}}\ket{\Psi_k}$ und
+    $\ket{\psi_t}=\int\tilde\psi(k)e^{-\frac{it}{\hbar}\frac{k^2}{2m}}\ket{\Psi_k}\,dk$
+    (Fotos 5, 6). Das Skript kommt über die Schrödingergleichung und ebene Wellen
+    $e^{i(kx-\omega t)}$ zum selben Ergebnis (\skript{vl08}{51--66}, \skript{vl08}{119}).
+  \item „Hilfsoperatoren (Nicht (direkt) Messbar!)“ und „$\langle x\rangle$:
+    Info von Exp? $\Leftarrow$ Sammlung von Detektoren“ (Fotos 1, 2). Gehört zu
+    \skript{vl07}{97}.
+  \item „Vollständige Beschreibung“ für beide Darstellungen (i) und (ii) (Foto 5); im
+    Skript „dieselbe Information“ (\skript{vl08}{117}).
+\end{itemize}
+
+\abgleich{c}
+Die Schrödingergleichung (\skript{vl08}{8--27}); die Umkehrformel der Fourier-Transformation
+mit der Deltafunktion (\skript{vl08}{37--48}); die Dispersionsrelation und die Warnung,
+dass die ebene Welle kein Zustand ist (\skript{vl08}{56--71}); das Gaußsche Wellenpaket
+(\skript{vl08}{75--93}); die Impulswellenfunktion $\Phi(p,t)$, die Momente und der
+Impulsdetektor (\skript{vl08}{110--162}); drei Dimensionen und die
+Quantisierungsregeln (\skript{vl08}{164--222}); die Hermitizität von $\op{p}$
+(\skript{vl07}{105--109}).
+
+\abgleich{d}
+\begin{itemize}
+  \item Impuls: Tafel $k$ mit $\op{p}\ket{\Psi_k}=k\ket{\Psi_k}$ und
+    $\Psi_k(x)=e^{ixk/\hbar}/\sqrt{2\pi\hbar}$, also ist $k$ der Impuls. Im Skript ist $k$
+    die Wellenzahl, der Impuls $p=\hbar k$, und die ebene Welle heißt $\ket{\Psi_p}$
+    (\skript{vl08}{100--102}). Die Fourier-Formel der Tafel mit $1/\sqrt{2\pi\hbar}$ und
+    $e^{-ikx/\hbar}$ entspricht der Impulswellenfunktion des Skripts
+    (\skript{vl08}{113--114}) mit $k$ statt $p$, nicht dessen $\widetilde\Psi(k)$
+    (\skript{vl08}{65}).
+  \item Impulswellenfunktion: Tafel $\tilde\psi(k)$, Skript $\Phi(p,t)$
+    (\skript{vl08}{110}).
+  \item $\langle\op{x}\rangle$: Tafel $\tr(\op{x}\rho)$, Skript $\tr(\rho\,\op{x})$
+    (\skript{vl07}{95}).
+  \item $U_t$ meist ohne Hut, einmal $\op{U}_t$ (Foto 6); Skript $\op{U}_t$.
+  \item Definitionen per $\equiv$ ($\rho\equiv\ketbra{\psi}{\psi}$,
+    $\mathbb{P}[\ldots]\equiv\tr(\ldots)$, $\langle y|\op{x}|\psi\rangle\equiv y\psi(y)$);
+    Skript mit $=$.
+\end{itemize}

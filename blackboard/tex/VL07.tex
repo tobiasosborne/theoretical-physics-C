@@ -1,0 +1,270 @@
+\section{Sitzung VL 07, Donnerstag, 12. November 2026}
+
+\tafelfoto{VL07_1_084725}
+\subsection*{Postulate der QM}
+\begin{description}
+  \item[P0] Die QM ist eine probabilistische Theorie
+  \item[P1] Jeder Sorte QM Systeme wird ein Hilbertraum $\Hil$ zugeordnet.
+\end{description}
+\tafelskizze[0.35]{VL07_1_ablauf}{Drei verbundene Kästen „Prep“ -- „Dyn.“ --
+„Mess.“, dann ein Pfeil nach rechts zu}
+\[
+  \mathbb{P}[\text{„ja“}]=\ ?\qquad \mathbb{P}[\text{„nein“}]=\ ?
+\]
+
+\textbf{\underline{Beispiele}:}
+\begin{enumerate}
+  \item[(i)] Für ein \underline{Qubit} ist $\Hil=\underline{\mathbb{C}}^2$,
+    \quad Für ein \underline{Qudit} ist $\Hil=\mathbb{C}^{\eingekreist{d}}$.
+  \item[(iii)] \underline{Spin-$\tfrac12$ Teilchen}: $\Hil=\underline{\mathbb{C}}^2$
+    \qquad (iv) \underline{Spin $\tfrac d2$-Teilchen}: $\Hil=\mathbb{C}^d$
+  \item[(v)] Ein Teilchen im 1D Raum: $\Hil=L^2(\mathbb{R})$ (Raum der
+    quadratintegrierbaren Funktionen).
+\end{enumerate}
+\anm{Eine Nummer (ii) steht nicht da; das Qudit folgt in derselben Zeile wie (i).}
+\[
+  L^2(\mathbb{R})=\Bigl\{f:\mathbb{R}\to\mathbb{C}\ \Bigm|\ \int_{-\infty}^{\infty}|f(x)|^2\,dx<\infty\Bigr\};
+\]
+\[
+  \langle f|g\rangle\equiv\int_{-\infty}^{\infty}f^*(x)\,g(x)\,dx
+\]
+
+\tafelfoto{VL07_2_090053}
+\underline{1D}:
+\tafelskizze[0.75]{VL07_2_skizze}{Eine waagrechte Achse mit Pfeil nach rechts, am
+Ende (außerhalb des Ausschnitts) $\mathbb{R}$, darunter „Position“. Zwei gelbe Glockenkurven mit je einem
+senkrechten Strich in der Mitte, rechts oben „$p(x)$“ mit einem Strich zur rechten
+Glocke. Rechts der linken Glocke zwei senkrechte rosa Striche bei $x$ und $y$,
+dazwischen ein rosa Doppelpfeil mit „?“ darüber; die Fläche unter der Kurve zwischen
+$x$ und $y$ orange schraffiert.}
+
+Freiheitsgrade: Position $x\in\mathbb{R}$
+
+P0: Prob.\ Theorien von Teilchen \ldots\ \underline{Wahrscheinlichkeits verteilungen}:
+\[
+  p(x)\geq 0,\qquad \int_{-\infty}^{\infty}p(x)\,dx=1
+\]
+Befindet sich das Teilchen zwischen $x$ \& $y$? \qquad ja oder nein?
+\[
+  \mathbb{P}[\text{Detektor}\Rightarrow\text{„ja“}]=\int_x^y p(z)\,dz
+  \ \kreide{orange}{=\text{ Fläche unter }p\ \ldots}
+\]
+
+\underline{P1}: \quad Unterschied zw.
+\[
+  \mathcal{P}=\Bigl\{p:\mathbb{R}\to\mathbb{R}^{+}\ \Bigm|\ \int_{-\infty}^{\infty}p(x)\,dx=1\Bigr\}
+  \quad\text{und}
+\]
+\[
+  L^2(\mathbb{R})=\Bigl\{f:\mathbb{R}\to\eingekreist[gelb]{\mathbb{C}}\ \Bigm|\
+  \int_{-\infty}^{\infty}\eingekreist[gelb]{|f(x)|^2}\,dx\,\eingekreist[gelb]{<\infty}\Bigr\}
+\]
+\[
+  \to\ \text{Zustände der QM, 1D Teilchen}
+\]
+Von $|f(x)|^2$ ein Doppelpfeil nach oben zu
+„$\unsicher{\sim}\,p(x)$“.
+\anm{Vor $p(x)$ ein kleines geschwungenes Zeichen, am ehesten $\sim$.}
+
+\tafelfoto{VL07_3_091254}
+\[
+  \mathcal{P}\ \text{ist kein Vektorraum!}\qquad p\in\mathcal{P}\qquad q\in\mathcal{P}.
+\]
+\[
+  r(x)\equiv\alpha\,p(x)+\beta\,q(x)\qquad x\in\mathbb{R},\quad p(x)\geq0\quad q(x)\geq0
+\]
+\[
+  \int p(x)\,dx=\int q(x)\,dx=1.
+\]
+\begin{tabbing}
+  \hspace*{2em}\=Vektorraum: \ $r\in\mathcal{P}$.\hspace*{6em}\=$\alpha,\beta>0$\quad(\haken)\\
+  \>\hspace*{4em}$\alpha>0$\quad$\beta<0$\quad(!)
+\end{tabbing}
+\[
+  L^2(\mathbb{R})\equiv\text{„minimal“ oder „kleinste“ Vektorraum aufgebaut von }\mathcal{P}.
+\]
+\textbf{\underline{Beispiel}:} \quad Angenommen: \ $p(x)\geq0$, \
+$\int_{-\infty}^{\infty}p(x)\,dx=1$.
+
+\underline{Mehrere Möglichkeiten}: z.\,B.
+\[
+  f(x)=\sqrt{p(x)}\qquad
+  g(x)=\sqrt{p(x)}\;\eingekreist[orange]{e^{i\theta(x)}},
+  \quad \theta(x)\in[0,2\pi)
+\]
+\[
+  \int_{-\infty}^{\infty}|f(x)|^2\,dx=\int_{-\infty}^{\infty}|\sqrt{p}\,|^2\,dx=1<\infty
+\]
+Über $\sqrt{p}$ ein Strich zu „$p$“.
+\anm{Exponent: $i\theta(x)$, nicht $2\theta(x)$; das erste Zeichen ist ein „i“ mit
+Punkt in der Handschrift des Dozenten (vgl.\ $-\frac{it}{\hbar}$ in VL06, Foto~4).
+Intervall: $[0,2\pi)$; die linke Klammer hat oben einen waagrechten Strich, die
+rechte nicht. Der Kreis um $e^{i\theta(x)}$ ist orange. Zwischen $f(x)=\sqrt{p(x)}$
+und dem Integral steht ein schwaches Gleichheitszeichen.}
+
+\tafelfoto{VL07_4_091412}
+% Streifen derselben Tafel wie Foto 2, zwei Minuten nach Foto 3: die Skizze ist ergänzt.
+\tafelskizze[0.75]{VL07_4_skizze}{Ergänzung der Skizze von Foto~2: am linken Ende der
+Achse senkrecht „Re $f$“ nach oben und schräg „Im $f$“ nach unten. Um die linke
+Glocke schwingt eine rosa Kurve mit der Marke $g$ und einem roten Pfeil. Rechts oben
+am Tafelrand, außerhalb des Ausschnitts, in Rosa: „$\to$ Web Kurs“.}
+
+\tafelfoto{VL07_5_093157}
+\textbf{\underline{Beispiel}:} \quad In 3D.
+\[
+  L^2(\mathbb{R}^3)=\Bigl\{f:\mathbb{R}^3\to\mathbb{C}\ \Bigm|\
+  \int_{-\infty}^{\infty}\!\int_{-\infty}^{\infty}\!\int_{-\infty}^{\infty}|f(x)|^2\,dx<\infty\Bigr\}.
+\]
+\textbf{Bemerkung} $L^2(\mathbb{R})$.
+\[
+  u(x)=1\quad\forall x.\qquad u\notin L^2(\mathbb{R})\qquad
+  \int_{-\infty}^{\infty}|u(x)|^2\,dx=\int_{-\infty}^{\infty}1\,dx=\infty.
+\]
+Rechts, in einem Rahmen links und unten:
+\[
+  f(x)=\begin{cases}\dfrac1{x^s} & x>1\\[4pt] 0\end{cases}
+  \qquad(?)\qquad s<\tfrac12.
+\]
+\[
+  \text{Ü}\quad\text{welche } s?
+\]
+\anm{So an der Tafel: $s<\frac12$ neben „(?)“ und „Ü welche $s$?“. Endlich ist
+$\int_1^\infty x^{-2s}\,dx$ nur für $s>\frac12$; das Skript sagt dasselbe für
+$(1+|x|)^{-s}$ (\skript{vl07}{44}). Ob $s<\frac12$ ein Versehen ist oder die Frage
+offenlassen soll, ist nicht zu entscheiden. Links von $x^s$ ist etwas weggewischt.}
+
+\begin{description}
+  \item[P2] Ein \underline{Präparierverfahren} wird charakterisiert durch einen
+    \underline{Zustand} bzw.\ \underline{Dichtematrix}. Das ist ein Positiver
+    $\rho$ auf $\Hil$ mit $\tr(\rho)=1$. Speziell für \underline{reine Zustände} ist
+    $\rho=\ketbra{\psi}{\psi}$ wobei $\ket{\psi}\in\Hil$.
+\end{description}
+\underline{Sonderfall}:
+\[
+  \rho=\ketbra{\psi}{\psi}\quad\Longleftrightarrow\quad\eingekreist{\ket{\psi}\in\Hil}
+\]
+mit einem Bogen von $\ket{\psi}\in\Hil$ zurück zu $\ketbra{\psi}{\psi}$. Unter „reine
+Zustände“: $\uparrow$ „Idealisiert!“ und ein Pfeil nach unten zu „Ohne Rauschen,
+Ohne Umgebung..!“
+
+\tafelfoto{VL07_6_094106}
+\begin{description}
+  \item[P3] Ein Detektor, ist gegeben durch einen Operator
+    $\op{F}:\Hil\to\Hil$ mit $0\leq\op{F}\leq\mathbb{I}$.
+  \item[P4] Die Ansprechhäufigkeit eines Detektors $\op{F}$ an einem gemäß $\rho$
+    präparierten System ist $P_{\mathrm{ja}}=\tr(\rho\op{F})$. In einem reinen
+    Zustand $\ket{\psi}$ spezialisiert dieser Ausdruck zu
+    $\langle\psi|\op{F}|\psi\rangle$.
+\end{description}
+\tafelskizze[0.3]{VL07_6_ablauf}{Drei verbundene Kästen „Prep.“ -- „(Dyn.)“ --
+„Mes.“; „Dyn.“ steht in Klammern.}
+
+\textbf{\underline{Beispiele}:} \quad Qubit: $\Hil=\mathbb{C}^2$;
+\qquad Präp: \quad (i) $\rho=\begin{pmatrix}p&0\\0&1-p\end{pmatrix}$\quad $0\leq p\leq1$
+\[
+  \text{(ii)}\quad \rho=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}
+  \overset{!}{=}\eingekreist{\ketbra{\psi}{\psi}}
+  =\begin{pmatrix}\frac1{\sqrt2}\\\frac1{\sqrt2}\end{pmatrix}
+  \Bigl(\tfrac1{\sqrt2}\ \ \tfrac1{\sqrt2}\Bigr)
+\]
+\textbf{\underline{Detektor}:} \quad „Qubit befindet sich in Zustand $\ket{0}$“
+\[
+  \op{F}=\ketbra{0}{0}
+\]
+
+\tafelfoto{VL07_7_094844}
+\begin{enumerate}
+  \item[(i)]
+    $\displaystyle\mathbb{P}[\text{„}\ket{0}\text{“}]\overset{\mathrm{P4}}{=}\tr(\rho\op{F})
+    =\tr\Bigl(\begin{pmatrix}1&0\\0&0\end{pmatrix}\begin{pmatrix}p&0\\0&1-p\end{pmatrix}\Bigr)=p.$
+    \quad Unter „$\ket{0}$“: „ja“.
+    \[
+      \mathbb{P}[\text{„Nicht }\ket{0}\text{“}]=1-\tr(\rho\op{F})=1-p.
+    \]
+  \item[(ii)]
+    $\displaystyle\mathbb{P}[\text{„ja“}]=\tr(\rho\op{F})
+    =\tr\Bigl(\begin{pmatrix}1&0\\0&0\end{pmatrix}\begin{pmatrix}\frac12&\frac12\\\frac12&\frac12\end{pmatrix}\Bigr)=\tfrac12.$
+\end{enumerate}
+Setzen wir $p=\frac12$: \quad kein Unterschied zw.
+$\begin{pmatrix}\frac12&0\\0&\frac12\end{pmatrix}$ \&
+$\begin{pmatrix}\frac12&\frac12\\\frac12&\frac12\end{pmatrix}$.
+
+Wenn wir nur $\op{F}$ Detektoren besitzen $\Longrightarrow$ Effektiv gleich.
+\[
+  \op{G}=\ketbra{+}{+}=\begin{pmatrix}\frac12&\frac12\\\frac12&\frac12\end{pmatrix}
+  \ \leftarrow\ \text{Detektor 2}.\qquad
+  q=\tr(\rho\op{G})=\ \begin{matrix}\text{(i)}\ \ \tfrac12\\[2pt]\text{(ii)}\ \ 1\end{matrix}
+\]
+\anm{Der Detektor heißt $\op{G}$, nicht $\op{C}$. $\ket{+}$ ist an der Tafel nicht
+erklärt.}
+
+\subsection*{Abgleich mit dem Skript}
+\abgleich{a}
+Vorlesung~6, „Die Postulate“: P1 mit den Beispielen (\skript{vl06}{19--22}), P2
+(\skript{vl06}{24--27}), P3 (\skript{vl06}{49--52}), P4 (\skript{vl06}{60--62}), das
+Beispiel der Z-Messung (\skript{vl06}{69--75}). Vorlesung~1, das Schema
+Präparation--Durchführung--Messung (\skript{vl01}{50--56}) und kontinuierliche
+Dichten (\skript{vl01}{174--182}). Vorlesung~7, „Die Positionsbasis“, nur
+$L^2(\mathbb{R})$ und das Skalarprodukt (\skript{vl07}{16--19}); P1 und P2 für das
+Teilchen (\skript{vl07}{42--44}). Vorlesung~2, Funktionen als Vektoren und die
+Phase (Web-Teil, \skript{vl02}{72}).
+
+\abgleich{b}
+\begin{itemize}
+  \item Spin-$\tfrac12$-Teilchen mit $\Hil=\mathbb{C}^2$ und Spin-$\tfrac d2$-Teilchen
+    mit $\Hil=\mathbb{C}^d$ als Beispiele zu P1 (Foto 1). Gehört zu \skript{vl06}{22}.
+    \anm{Die Zuordnung Spin-$\tfrac d2\to\mathbb{C}^d$ steht so an der Tafel; das
+    Skript hat dazu keine Stelle, an der sie sich prüfen ließe. Zur Durchsicht durch
+    TJO.}
+  \item „$\mathcal{P}$ ist kein Vektorraum!“ mit dem Argument: $\alpha p+\beta q$ ist
+    für $\alpha,\beta>0$ nicht negativ, für $\beta<0$ nicht mehr (Foto 3); und
+    „$L^2(\mathbb{R})\equiv$ minimal oder kleinste Vektorraum aufgebaut von
+    $\mathcal{P}$“. Das ist die Begründung, warum Zustände in $L^2$ und nicht in den
+    Dichten leben; das Skript hat sie nicht. Ort: vor \skript{vl07}{16} oder bei
+    \skript{vl07}{42}.
+  \item Mehrere Wellenfunktionen zu einer Dichte: $f=\sqrt{p}$ und
+    $g=\sqrt{p}\,e^{i\theta(x)}$ mit $\theta(x)\in[0,2\pi)$, mit Skizze von Re und Im
+    (Fotos 3, 4). Das Skript zeigt es nur an $e^{2ix}$ (Web-Teil, \skript{vl02}{72})
+    und im Kasten „Intuition“ (\skript{vl07}{66}).
+  \item $L^2(\mathbb{R}^3)$ mit Dreifachintegral (Foto 5). Das Skript nennt
+    $L^2(\mathbb{R}^3)$ nur (\skript{vl06}{22}).
+  \item Gegenbeispiele: $u(x)=1\notin L^2(\mathbb{R})$ und die Frage, für welche $s$
+    die Funktion $x^{-s}$ ($x>1$) in $L^2$ liegt, als Übung (Foto 5). Das Skript hat
+    $1$ und $(1+|x|)^{-s}$ im Web-Teil von Vorlesung~2 (\skript{vl02}{82}) und in
+    der Demo-Beschreibung (\skript{vl07}{44}).
+  \item Reine Zustände sind „Idealisiert! Ohne Rauschen, Ohne Umgebung“ (Foto 5).
+    Das Skript sagt es ausführlicher bei P2 (\skript{vl06}{27}).
+  \item Zwei Präparationen des Qubits, $\rho=\mathrm{diag}(p,1-p)$ und
+    $\rho=\ketbra{\psi}{\psi}$ mit $\ket{\psi}=(1,1)^{\mathsf T}/\sqrt2$; mit
+    $\op{F}=\ketbra{0}{0}$ geben beide für $p=\frac12$ dieselbe Wahrscheinlichkeit
+    $\frac12$, „Wenn wir nur $\op{F}$ Detektoren besitzen $\Rightarrow$ Effektiv
+    gleich“; erst der zweite Detektor $\op{G}=\ketbra{+}{+}$ unterscheidet sie,
+    $q=\frac12$ gegen $q=1$ (Fotos 6, 7). Das ist das stärkste Stück dieser Sitzung:
+    Das Skript rechnet nur $\tr(\rho\op{F})=p$ für den allgemeinen Qubit-Zustand
+    (\skript{vl06}{72}). Ort: nach \skript{vl06}{75}.
+  \item P4 mit $\mathbb{P}[\text{„Nicht }\ket{0}\text{“}]=1-\tr(\rho\op{F})$ (Foto 7).
+\end{itemize}
+
+\abgleich{c}
+Zu P1 der Hinweis, dass das Experiment den Hilbertraum festlegt, und das
+Tensorprodukt (\skript{vl06}{22}); zu P2 Mischungen, Extremalpunkte,
+Phasenfreiheit, Normierung (\skript{vl06}{29}); das Qubit als Kugel
+(\skript{vl06}{33--47}); zu P3 die Erklärung von $\op{A}\leq\op{B}$ und das Dual
+(\skript{vl06}{52}); zu P4 die Herleitung des Zusatzes über die Zyklizität und
+$|\braket{\phi}{\psi}|^2$ (\skript{vl06}{63--66}); die Positionsbasis selbst
+(\skript{vl07}{20--35}, sie kommt in VL08).
+
+\abgleich{d}
+\begin{itemize}
+  \item P1 lautet hier wie im Skript: „Jeder Sorte QM Systeme“ (\skript{vl06}{20});
+    in VL03 und VL05 hieß es „Jeder System“ bzw.\ „Jedem QM System“.
+  \item P2, P3, P4 stehen nahezu im Wortlaut des Skripts (\skript{vl06}{25},
+    \skript{vl06}{50}, \skript{vl06}{61}). Unterschiede: P2 „Das ist ein Positiver
+    $\rho$“ ohne „Operator“; P3 ohne „das heißt ein Messapparat mit den beiden
+    Ansprechmöglichkeiten“, dafür $\op{F}:\Hil\to\Hil$; P4 schreibt
+    $P_{\mathrm{ja}}=\tr(\rho\op{F})$.
+  \item Hüte: $\op{F}$, $\op{G}$ mit Hut; $\rho$ ohne (wie im Skript).
+  \item Bezeichnungen: Funktionen $f,g$ an der Tafel, $\Psi,\Phi$ im Skript
+    (\skript{vl07}{16--18}); die Menge der Dichten heißt $\mathcal{P}$, im Skript
+    ohne Namen.
+\end{itemize}

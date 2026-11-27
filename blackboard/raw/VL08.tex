@@ -1,0 +1,169 @@
+\section{Tafelanschrieb VL 08, 13.11.2026}
+
+\tafelfoto{VL08_1_084313}
+\subsection*{„Quantisierung“}
+\begin{skizze}
+Oben steht die Reihe der Postulate: $\mathrm{P0}$ mit Häkchen, $\mathrm{P1}:\Hil$, $\mathrm{P2}:\op{p}$, $\mathrm{P3}:\widehat{F}$, danach $(\mathrm{P4})$ mit Häkchen, $\mathrm{P5}:\widehat{H}$ und $(\mathrm{P6}):$ Mehrteilchensysteme. Zwei gebogene Pfeile von $\mathrm{P2}$ und $\mathrm{P3}$ zeigen auf $(\mathrm{P4})$. Zwischen $\mathrm{P5}$ und darunter $\widehat{U}_t$ sind gegenläufige Pfeile eingezeichnet.
+\end{skizze}
+\[
+\text{Quantisierung} = \text{Vermutung!} \qquad\Longrightarrow\qquad \text{Kochbuch.}
+\]
+Unterstrichen steht „Quantisierung“ für Teilchen (in 1D, 2D, 3D, $\ldots$).
+\[
+\mathrm{P1}\qquad \Hil = L^2(\mathbb{R}^d), \qquad d=\text{\# Dimensionen}.
+\]
+Darunter: „Die Positionsbasis!“
+
+\tafelfoto{VL08_2_085206}
+\[
+\Hil=L^2(\mathbb{R}),\qquad \dim(\Hil)=\infty,
+\]
+\[
+\Hil=\left\{f:\mathbb{R}\to\mathbb{C}\ \middle|\ \int_{-\infty}^{\infty}|f(x)|^2\,dx<\infty\right\},
+\qquad
+\langle f|g\rangle=\int_{-\infty}^{\infty}f^*(x)g(x)\,dx.
+\]
+\begin{skizze}
+Auf einer waagrechten Achse mit Pfeil nach rechts sind aufeinanderfolgende Abschnitte $[0,1]$, $[1,2]$, $[2,3]$ eingezeichnet und mit $f_1,f_2,f_3$ beschriftet; die Achse läuft weiter.
+\end{skizze}
+„$\exists$ unendlich viele Orthonormale Vektoren (= Funktionen)“. Daneben steht: \unsicher{$\forall f_j$} quadratintegrierbar $\ldots$; daraus folgt $f_j\in\Hil$.
+\[
+f_j(x)=\begin{cases}
+1,&j-1<x<j,\\
+0,&\text{sonst}.
+\end{cases}
+\]
+\[
+f_j\in\Hil\quad\Longrightarrow\quad \dim(\Hil)=\infty.
+\]
+Für $j,k\in\mathbb{N}$:
+\[
+\langle f_j|f_k\rangle=\int_{-\infty}^{\infty} f_j^*(x)f_k(x)\,dx
+\quad (j,k\in\mathbb{N}),\qquad
+\langle f_j|f_k\rangle=\unsicher{\delta_{jk}}\in\mathbb{Z}.
+\]
+
+\tafelfoto{VL08_3_090912}
+„Orthonormale Basis für $\Hil$?“ und „Wie beschreiben wir Elemente von $\Hil$?“ Oben rechts: $\{|f_j\rangle\}$ ist unvollständig!
+\[
+x\in\mathbb{R}\quad\Longrightarrow\quad (f(x))\in\mathbb{C}.
+\]
+\subsection*{„Nicht-Basis“}
+Für alle $x\in\mathbb{R}$ steht $|x\rangle$ für „das Teilchen befindet sich an der Stelle $x$“.
+\begin{skizze}
+Eine waagrechte Achse zeigt nach rechts; am Punkt $x$ steht ein senkrechter, gelber Pfeil nach oben, mit $x$ darunter.
+\end{skizze}
+\[
+p(y)\stackrel{!}{=}0\quad\forall y\ne x,\qquad p(x)\stackrel{?}{=}?!
+\]
+und darunter: $|x\rangle$ wird als Element von $\Hil$ betrachtet (ist aber nicht). Es folgt
+\[
+\langle x|y\rangle=\delta(x-y).
+\]
+Rechts steht die Normierung
+\[
+\int_{-\infty}^{\infty}p(z)\,dz=1=\int_{-\infty}^{\infty}\delta(x-z)\,dz,
+\]
+mit einem Pfeil zur Beschriftung „Dirac Delta“.
+
+\tafelfoto{VL08_4_091936}
+„Wir betrachten $|x\rangle$ als eine Basis von $\Hil$.“ Es werden $|f\rangle,|g\rangle\in L^2(\mathbb{R})$ betrachtet. Die Entwicklung von $|f\rangle$ ist angeschrieben; vor dem Integral ist eine durchgestrichene Summe:
+\[
+|f\rangle=\text{(durchgestrichen: }\sum_x\text{)}\int_{-\infty}^{\infty} f(x)|x\rangle\,dx
+\equiv \int_{-\infty}^{\infty} f(x)|x\rangle\,dx.
+\]
+Für das Skalarprodukt steht die Rechnung
+\begin{align*}
+\langle f|g\rangle
+&=\left(\int_{-\infty}^{\infty}f(x)|x\rangle\,dx\right)^\dagger
+  \left(\int_{-\infty}^{\infty}g(x')|x'\rangle\,dx'\right)\\
+&=\left(\int_{-\infty}^{\infty}f^*(x)\langle x|\,dx\right)
+  \left(\int_{-\infty}^{\infty}g(x')|x'\rangle\,dx'\right)\\
+&=\int_{-\infty}^{\infty}dx\int_{-\infty}^{\infty}dx'\,f^*(x)g(x')\langle x|x'\rangle\\
+&=\int_{-\infty}^{\infty} f^*(x)g(x)\,dx.
+\end{align*}
+Neben der Entwicklung ist „$|f\rangle$ Darstellung“ notiert.
+
+\tafelfoto{VL08_5_092941}
+% Die obere Postulatsübersicht „Quantisierung“ ist dieselbe wie in VL08_1_084313 und wird dort vollständig wiedergegeben.
+\subsection*{Orts-Detektoren}
+Gelb unterstrichen und gelb umrandet:
+\[
+\kreide{gelb}{\widehat{F}_{[a,b]}\equiv\int_a^b |x\rangle\langle x|\,dx.}
+\]
+„Teilchen befindet sich in $[a,b]$, $a<b\in\mathbb{R}$.“
+\[
+\mathrm{P4:}\qquad \mathbb{P}[\text{Teilchen in }[a,b]]
+=\tr(\rho\widehat{F}_{[a,b]})
+\overset{\text{(i)}}{=}\tr\bigl(|\psi\rangle\langle\psi|\widehat{F}_{[a,b]}\bigr).
+\]
+\subsection*{Reine Zustände}
+\[
+|\psi\rangle\in\Hil\quad\Longrightarrow\quad
+\bigl(|\psi\rangle\langle\psi|\equiv\rho\bigr)\quad\text{(ii)}
+\]
+Der Ausdruck ist eingekreist; darunter ist „Präparierverfahren“ unterstrichen.
+
+\tafelfoto{VL08_6_093830}
+\subsection*{Spur}
+\[
+\tr(AB)=\tr(BA)\quad\bigcirc\!\ast,\qquad (A,B=\text{beliebige Matrizen}).
+\]
+Beispiel mit einem Zeilenvektor und einem Spaltenvektor:
+\[
+A=(a_1,\ldots,a_n),\qquad
+B=\begin{pmatrix}b_1\\b_2\\\vdots\\b_n\end{pmatrix},\qquad
+AB=\sum_j a_jb_j,\qquad
+BA=\begin{pmatrix}
+b_1a_1&\cdots&b_1a_n\\
+\vdots&\ddots&\vdots\\
+b_na_1&\cdots&b_na_n
+\end{pmatrix},\qquad
+\tr(AB)=\sum_j a_jb_j=\tr(BA).
+\]
+Außerdem:
+\[
+\tr(|x\rangle\langle y|)=\tr\bigl((\langle y|x\rangle)\bigr)=\langle y|x\rangle.
+\]
+\[
+\tr\Bigl(\underbrace{|\psi\rangle\langle\psi|}_{A}
+\underbrace{\widehat{F}_{[a,b]}}_{B}\Bigr)
+=\tr\Bigl(\underbrace{(\langle\psi|\widehat{F}_{[a,b]})}_{B}
+\underbrace{(|\psi\rangle)}_{A}\Bigr)
+=\langle\psi|\widehat{F}_{[a,b]}|\psi\rangle.
+\]
+Dann wird das Detektorintegral eingesetzt:
+\begin{align*}
+\langle\psi|\left(\int_a^b |x\rangle\langle x|\,dx\right)|\psi\rangle
+&=\int_a^b\langle\psi|x\rangle\langle x|\psi\rangle\,dx\\
+&=\int_a^b\psi^*(x)\psi(x)\,dx
+=\int_a^b|\psi(x)|^2\,dx.
+\end{align*}
+Unter den Skalarprodukten steht jeweils die Beschriftung $\psi^*(x)$ und $\psi(x)$.
+
+\tafelfoto{VL08_7_094506}
+\[
+\mathbb{P}[x\in\mathbb{R}]=\tr(\rho\widehat{F}_{[-\infty,\infty]})
+=\int_{-\infty}^{\infty}|\psi(x)|^2\,dx=1.
+\]
+\[
+\mathbb{P}[x\in\mathbb{R}]=\tr(\rho\widehat{F}_{[-\infty,\infty]})
+=\bigl(\langle\psi|\widehat{F}_{[-\infty,\infty]}|\psi\rangle\bigr)\quad\Longrightarrow\quad
+\int_{-\infty}^{\infty}|\psi(x)|^2\,dx=1.
+\]
+Daneben ist $\widehat{F}_{[-\infty,\infty]}=\mathbb{I}$ mit einer Äquivalenzmarkierung notiert; außerdem ist $\forall\rho$ eingekreist.
+\subsection*{Reine Zustände}
+„$\Hil\ni|\psi\rangle$ stellt einen reinen Zustand dar. Nur dann, wenn“
+\[
+\int_{-\infty}^{\infty}|\psi(x)|^2\,dx=1,
+\qquad\text{wobei}\qquad
+\psi(x)=\langle x|\psi\rangle.
+\]
+Gelb umrandet steht
+\[
+\kreide{gelb}{p(x)=|\psi(x)|^2.}
+\]
+Ein Pfeil verbindet die gelbe Umrandung mit dem eingekreisten Integral der Normierung.
+
+\subsection*{Abgleich mit dem Skript}
+Der Tafelstoff entspricht Vorlesung 7, Abschnitt „Die Positionsbasis“ (\texttt{latex/lectures/de/vl07.tex}, Zeilen 15--37) und „Ein Teilchen in einer Dimension“ (dort Zeilen 39--63). Zusätzlich wird am Anfang die Quantisierungsübersicht aus Zeilen 4--13 angerissen. Auf der Tafel stehen als Ergänzungen die Intervall-Indikatorfunktionen $f_j$ als Beispiel für unendlich viele orthonormale Funktionen, die anschauliche Deutung von $|x\rangle$ als Teilchen am Ort $x$ samt Delta-Verteilung und die Spur-Vertauschung mit Zeilen- und Spaltenvektor-Beispiel, angewandt auf den Ortsdetektor. Die Berechnung der Wahrscheinlichkeit erfolgt auf der Tafel über $\langle\psi|\widehat{F}_{[a,b]}|\psi\rangle$; das Skript schreibt sie stattdessen mit drei Integralen und der Positionsbasis aus. Das Skript führt ausführlicher in Dekohärenz und die Positionsbasis ein und behandelt anschließend den Punktdetektor, die Projektoreigenschaft des Intervall-Detektors sowie Orts-, Impuls- und Hamiltonoperator; diese Inhalte erscheinen auf den Fotos nicht.

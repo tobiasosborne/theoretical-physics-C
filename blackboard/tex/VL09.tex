@@ -1,0 +1,292 @@
+\section{Sitzung VL 09, Donnerstag, 19. November 2026}
+
+\anm{Reihenfolge nach den Aufnahmezeiten: Fotos 1 (08:50), 3 (09:04), 2 (09:16),
+4 (09:17), 5, 6, 7. Die Indizes 2 und 3 der Studentin sind gegenüber den Zeiten
+vertauscht; der Inhalt passt zu den Zeiten: Foto~3 führt $\op{x}$ ein, Foto~2 setzt
+$\mathbb{I}=\int\ketbra{x}{x}\,dx$ und die Ortsdetektoren fort.}
+
+\tafelfoto{VL09_1_085015}
+\subsection*{„Quantisierung“}
+\underline{Ein Teilchen in 1D}:\quad
+P0 \haken, \ P1: $\underbrace{\Hil=L^2(\mathbb{R})}$, \ P2 $\rho\geq0$, $\tr(\rho)=1$,
+\ $0\leq F\leq\mathbb{I}$, \ $\op{H}=\,?$\\
+\anm{Über $0\leq F\leq\mathbb{I}$ steht „P3“ mit einem Pfeil nach unten, über
+$\op{H}=?$ „P4, P5“ mit einem Doppelpfeil.}
+
+\underline{„Positionsbasis“}: \ \underline{Formal}: „$\ket{x}$“ wird eingeführt,
+$\forall x\in\mathbb{R}$ \ (Positions\}
+
+\hspace*{4em}$\Downarrow$ \ „Positions eigenketvektoren“ $=$ „ein Teilchen befindet sich
+an der Stelle $x$“
+\anm{„(Positions“ ist mit einer geschweiften Klammer abgebrochen; der Doppelpfeil
+führt von „$\ket{x}$“ zu „Positions eigenketvektoren“.}
+
+\underline{Definition}:
+\begin{enumerate}
+  \item[(0)] $\ket{x}\notin L^2(\mathbb{R})\ (\Hil)$
+  \item[(1)] $\underline{\langle x|y\rangle}\equiv\underline{\delta(x-y)}$ \quad (Dirac)
+  \item[(2)] $\ket{x}$ liefert eine Vollständige „Basis“: \quad
+    $\forall\,\ket{\psi}\in\Hil$:
+    \[
+      \kreidebox{gelb}{\eingekreist{\ket{\psi}}=\int_{-\infty}^{\infty}\psi_x\,\ket{x}\,dx}
+    \]
+    Unter $\psi_x$ ein liegendes $\in$ und $\mathbb{C}$; ein rosa Doppelpfeil von
+    $\psi_x$ zu \kreide{rosa}{$\psi(x)$}.
+\end{enumerate}
+\tafelskizze[0.42]{VL09_1_wellen}{Links $\ket{x}$. Eine blaue Achse nach rechts; eine
+rosa und eine weiße Wellenkurve laufen um die Achse, mit zwei Buckeln links; über dem
+höheren Buckel ein gelber senkrechter Strich bei $x$ und ein rosa Pfeil von
+\kreide{rosa}{$p(x)$}. Rechts ein rosa Pfeil zur Wellenfunktion.}
+\[
+  \kreide{rosa}{\eingekreist{\psi(x)}=\text{Wellenfunktion}}\qquad
+  \Rightarrow\ \kreidebox{gelb}{|\psi(x)|^2\Rightarrow p(x)}
+\]
+Unter $\psi(x)$ ein liegendes $\in$ und $\mathbb{C}$.
+
+\tafelfoto{VL09_3_090447}
+\underline{Impulsoperator}\quad $\op{p}$\qquad $(\neq$ Detektoren$)$\\
+\&\ \underline{Ortsoperator}\quad $\underline{\op{x}}$\qquad $\to$ Hilfsoperatoren.
+
+\underline{Definition}: \ $\op{x}:\Hil\to\Hil$\ ; \quad $\op{p}:\Hil\to\Hil$.
+
+(„Matrizen“) \quad Unter $\op{x}$ und unter $\op{p}$ je ein Doppelpfeil zu leeren
+Klammern $(\ \ )$.
+\tafelskizze[0.3]{VL09_3_xop}{$\op{x}=\int_{-\infty}^{\infty}\eingekreist{x}\,
+\eingekreist{\ket{x}}\eingekreist{\bra{x}}\,dx$; die drei Faktoren gelb eingekreist,
+mit gelben Pfeilen von „$\mathbb{R}$“ auf $x$, von „$\ket{x}$“ auf den Ket und zum
+„$\bra{x}$“ unter dem Bra.}
+\[
+  \op{x}=\int_{-\infty}^{\infty}x\,\ketbra{x}{x}\,dx.
+\]
+
+\tafelfoto{VL09_2_091646}
+\underline{Eigenschaft}:
+\[
+  \kreidebox{gelb}{\mathbb{I}=\int_{-\infty}^{\infty}\ketbra{x}{x}\,dx}
+\]
+\underline{Ortsdetektoren}:
+\[
+  \op{F}_{[a,b]}=\int_a^b\ketbra{x}{x}\,dx\ ;\qquad
+  \op{F}_{[a,b]}^{\,2}\overset{\text{Ü}}{=}\op{F}_{[a,b]}
+\]
+\underline{Impuls\fbox{detektoren}}?
+\[
+  \op{G}_{k_a\leq k\leq k_b}=\ ?\ \ldots\ ?\qquad
+  \text{„Impuls liegt zwischen $k_a$ \& $k_b$“}
+\]
+\[
+  \Longleftrightarrow\quad\text{„}\underbrace{\op{F}_1-\op{F}_2}\text{“}
+\]
+„Differenz von zwei Ortsdetektoren“
+\anm{Index von $\op{G}$: $k_a\leq k\leq k_b$; $k_a$ und das mittlere $k$ sind
+verwischt, aber lesbar. Unter der Zeile „Differenz \ldots“ steht ein Stuhl; was
+darunter steht, ist verdeckt \unleserlich. Die Anführungszeichen um $\op{F}_1-\op{F}_2$
+stehen an der Tafel.}
+
+\tafelfoto{VL09_4_091712}
+\unsicher{Wir} beschreiben wir Operatoren (Matrizen)?
+\anm{Das erste Wort sieht aus wie „Wir“, gemeint ist vermutlich „Wie“.}
+
+$\Hil=\mathbb{C}^d$.
+\begin{enumerate}
+  \item[(1)] $M=\begin{pmatrix}0&1&1&2&7{,}6\\2&2&2&3&3\\-i&\unsicher{1{,}6}&\cdots&&\end{pmatrix}$
+  \qquad (2) \ $M=\begin{pmatrix}1&&&0\\&2\,2&&\\&&3&\\0&&&\ddots\end{pmatrix}$
+  \item[(3)] Rezept ($\equiv$ Algorithmus) für $M_{j,k}$. \qquad $j$ Reihe, $k$ Spalte.
+  \[
+    \underline{\text{Bsp}}\quad M_{j,k}=\begin{cases}j\neq k & M_{j,k}=0\\ j=k & M_{j,k}=j\end{cases}
+    \qquad
+    \begin{pmatrix}1&&&&0\\&2&&&\\&&3&&\\&&&4\ 5&\\0&&&&\ddots\end{pmatrix}
+  \]
+  \item[(4)] ket-bra:
+  \[
+    \langle\phi|(\op{M}\ket{\psi})=(\ \phi\ )(\ M\ )(\ \psi\ ),\qquad
+    \langle\phi|(\op{M}\ket{\psi})\in\mathbb{C}
+  \]
+  \[
+    \Swarrow\qquad \langle j|\op{M}|k\rangle=\eingekreist{M_{j,k}}\quad\text{für}\quad
+    \ket{j}=\begin{pmatrix}0\\\vdots\\1\\\vdots\\0\end{pmatrix}\leftarrow j
+  \]
+\end{enumerate}
+\anm{Eintrag unter der $1$ in Matrix (1): drei Striche „$]\,|\,6$“. Gelesen als
+„$1{,}6$“ nach dem Muster von „$7{,}6$“ in der ersten Zeile; möglich sind auch
+„$1/6$“ oder „$J6$“. In Matrix (2) stehen die Diagonaleinträge $1,2,2,3,\ldots$
+zwischen zwei schrägen Strichen, darüber und darunter je eine $0$. Neben „$j$ Reihe“
+ist ein weggewischtes „Spalte“ zu sehen.}
+
+\tafelfoto{VL09_5_093140}
+1 (4) \ Sobald wir „genug“ Ket Vektoren $\ket{\phi_j}\in\Hil$ besitzen, dann ist ein Alg
+für $\langle\phi_j|\op{M}|\phi_k\rangle$ eine Vollständige Beschreibung der Operator
+$\op{M}$.
+
+\underline{Bsp.}: \ $\ket{\phi_j}=\ket{j}$ \ (Basis)\ ;\qquad
+\underline{Nicht Bsp.}: \ $\ket{\phi}=\ket{0}$, \quad $\langle\phi|M|\phi\rangle$
+\anm{„1 (4)“ links oben: die „1“ ist ein senkrechter Strich, vermutlich der Rest
+einer Markierung, „(4)“ verweist auf Punkt (4) von Foto~4. In
+$\langle\phi|M|\phi\rangle$ hat $M$ keinen Hut.}
+
+\rule{3cm}{0.4pt}
+\[
+  \op{x}\overset{?}{=}\ ?\qquad
+  \underline{\text{Methode}}.\quad \forall\,\ket{\psi}\in\Hil,\ \forall y\in\mathbb{R}\quad
+  ?\ =\ \langle y|\op{x}|\psi\rangle.
+\]
+wobei $y\in\mathbb{R}$, $\ket{y}=$ positionsket.
+
+Sobald wir ein Rezept für $\langle y|\op{x}|\psi\rangle$ haben können wir $\op{x}$
+beliebig anwenden.
+\[
+  \kreidebox{gelb}{\langle y|\op{x}|\psi\rangle\equiv\int_{-\infty}^{\infty}x\,\delta(x-y)\,\psi(x)\,dx
+  =y\,\psi(y)}
+\]
+\[
+  \text{wobei}\quad \ket{\psi}=\int_{-\infty}^{\infty}\psi(x)\,\ket{x}\,dx
+\]
+Unter $\op{x}$ im Kasten ein Doppelpfeil von unten, von:
+\[
+  \op{x}=\int_{-\infty}^{\infty}x\,\ketbra{x}{x}\,dx\ =\
+\]
+\[
+  \int_{-\infty}^{\infty}x\,\underbrace{\eingekreist{\langle y|x\rangle}}_{\delta(x-y)}\,
+  \underbrace{\eingekreist{\langle x|\psi\rangle}}_{\psi(x)}\,dx
+  =\int_{-\infty}^{\infty}x\,\delta(x-y)\,\psi(x)\,dx=y\,\psi(y)
+\]
+\anm{So an der Tafel: links steht $\op{x}=\ldots$, rechts davon gleich die Rechnung für
+$\langle y|\op{x}|\psi\rangle$. Die Labels $\delta(x-y)$ und $\psi(x)$ stehen mit Pfeil
+bzw.\ Gleichheitszeichen über den eingekreisten Skalarprodukten.}
+
+\tafelfoto{VL09_6_094241}
+\[
+  \text{„}\ \op{p}\overset{!}{=}i\,\eingekreist{\hbar}\,\frac{d}{dx}\ \text{“}
+  \qquad\forall y\in\mathbb{R}\quad\forall\ket{\psi}\in\Hil
+\]
+\[
+  \kreidebox{gelb}{\langle y|\op{p}|\psi\rangle\equiv-i\hbar\,\frac{d\psi(y)}{dy}}
+\]
+Vom eingekreisten $\hbar$ ein Pfeil zu „$6,\ldots\ \times10^{-23}$“.
+\anm{Das Vorzeichen in „$\op{p}\overset{!}{=}i\hbar\,d/dx$“ ist $+$, im gelben Kasten
+daneben $-$. Der Kasten folgt dem Skript, $\op{p}=-i\hbar\,d/dx$ (\skript{vl07}{103});
+das $+$ ist vermutlich ein Versehen an der Tafel. Der Exponent ist klar $-23$ (kleiner
+Strich, dann $23$). Im Skript steht $\hbar\approx1{,}05\cdot10^{-34}\,\mathrm{J\,s}$
+(\skript{vl08}{222}); welcher Wert an der Tafel gemeint war, entscheidet die Tafel
+nicht.}
+
+\rule{3cm}{0.4pt}
+
+\underline{Erwartungswerte}: \qquad Erwartete position eines Teilchens? \qquad
+\kreide{orange}{$\varepsilon=$ Präzision.}
+\tafelskizze[0.5]{VL09_6_raster}{Eine blaue Achse nach rechts mit gleichabständigen
+rosa Teilstrichen. Über den ersten Abschnitten weiße Kästchen verschiedener Höhe, in
+ihnen kleine Zeichen „$x$“ und „$-$“, in einem höheren „$j$“. Unter einem Abschnitt
+orange „$[j\varepsilon\ \ (j+1)\varepsilon]$“, darunter ein Pfeil zu „$j\in\mathbb{Z}$“.
+Von einem Teilstrich rechts ein Pfeil zu $\op{F}_j$.}
+\[
+  \op{F}_j=\int_{j\varepsilon}^{(j+1)\varepsilon}\ketbra{x}{x}\,dx
+  \quad\Big|\quad
+  \to\ \underline{\text{Eine Sammlung von Detektoren.}}
+\]
+\[
+  \langle x\rangle=\sum_j p_j\cdot(j\varepsilon)\qquad=
+\]
+\[
+  \underline{\text{Messung}}\to\quad \op{F}_j\ \longrightarrow\ \tr(\rho\,\op{F}_j)
+  =\eingekreist{p_j}=
+\]
+\hfill„Wahrscheinlichkeit, dass Teilch.\ a.\,d.\ Stelle zw.\ $j\varepsilon$, $(j+1)\varepsilon$“
+\anm{$\langle x\rangle=\sum_j p_j(j\varepsilon)$ steht rechts eines senkrechten
+Strichs, nicht in einem Kasten; das „$=$“ darunter führt auf Foto~7 weiter.}
+
+\tafelfoto{VL09_7_094850}
+% Dieselbe Tafel wie Foto 5, gewischt; links oben sind „(4)“ und „ein Alg fü[r]“
+% von Foto 5 schwach zu sehen.
+\[
+  \langle x\rangle=\sum_j\tr(\rho\,\op{F}_j)\,(j\varepsilon)
+\]
+\[
+  =\tr\Bigl(\rho\Bigl[\sum_j\op{F}_j\,(j\varepsilon)\Bigr]\Bigr)
+  =\tr\Bigl(\rho\Bigl[\sum_j\int_{j\varepsilon}^{(j+1)\varepsilon}\ketbra{x}{x}\,dx\
+  \eingekreist{(j\varepsilon)}\Bigr]\Bigr)
+\]
+\[
+  \underset{\underline{\text{Fehler}}\ \mathcal{O}(\varepsilon)}{\approx}\
+  \tr\Bigl(\rho\Bigl[\sum_j\int_{j\varepsilon}^{(j+1)\varepsilon}\eingekreist{x}\,\ketbra{x}{x}\,dx\Bigr]\Bigr)
+\]
+\[
+  \overset{\varepsilon\to0}{=}\
+  \tr\Bigl(\rho\int_{-\infty}^{\infty}x\,\ketbra{x}{x}\,dx\Bigr)
+\]
+\[
+  =\tr(\rho\,\eingekreist{\op{x}})\ \longrightarrow\ \text{Ortsoperatoren}\
+  \Rightarrow\ \text{Erwartungswerte}
+\]
+\anm{Integrand der Näherung: $x\,\ketbra{x}{x}$, das $x$ halb eingekreist; gelesen
+ohne Zweifel. $(j\varepsilon)$ in der Zeile davor ist doppelt eingekreist. Das
+Näherungszeichen hat oben und unten eine Tilde. Zwischen $\op{F}_j$ und $(j\varepsilon)$
+ein kleiner Wischfleck.}
+
+\subsection*{Abgleich mit dem Skript}
+\abgleich{a}
+Vorlesung~7: „Die Positionsbasis“ (\skript{vl07}{15--35}), P1--P4 für das Teilchen
+(\skript{vl07}{42--63}), der Projektor $\op{F}_{[a,b]}^2=\op{F}_{[a,b]}$
+(\skript{vl07}{80--83}), „Ort, Impuls und Energie“ bis zum Impulsoperator
+(\skript{vl07}{88--104}). Vorlesung~4, Matrixelemente (\skript{vl04}{59--65}).
+Vorlesung~6, die Observable $\op{A}=\sum_x x\op{F}_x$ (\skript{vl06}{82--85}).
+Vorlesung~8, Impulsdetektor (\skript{vl08}{152--158}).
+
+\abgleich{b}
+\begin{itemize}
+  \item Der Ortsoperator als Grenzwert einer Sammlung von Ortsdetektoren: Raster der
+    Breite $\varepsilon$ („Präzision“), $\op{F}_j$ auf $[j\varepsilon,(j+1)\varepsilon]$,
+    $\langle x\rangle=\sum_j p_j(j\varepsilon)=\tr(\rho\sum_j\op{F}_j\,j\varepsilon)$,
+    Ersetzen von $j\varepsilon$ durch $x$ mit Fehler $\mathcal{O}(\varepsilon)$, dann
+    $\varepsilon\to0$ gibt $\tr(\rho\op{x})$ (Fotos 6, 7). Das Skript sagt nur
+    „Informell darf man sich $\ketbra{x}{x}\,dx$ als das Ereignis vorstellen \ldots{}
+    nach Gl.~(observableA)“ (\skript{vl07}{89}). Ort: \skript{vl07}{89--92}. Das ist der
+    gewichtigste Zusatz dieser Sitzung.
+  \item Operatoren über ein „Rezept“ für ihre Matrixelemente: Beispiele einer
+    beliebigen Matrix, einer Diagonalmatrix, das Rezept $M_{j,k}=j\,\delta_{jk}$; „Sobald
+    wir genug Ket-Vektoren besitzen, ist ein Algorithmus für
+    $\langle\phi_j|\op{M}|\phi_k\rangle$ eine vollständige Beschreibung“; Nicht-Beispiel
+    ein einzelner Vektor $\ket{0}$ (Fotos 4, 5). Das Skript hat den Satz „Ein Operator
+    ist bekannt, sobald man seine Matrixelemente kennt“ (\skript{vl04}{65}), ohne
+    Rezept, ohne Nicht-Beispiel. Ort: \skript{vl04}{65} oder vor \skript{vl07}{93}.
+  \item Die Wirkung von $\op{x}$ hergeleitet:
+    $\langle y|\op{x}|\psi\rangle=\int x\langle y|x\rangle\langle x|\psi\rangle\,dx
+    =y\psi(y)$, mit der „Methode“: ein Rezept für $\langle y|\op{x}|\psi\rangle$ für alle
+    $y$, $\ket{\psi}$ (Foto 5). Im Skript steht nur das Ergebnis
+    $\melem{x}{\op{x}}{\Psi}=x\Psi(x)$ (\skript{vl07}{95}).
+  \item $\op{x}$ und $\op{p}$ als „Hilfsoperatoren“, „$\neq$ Detektoren“ (Foto 3); im
+    Skript heißt $\op{x}$ „erstes Moment der Ortsmessung“ (\skript{vl07}{93}), die
+    Bezeichnung Hilfsoperator fehlt.
+  \item Impulsdetektoren als Frage: $\op{G}_{k_a\leq k\leq k_b}=?$, „Differenz von
+    zwei Ortsdetektoren“ in Anführungszeichen (Foto 2). Das Skript beantwortet die Frage
+    in Vorlesung~8 mit $\op{F}^{(p)}_{[c,d]}=\int_c^d\ketbra{\Psi_p}{\Psi_p}\,dp$
+    (\skript{vl08}{155}); den Satz „Differenz von zwei Ortsdetektoren“ hat es nicht.
+  \item „Positionseigenketvektoren“ $=$ „ein Teilchen befindet sich an der Stelle $x$“
+    und die Definition in drei Punkten (0) $\ket{x}\notin L^2$, (1)
+    $\langle x|y\rangle\equiv\delta(x-y)$, (2) vollständige „Basis“ (Foto 1). Das Skript
+    hat dieselben Aussagen verteilt (\skript{vl07}{24--32}, \skript{vl07}{99}).
+\end{itemize}
+
+\abgleich{c}
+Die Eigenschaft $\int f(y)\delta(x-y)\,dy=f(x)$ und die Warnung vor $\delta(0)$
+(\skript{vl07}{26--28}); $\langle\Psi|\Psi\rangle$ in der Positionsbasis
+(\skript{vl07}{34}); der Punktdetektor (\skript{vl07}{75--79}); Merksatz
+\skript{vl07}{84--86}; $\langle\op{x}\rangle=\int x|\Psi|^2dx$ (\skript{vl07}{95}, kommt in
+VL10); Ortseigenvektoren sind keine präparierbaren Zustände (\skript{vl07}{99});
+Begründung und Hermitizität von $\op{p}$ (\skript{vl07}{105--109}); der freie
+Hamiltonoperator (\skript{vl07}{111--115}, kommt in VL10); das Beispiel und die Übung
+(\skript{vl07}{117--134}).
+
+\abgleich{d}
+\begin{itemize}
+  \item Impulsoperator: Tafel einmal „$\op{p}\overset{!}{=}i\hbar\,d/dx$“, daneben
+    $-i\hbar\,d\psi/dy$; Skript $\op{p}=-i\hbar\,d/dx$ (\skript{vl07}{103}).
+  \item Definition per $\equiv$: $\langle x|y\rangle\equiv\delta(x-y)$,
+    $\langle y|\op{x}|\psi\rangle\equiv\ldots$, $\langle y|\op{p}|\psi\rangle\equiv\ldots$;
+    Skript mit $=$.
+  \item Wellenfunktion klein $\psi$, Koeffizient einmal $\psi_x$; Skript $\Psi$.
+  \item Matrixelemente $M_{j,k}$ mit Komma und Basis $\ket{j}$; Skript $[\op{A}]_{xy}$.
+  \item Impuls an der Tafel mit $k$ ($k_a\leq k\leq k_b$), im Skript $p$
+    (\skript{vl08}{100--102}).
+  \item P3 hier $0\leq F\leq\mathbb{I}$ ohne Hut, $\op{H}$ mit Hut.
+\end{itemize}

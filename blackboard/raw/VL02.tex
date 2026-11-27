@@ -1,0 +1,124 @@
+\section{Tafelanschrieb VL 02, 23. Oktober 2026}
+
+\tafelfoto{VL02_1_091009}
+\begin{merksatz}
+Die QM ist eine \kreide{gelb}{probabilistische} Theorie: Sie liefert Vorhersagen in Form von \kreide{gelb}{Wahrscheinlichkeiten}.
+\end{merksatz}
+
+\subsection*{Experimente}
+\begin{skizze}
+Links: Diagramm mit senkrechter Achse $p_i$ und waagrechter Achse $x$, bei $x=0$ und $D$ markiert. Mehrere Kurven starten nahe bei $x=0$ und laufen zu einem schmalen Maximum bei $M$; darunter steht $1{,}3\,\mathrm{m}$. Die Kurven und das Maximum sind mit gelber und roter Kreide nachgezogen; ein Pfeil zeigt vom Startbereich zum Maximum. Daneben ein Ablaufdiagramm: Kasten „Präparation + Durchführung“ (beide Schritte innerhalb eines gelb umrandeten Bereichs; darunter steht nochmals „Präparation“) $\to$ Kasten „Messung“ $\to$ „Ergebnis“.
+\end{skizze}
+
+„Experiment“ $\to$ „Ein Ergebnis ...“ $\unsicher{7{,}8}\; 1{,}3\,\mathrm{m}$. Darunter in gelber Kreide: $1{,}3;\;1{,}4;\;1{,}29;\ldots$.
+
+\tafelfoto{VL02_2_092014}
+\subsection*{Ereignisse und Ja-Nein-Fragen}
+$S\subset X$. Messungen $=$ alle möglichen Teilmengen; Beispiele: $\varnothing$, $\{1\}$, $\{1,2\},\ldots$.
+\[
+\mathbb{P}[\text{„ja“}] = \sum_{x\in S}p(x), \qquad
+\mathbb{P}[S]=\sum_{x\in S}p(x).
+\]
+Beispiel: $X=\{1,2,3,4,5,6\}$, die Menge ist eingekreist. „Ja/Nein“-Fragen; für die Frage „ja“ ist $S_{\rm ja}=\{1,2\}$ und $S_{\rm nein}=\{3,4,5,6\}$; daneben $S_{\rm nein}=X\setminus S_{\rm ja}$.
+\[
+\mathbb{P}[\text{„ja“}]
+=\sum_{x\in\{1,2\}}p(x)
+=p(1)+p(2)=\frac16+\frac16=\frac13.
+\]
+Rechts oben ist $2^6$ eingekreist.
+
+\tafelfoto{VL02_3_093048}
+\subsection*{Wahrscheinlichkeitsmaß}
+\[
+\mathbb{P}=\text{Wahrscheinlichkeitsmaß}
+\quad\leftarrow\quad
+\text{Verteilung: }p:X\to\mathbb{R}^{+}
+\]
+\[
+\mathbb{P}:\mathcal{P}(X)\to\mathbb{R}^{+},
+\qquad \mathcal{P}(X)=\text{Menge aller Teilmengen von }X.
+\]
+Für disjunkte Teilmengen:
+\[
+\mathbb{P}[S_1\cup S_2]=\mathbb{P}[S_1]+\mathbb{P}[S_2].
+\]
+Beispiel: $S_1=\{1,2\}$, $S_2=\{3,4\}$, $S_1\cup S_2=\{1,2,3,4\}$.
+
+\subsection*{Unabhängigkeit?}
+\[
+S_1\cap S_2=\{2\},\qquad S_1=\{1,2\},\quad S_2=\{2,3\},
+\]
+\[
+S_1\cup S_2=\{1,2,3\},\qquad
+\mathbb{P}[S_1\cup S_2]\ne \mathbb{P}[\{1,2\}]+\mathbb{P}[\{2,3\}].
+\]
+
+\tafelfoto{VL02_4_093141}
+% Das Wahrscheinlichkeitsmaß und die Beispiele zur disjunkten Vereinigung aus Foto 3 sind hier nochmals zu sehen.
+\subsection*{Ergebnisse \& Präparationen}
+\begin{itemize}
+\item Die Menge der möglichen Ergebnisse $X=\{\text{Positionen }x\geq 0\}$, „Zustandsraum“.
+\item Präparation $\to$ Wahrscheinlichkeitsverteilung $p:X\to\mathbb{R}^{+}$.
+\item Messungen $\to$ „ja/nein“.
+\end{itemize}
+„Ja“ $\uparrow$ „sonst nein“; $S\subset X$; $S$ ist mit „ja“ markiert; darunter „Ergebnisraum“.\par
+$1{,}2\leq\text{Ballposition}\leq1{,}4$.
+
+\subsection*{Wahrscheinlichkeiten}
+\[
+p(x)\geq 0\quad (x\in X),\qquad \sum_{x\in X}p(x)=1.
+\]
+\textbf{Beispiel:} $X=\{1,2,3,4,5,6\}$, $p(1)=\frac16$, $p(2)=\frac16$, $\ldots$; daneben Skizze eines Kastens mit einem kleinen aufrechten Rechteck darin.
+
+\tafelfoto{VL02_5_094111}
+\subsection*{Erwartungswert}
+Beispiel: $f=\text{„Gewinn“}$; „Im Schnitt wie viel $>$?“
+\[
+\mathbb{E}[f]=\sum_{x\in X}p(x)f(x).
+\]
+\[
+f:X\to\mathbb{R},\quad
+f(1)=-1\,€,\quad f(2)=0\,€,\quad f(3)=1\,€,\quad
+f(4)=2\,€,\quad f(5)=f(6)=3\,€.
+\]
+Über der Funktion steht: $f=$ „Observable“ (beliebige Funktionen).
+
+\subsection*{Wiederholungen}
+\[
+\frac1N\sum_{j=1}^{N} f(x_j)\simeq
+\sum_{x\in X}\frac{N(x)}{N}f(x).
+\]
+„Häufigkeit von $x$“: $\dfrac{N(x)}{N_{\rm ges}}\simeq p(x)$; rechts ist $\dfrac{N(x)}{N_{\rm ges}}$ eingekreist und mit $p(x)$ beschriftet.
+\[
+\boxed{\lim_{N\to\infty}\frac{N(x)}{N_{\rm ges}}=p(x)}.
+\]
+
+\tafelfoto{VL02_6_095009}
+\subsection*{Varianz}
+\begin{tabular}{ll}
+$(N=\infty)$ & Theoretisch\\
+$(N\text{-mal})$ & Praktisch
+\end{tabular}
+\qquad \text{Varianz.}
+
+„Wie? \unsicher{Gr.}“
+\[
+\mathbb{E}[f]=\sum_{x\in X}p(x)f(x),\qquad
+\mathbb{E}[f]\;\text{(praktisch)}=\sum_{x\in X}\frac{N(x)}{N}f(x).
+\]
+\[
+\operatorname{Var}[f]=\mathbb{E}\bigl[(f-\mathbb{E}[f])^2\bigr]
+\overset{!}{=}\mathbb{E}[f^2]-\mathbb{E}[f]^2.
+\]
+
+\subsection*{Kontinuierliche}
+\[
+p(x)\geq0,\qquad \int_{-\infty}^{\infty}p(x)\,dx=1,
+\qquad \mathbb{P}[[a,b]]=\int_a^b p(x)\,dx,
+\]
+\[
+\mathbb{E}[f]=\int_{-\infty}^{\infty}p(x)f(x)\,dx.
+\]
+
+\subsection*{Abgleich mit dem Skript}
+Die Tafel behandelt Vorlesung 1, Abschnitt „Wahrscheinlichkeiten“ (\texttt{latex/lectures/de/vl01.tex}, etwa Zeilen 89--100), „Messungen und Erwartungswert“ (Zeilen 101--127), „Ja-Nein-Messungen“ (Zeilen 128--144) sowie „Varianz und Determinismus“ und „Kontinuierliche Ergebnisse“ (Zeilen 145--182). Auf der Tafel zusätzlich: das konkrete Orts- und Präparations/Messungs-Schema; die Frage $S\subset X$ als Ja-Nein-Frage mit dem Würfelbeispiel $\mathbb{P}[\{1,2\}]=1/3$; ein Beispiel für nicht disjunkte Mengen und die Frage „Unabhängigkeit?“; das Intervall $1{,}2\leq\text{Ballposition}\leq1{,}4$; Gewinn-Auszahlungen $(-1,0,1,2,3,3)\,€$; die relative Häufigkeit im Grenzwert und „theoretisch/praktisch“; kontinuierliche Verteilungsformeln. Auf der Tafel fehlen aus den passenden Skriptabschnitten die ausführliche Deutung und Herleitung des Gesetzes der großen Zahlen, die Beispiele zur Varianz und Determinismus sowie die Erklärungen und Beispiele zu kontinuierlichen Dichten.

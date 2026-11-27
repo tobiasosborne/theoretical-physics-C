@@ -1,0 +1,245 @@
+\section{Tafelanschrieb VL 09, 19.11.2026}
+
+% Die Fotos stehen in Schreibreihenfolge. VL09_3_090447 (09:04) ist vor
+% VL09_2_091646 (09:16) einsortiert: Auf Foto 3 wird der Ortsoperator
+% eingeführt; Foto 2 ergänzt danach Orts- und Impulsdetektoren, die auf Foto 4
+% direkt weiterverwendet werden. Die studentischen Indizes 2 und 3 sind hier
+% also gegenüber den Aufnahmezeiten vertauscht.
+
+\tafelfoto{VL09_1_085015}
+\subsection*{Ein Teilchen in 1D: „Quantisierung“}
+Unterstrichen stehen „Positionsbasis“ und „Formal“.
+
+\[
+  \text{P0, P1: } \Hil=L^2(\mathbb{R}),\qquad
+  \text{P2: } \rho\geq 0,\ \tr(\rho)=1,\qquad
+  \text{P3: } 0\leq F\leq\mathbb{I},\qquad
+  \text{P4, P5: } \hat H=?
+\]
+Die letzte Frage ist auf der Tafel mit einem Pfeil hervorgehoben.
+
+„$\ket{x}$ wird eingeführt, $\forall x\in\mathbb{R}$ (Position)“; darunter:
+„Positionseigenketvektoren“ = „ein Teilchen befindet sich an der Stelle $x$“.
+
+\subsection*{Definition}
+\begin{enumerate}
+  \item[(0)] $\ket{x}\notin L^2(\mathbb{R})\ (\Hil)$.
+  \item[(1)] $\braket{x}{y}=\delta(x-y)$ \hfill (Dirac).
+  \item[(2)] $\ket{x}$ liefert eine vollständige Basis:
+    \[
+      \forall\ket{\psi}\in\Hil:\qquad
+      \ket{\psi}=\int_{-\infty}^{\infty}\psi_x\ket{x}\,dx.
+    \]
+\end{enumerate}
+Daneben ist $\psi(x)$ als „Wellenfunktion“ bezeichnet; gelb eingerahmt:
+\[
+  \kreide{gelb}{|\psi(x)|^2\ \Rightarrow\ p(x)}.
+\]
+\begin{skizze}
+  Waagerechte $x$-Achse mit Pfeil nach rechts; zwei wellenförmige Kurven
+  (rosa und weiß) schwingen um die Achse. Bei einem Ort $x$ ist eine
+  senkrechte Markierung; eine rosa Beschriftung $p(x)$ zeigt auf eine der
+  Kurven. Die Beschriftungen $\ket{x}$, $\psi(x)$ und $x$ stehen an der
+  Kurve bzw. Achse. Die konkrete Form der Kurven ist nur schematisch.
+\end{skizze}
+
+\tafelfoto{VL09_3_090447}
+\subsection*{Impulsoperator und Ortsoperator}
+Oben stehen unterstrichen „Impulsoperator“ und „Ortsoperator“; daneben
+$\hat p$ und $\hat x$. Zu $\hat p$ steht „(\ne Detektoren)“, zu $\hat x$
+der Pfeil „$\to$ Hilfsoperatoren“.
+
+\subsection*{Definition}
+\[
+  \hat x:\Hil\longrightarrow\Hil,\qquad
+  \hat x=\int_{-\infty}^{\infty}\ket{x}\,x\,\bra{x}\,dx.
+\]
+Daneben steht „(Matrizen)“. In der Integraldarstellung sind die Faktoren
+$x$, $\ket{x}$ und $\bra{x}$ mit farbigen Kreisen und Beschriftungen
+hervorgehoben.
+
+\tafelfoto{VL09_2_091646}
+\subsection*{Eigenschaft: Ortsdetektoren}
+„Impulsdetektoren?“ ist unterstrichen und eingerahmt.
+\[
+  \kreide{gelb}{\mathbb{I}=\int_{-\infty}^{\infty}\ket{x}\bra{x}\,dx}
+\]
+\[
+  \hat F_{[a,b]}=\int_a^b\ket{x}\bra{x}\,dx.
+\]
+\[
+  \hat F_{[a,b]}^2=\hat F_{[a,b]}.
+\]
+Daneben steht für einen Impulsdetektor
+\[
+  \unsicher{\hat G_{k_a\leq k\leq k_b}}=?\ \ldots\ ?
+  \qquad\Longleftrightarrow\qquad \hat F_1-\hat F_2.
+\]
+Die Indizes am ersten Operator sind teilweise verwischt. Die Differenz ist
+unter einer geschweiften Klammer mit „Differenz von zwei
+Ortsdetektoren“ bezeichnet ist. Daneben steht: „Impuls liegt zwischen
+$k_a$ \& $k_b$“. Ein Teil der Zeile ist durch einen Stuhl verdeckt:
+\unleserlich\ \anm{verdeckt}
+
+\tafelfoto{VL09_4_091712}
+„Wie beschreiben wir Operatoren (Matrizen)?“; links steht $\Hil=\mathbb{C}^d$.
+\begin{enumerate}
+  \item[(1)] Eine Matrix $M$ mit Einträgen
+    \[
+      M=\begin{pmatrix}
+        0&1&1&2&7{,}6\\
+        2&2&2&3&3\\
+        -i&\unsicher{1/6}&\cdots&\cdots&\cdots
+      \end{pmatrix}.
+    \]
+  \item[(2)] Eine Diagonalmatrix, mit $1,2,2,3,\ldots$ auf der Diagonalen
+    und $0$ außerhalb der Diagonalen (die Skizze zeigt Nullen unterhalb,
+    die Zahlenfolge oberhalb der Diagonalen).
+  \item[(3)] „Rezept (= Algorithmus) für $M_{j,k}$“. Dabei ist $j$ die Reihe,
+    $k$ die Spalte. Als Beispiel steht
+    \[
+      M_{j,k}=\begin{cases}
+        0,&j\ne k,\\
+        j,&j=k.
+      \end{cases}
+    \]
+    Daneben ist die zugehörige Diagonalmatrix mit $1,2,3,4,5,\ldots$ skizziert.
+  \item[(4)] „Ket-bra“: Für $\ket{\phi},\ket{\psi}\in\Hil$ steht
+    \[
+      \braket{\phi}{\hat M\psi}
+      = (\bra{\phi})(M)(\ket{\psi}),
+      \qquad
+      \braket{j}{\hat M k}=M_{j,k}.
+    \]
+    Als Standardbasis ist $\ket{j}=(0,\ldots,0,1,0,\ldots,0)^\mathsf{T}$
+    mit einem Pfeil auf den Eintrag $j$ gezeichnet.
+\end{enumerate}
+
+\tafelfoto{VL09_5_093140}
+Am linken oberen Rand steht „1 (4)“. Fortsetzung von (4): „Sobald wir
+‚genug‘ Ket-Vektoren $\ket{\phi_j}\in\Hil$
+besitzen, dann ist ein Algorithmus für $\braket{\phi_j}{\hat M\phi_k}$ eine
+vollständige Beschreibung der Operator $\hat M$.“
+\begin{beispiel}
+  $\ket{\phi_j}=\ket{j}$ \hfill (Basis).
+\end{beispiel}
+„Nicht Bsp.“: $\ket{\phi}=\ket{0}$; darunter steht
+$\braket{\phi}{M\phi}$.
+
+\subsection*{Methode}
+Für alle $\ket{\psi}\in\Hil$ und $y\in\mathbb{R}$ wird gefragt, ob
+$\braket{y}{\hat x\psi}$ durch ein Rezept berechnet werden kann.
+Eingerahmt steht
+\[
+  \kreide{gelb}{\braket{y}{\hat x\psi}
+    =\int_{-\infty}^{\infty}x\,\delta(x-y)\psi(x)\,dx
+    =y\psi(y).}
+\]
+Darunter die Rechnung
+\[
+  \begin{aligned}
+    \braket{y}{\hat x\psi}
+      &=\int_{-\infty}^{\infty}
+        x\,\braket{y}{x}\braket{x}{\psi}\,dx\\
+      &=\int_{-\infty}^{\infty}
+        x\,\delta(x-y)\psi(x)\,dx
+       =y\psi(y).
+  \end{aligned}
+\]
+Daneben: „wobei $\ket{y}$: $y\in\mathbb{R}$, $\ket{y}:=$ Positionsket“;
+„sobald wir ein Rezept für $\braket{y}{\hat x\psi}$ haben können wir
+$\hat x$ beliebig anwenden“. Außerdem
+\[
+  \ket{\psi}=\int_{-\infty}^{\infty}\psi(x)\ket{x}\,dx.
+\]
+
+\tafelfoto{VL09_6_094241}
+\[
+  \hat p= i\hbar\frac{d}{dx}.
+\]
+Ein Pfeil von $\hbar$ zeigt auf „$6,\ldots\times10^{\unsicher{-23}}$“.
+Rechts steht $\forall y\in\mathbb{R}$ und $\forall\ket{\psi}\in\Hil$;
+gelb eingerahmt:
+\[
+  \kreide{gelb}{\braket{y}{\hat p\psi}
+    =-i\hbar\frac{d\psi(y)}{dy}.}
+\]
+\anm{Das positive Vorzeichen in $\hat p=i\hbar\,d/dx$ und das negative
+Vorzeichen in der eingerahmten Wirkung stehen so nebeneinander auf der Tafel.}
+
+\subsection*{Erwartungswerte}
+\begin{skizze}
+  Eine waagerechte Achse mit Pfeil nach rechts und vielen gleichabständigen
+  rosa Teilstrichen. Über den ersten Teilstrichen sind mehrere schmale
+  Kästchen/Intervalle eingezeichnet, einzelne davon mit $x$ markiert. Ein
+  hervorgehobenes Intervall hat die Beschriftung $j\varepsilon$ bis
+  $(j+1)\varepsilon$; darunter steht $j\in\mathbb{Z}$. Orange ist
+  „$\varepsilon$ (Ort)“ notiert.
+\end{skizze}
+„Messung $\to$“ $\hat F_j$ „$\to$“
+\[
+  \tr(\rho\hat F_j)=P_j.
+\]
+\[
+  \hat F_j=\int_{j\varepsilon}^{(j+1)\varepsilon}
+    \ket{x}\bra{x}\,dx.
+\]
+„Erwartete position eines Teilchens“; rechts steht in einem Kasten
+$\langle x\rangle=\sum_j P_j\,(j\varepsilon)$ und darunter ein
+Gleichheitszeichen. Unten steht: „Wahrscheinlichkeit, dass Teilchen an der
+Stelle zw. $j\varepsilon$, $(j+1)\varepsilon$“.
+
+\tafelfoto{VL09_7_094850}
+Oben links steht schwach „(1)“; links neben der Rechnung ist schwach
+„\unsicher{ein Alg. W}“ zu lesen.
+Fortsetzung des Erwartungswerts:
+\[
+  \begin{aligned}
+    \langle x\rangle
+      &=\sum_j\tr(\rho\hat F_j)\,(j\varepsilon)\\
+      &=\tr\!\left(\rho\left[\sum_j\hat F_j\,(j\varepsilon)\right]\right)\\
+      &=\tr\!\left(\rho\left[\sum_j
+          \int_{j\varepsilon}^{(j+1)\varepsilon}
+          \ket{x}\bra{x}\,dx\,(j\varepsilon)\right]\right).
+  \end{aligned}
+\]
+Links ist „Fehler $O(\varepsilon)$“ unterstrichen; es folgt eine Näherung,
+deren Integrand wegen der Kreidekorrekturen unsicher ist:
+\[
+  \approx\unsicher{\tr\!\left(\rho\left[\sum_j
+    \int_{j\varepsilon}^{(j+1)\varepsilon}
+    x\,\ket{x}\bra{x}\,dx\right]\right)}.
+\]
+Danach steht bei $\varepsilon\to0$:
+\[
+  \tr\!\left(\rho\int_{-\infty}^{\infty}
+    x\,\ket{x}\bra{x}\,dx\right)
+  =\tr(\rho\hat x)
+  \quad\longrightarrow\quad
+  \text{Ortsoperator}\ \longrightarrow\ \text{Erwartungswerte}.
+\]
+
+\subsection*{Abgleich mit dem Skript}
+Der Hauptteil gehört zu Vorlesung~7, \texttt{latex/lectures/de/vl07.tex}:
+„Die Positionsbasis“ (Zeilen 15--35), „Ein Teilchen in einer Dimension“
+(Zeilen 39--63) und „Ort, Impuls und Energie“ (Zeilen 88--104). Die
+Matrixschreibweise auf Foto 4 passt außerdem zu Vorlesung~4,
+\texttt{latex/lectures/de/vl04.tex}, „Operatoren und der Hut“ (Zeilen 6--22).
+Die Postulatsübersicht auf Foto 1 und der Erwartungswert als
+$\tr(\rho F)$ auf Fotos 6--7 passen zu Vorlesung~6,
+\texttt{latex/lectures/de/vl06.tex}, „Die Postulate“ (Zeilen 17--22 und
+49--67); die Ortsmessung und ihr Erwartungswert stehen zusätzlich in
+Vorlesung~7 (Zeilen 46--63 und 89--97).
+
+Auf der Tafel und nicht in dieser Form im Skript stehen die knappe Liste
+P0--P5 mit der offenen Frage nach $\hat H$, die anschauliche Bezeichnung
+„Positionseigenketvektoren“, die farbige Kurvenskizze zu $\psi(x)$ und
+$p(x)$, die Frage nach Impulsdetektoren samt Differenz zweier
+Ortsdetektoren, die konkreten Matrizenbeispiele samt Rezept $M_{j,k}$,
+die Darstellung eines Operators über Matrixelemente in einer Basis, die
+Herleitung von $\braket{y}{\hat x\psi}=y\psi(y)$ sowie die
+$\varepsilon$-Diskretisierung der Ortsmessung zum Erwartungswert.
+Im Skript stehen dagegen ausführlichere Erklärungen zur Deltafunktion,
+Normierung und Wahrscheinlichkeitsdichte, zur Projektoreigenschaft des
+Ortsdetektors, zur Herleitung und Hermitizität des Impulsoperators und zum
+freien Hamiltonoperator; diese Teile sind auf den Fotos nicht ausgeführt.

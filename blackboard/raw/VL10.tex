@@ -1,0 +1,222 @@
+\section{Tafelanschrieb VL 10, 20.11.2026}
+
+\tafelfoto{VL10_1_084531}
+\subsection*{Teilchen in 1D}
+\[
+  \Hil = L^2(\mathbb{R}) = \left\{f:\mathbb{R}\to\mathbb{C}\ \middle|\ 
+  \int_{-\infty}^{\infty}|f(x)|^2\,dx < \infty\right\}.
+\]
+\[
+  \boxed{\text{P1}}\qquad
+  \boxed{\text{P2}}\quad \text{Präparationen:}\qquad
+  \rho = |\psi\rangle\langle\psi|,\quad |\psi\rangle\in\Hil
+  \quad (\text{reine Zustände}).
+\]
+\[
+  \boxed{\text{P3}}\quad \text{(Orts-)Detektoren:}\qquad
+  \op{F}_{[a,b]} = \int_a^b |x\rangle\langle x|\,dx.
+\]
+\[
+\boxed{\text{P4}}\quad
+  \mathbb{P}[\text{Teilchen in }[a,b]]\equiv
+  \tr(\rho\op{F}_{[a,b]})
+  =\tr(|\psi\rangle\langle\psi|\op{F}_{[a,b]})
+  =\int_a^b\langle\psi|x\rangle\langle x|\psi\rangle\,dx
+  =\int_a^b|\psi(x)|^2\,dx.
+\]
+\[
+  |\psi\rangle=\int_{-\infty}^{\infty}\psi(x)|x\rangle\,dx,
+  \qquad \langle x|y\rangle=\delta(x-y),
+  \qquad |x\rangle\notin\Hil.
+\]
+Neben der Darstellung steht $|\psi\rangle\in\Hil$; ein Pfeil führt von
+$|\psi\rangle$ zu $\psi(x)$. Unter der Wahrscheinlichkeitsformel ist
+$|\psi(x)|^2$ als $P(x)$ und als „Wahrscheinlichkeit“ bezeichnet.
+Die Pfeile an der Spurformel bezeichnen \kreide{blau}{Präp.} bei $\rho$
+und \kreide{rot}{Messung.} bei $\op{F}_{[a,b]}$.
+
+\subsection*{Hilfsoperatoren (Nicht Messbar!)}
+\[
+  \op{x}=\int_{-\infty}^{\infty}x|x\rangle\langle x|\,dx
+  \quad\longrightarrow\quad
+  \langle y|\op{x}|\psi\rangle\equiv y\psi(y),
+  \qquad
+  \langle y|\op{p}|\psi\rangle\equiv -i\hbar\frac{d\psi(y)}{dy}.
+\]
+Bei der ersten Beziehung steht am Rand des Boards zusätzlich „(direkt)“;
+zwischen Operator und Wirkung ist ein Pfeil in beide Richtungen.
+
+\tafelfoto{VL10_2_090148}
+\[
+  \langle\op{x}\rangle=\tr(\op{x}\rho)
+  =\langle\psi|\op{x}|\psi\rangle
+  =\int_{-\infty}^{\infty}x|\psi(x)|^2\,dx.
+\]
+„Info von Exp.?“ $\longleftarrow$ Sammlung von Detektoren.
+
+\subsection*{Der Impulsraum}
+\[
+  |\psi\rangle\in\Hil,\qquad \Hil=\mathbb{C}^2.
+\]
+\[
+\text{Basis 1:}\quad
+|0\rangle=\begin{pmatrix}1\\0\end{pmatrix},\qquad
+|1\rangle=\begin{pmatrix}0\\1\end{pmatrix},
+\qquad \kreide{gelb}{\text{„Positionsbasis für }\mathbb{C}^2\text{“}}.
+\]
+\[
+  |\psi\rangle=\psi(0)|0\rangle+\psi(1)|1\rangle
+  \quad\Rightarrow\quad
+  \begin{pmatrix}\psi(0)\\\psi(1)\end{pmatrix}.
+\]
+Die beiden Koeffizienten $\psi(0)$ und $\psi(1)$ sind mit Pfeilen als
+„Wellenfunktion“ bezeichnet.
+\[
+  |\bar{0}\rangle=\frac{1}{\sqrt{2}}\begin{pmatrix}1\\1\end{pmatrix},\qquad
+  |\bar{1}\rangle=\frac{1}{\sqrt{2}}\begin{pmatrix}1\\-1\end{pmatrix},
+  \qquad \kreide{gelb}{\text{„Impulsbasis“}}.
+\]
+\[
+  |\psi\rangle=\widetilde\psi(0)|\bar{0}\rangle+
+  \widetilde\psi(1)|\bar{1}\rangle,
+  \qquad
+  \widetilde\psi(0)=\frac{1}{\sqrt{2}}(\psi(0)+\psi(1)),\quad
+  \widetilde\psi(1)=\frac{1}{\sqrt{2}}(\psi(0)-\psi(1)).
+\]
+Die Koeffizienten $\widetilde\psi(0),\widetilde\psi(1)$ sind eingekreist;
+darunter steht \kreide{gelb}{„Fourier transformation von $\psi$“}.
+
+\tafelfoto{VL10_3_093259}
+\subsection*{Ein Teilchen mit Impuls genau $k$}
+\begin{definition}
+  \[
+    |\Psi_k\rangle = \text{„Ein Teilchen mit genau Impuls }k\text{“}.
+  \]
+\end{definition}
+\[
+  \langle\Psi_k|\Psi_\ell\rangle=\delta(k-\ell)\qquad (\text{Dirac}),
+  \qquad
+  (\,?\,)\quad \int_{-\infty}^{\infty}\widetilde\psi(k)|\Psi_k\rangle\,dk
+  = |\psi\rangle.
+\]
+Die Fragezeichenklammer steht vor dem Integral wie auf der Tafel.
+\[
+  \langle\Psi_k|\op{p}|\psi\rangle
+  = k\widetilde\psi(k)\quad (*) ,
+  \qquad
+  \boxed{\op{p}|\Psi_k\rangle=k|\Psi_k\rangle}.
+\]
+\textbf{Vergleich:} Teilchen an der Stelle $x$:
+% Die Positionsbasis-Beziehungen aus Foto 1 stehen hier erneut als Vergleich;
+% neu ist die Wirkungsweise des Ortsoperators auf die Basisvektoren.
+\[
+  \langle y|\op{x}|\psi\rangle=y\psi(y),\qquad
+  \langle x|\op{x}|y\rangle=y\delta(x-y)
+  \quad\Rightarrow\quad
+  \boxed{\op{x}|y\rangle=y|y\rangle}.
+\]
+Unter der letzten Box steht „Multiplikationsoperator“.
+
+\tafelfoto{VL10_4_093654}
+\[
+  \langle y|\op{p}|\psi\rangle\equiv-i\hbar\frac{d\psi(y)}{dy}.
+\]
+\[
+  \bigl(\langle\Psi_k|\op{p}|\psi\rangle\bigr)^*
+  =\langle\psi|\op{p}|\Psi_k\rangle
+  =\int_{-\infty}^{\infty}\psi(x)^*\langle x|\op{p}|\Psi_k\rangle\,dx
+  = k\widetilde\psi(k).
+\]
+\[
+  \int_{-\infty}^{\infty}\psi(x)^*
+  \left(-i\hbar\frac{d\Psi_k(x)}{dx}\right)dx
+  \overset{\text{Part. Int.}}{=}
+  \int_{-\infty}^{\infty}\frac{d\psi(x)^*}{dx}
+  \bigl(i\hbar\Psi_k(x)\bigr)dx.
+\]
+\[
+  \langle x|\op{p}|\Psi_k\rangle
+  =\langle x|k|\Psi_k\rangle
+  =k\langle x|\Psi_k\rangle=k\Psi_k(x).
+\]
+\[
+  \boxed{-i\hbar\frac{d\Psi_k(x)}{dx}=k\Psi_k(x)},
+  \qquad
+  \boxed{\Psi_k(x)=\frac{e^{\frac{i}{\hbar}xk}}{\sqrt{2\pi\hbar}}}.
+\]
+Rechts oben steht als Ziel:
+$|\Psi_k\rangle=\int_{-\infty}^{\infty}\unsicher{|x\rangle}\,dx$.
+
+\tafelfoto{VL10_5_094942}
+\[
+  |\psi\rangle\in\Hil.
+\]
+\[
+  \text{(i)}\qquad
+  |\psi\rangle=\int_{-\infty}^{\infty}
+  \widetilde\psi(k)|\Psi_k\rangle\,dk.
+\]
+\[
+  \widetilde\psi(k)=\frac{1}{\sqrt{2\pi\hbar}}
+  \int_{-\infty}^{\infty}\psi(x)e^{-\frac{i}{\hbar}kx}\,dx,
+  \qquad \underbrace{\text{Fourier Transf.}}_{\text{(Integral)}},
+\]
+mit dem Pfeil „voll. Besch.“ in roter Kreide.
+\[
+  \psi(x)=\frac{1}{\sqrt{2\pi\hbar}}
+  \int_{-\infty}^{\infty}\widetilde\psi(k)e^{\frac{i}{\hbar}kx}\,dk.
+\]
+\[
+  \text{(ii)}\qquad
+  |\psi\rangle=\int_{-\infty}^{\infty}\psi(x)|x\rangle\,dx,
+  \qquad \text{„Vollständige Beschreibung“}.
+\]
+\[
+  \langle x|\psi\rangle=\psi(x),\qquad
+  \langle\Psi_k|\psi\rangle=\widetilde\psi(k).
+\]
+\[
+  \text{P5:}\qquad
+  \boxed{\op{U}_t=e^{-\frac{it\op{H}}{\hbar}}},\qquad
+  \boxed{\op{H}=\frac{\op{p}^{,2}}{2m}}\quad\text{Freies Teilchen},
+  \qquad |\psi_t\rangle=\op{U}_t|\psi_{t=0}\rangle.
+\]
+\[
+  \op{p}|\Psi_k\rangle=k|\Psi_k\rangle.
+\]
+
+\tafelfoto{VL10_6_095002}
+% Dasselbe Tafelbild wie VL10_5_094942, 20 Sekunden später; hier ist die
+% Fortsetzung der Zeitentwicklung lesbar, die in Foto 5 noch nicht angeschrieben ist.
+\[
+  \op{U}_t|\Psi_k\rangle
+  =e^{-\frac{it\op{H}}{\hbar}}|\Psi_k\rangle
+  =e^{-\frac{it}{\hbar}\frac{\op{p}^{,2}}{2m}}|\Psi_k\rangle
+  =e^{-\frac{it}{\hbar}\frac{k^2}{2m}}|\Psi_k\rangle.
+\]
+\[
+  |\psi_t\rangle=\op{U}_t|\psi\rangle
+  =\int_{-\infty}^{\infty}\widetilde\psi(k)
+  e^{-\frac{it}{\hbar}\frac{k^2}{2m}}|\Psi_k\rangle\,dk.
+\]
+
+\subsection*{Abgleich mit dem Skript}
+Das Tafelmaterial passt vor allem zu Vorlesung 7, Abschnitt
+\emph{Die Positionsbasis} (Zeilen 15--37) und \emph{Ein Teilchen in einer
+Dimension} bis \emph{Ort, Impuls und Energie} (Zeilen 39--115) in
+\texttt{latex/lectures/de/vl07.tex}; die explizite Impulsbasis und
+Impulswellenfunktion stehen in Vorlesung 8, Abschnitt \emph{Der Impulsraum}
+ (Zeilen 95--121) in \texttt{latex/lectures/de/vl08.tex}. Der Vergleich der zwei
+Basen in $\mathbb{C}^2$ knüpft an Vorlesung 2, \emph{Unendlich viele Einträge}
+(Zeilen 58--60) an. Auf der Tafel stehen zusätzlich die Messpostulate P1--P5
+als Anwendung auf das Teilchen, die P4-Rechnung mit dem Ortsdetektor, der
+Erwartungswert als Spur sowie „Info von Exp.? $\leftarrow$ Sammlung von
+Detektoren“, die $\mathbb{C}^2$-Analogie mit der Summen- und Differenzbasis,
+die Herleitung der ebenen Impulswelle durch partielle Integration und die
+Eigenwertwirkung der Zeitentwicklung im Impulsraum. Der letzte Rechenweg und
+die Diskussionsnotiz zur experimentellen Information stehen so nicht im
+Skript. Im Skript nicht an der Tafel erscheinen unter anderem die
+Unvollständigkeit der Quantisierung als Motivation, ausführliche Erklärungen
+zu uneigentlichen Basisvektoren, Ortsdetektor-Projektoreigenschaft,
+Gauß-Wellenpaket, Schrödingergleichung und die Zeitentwicklung des
+Wellenpakets im Ortsraum.

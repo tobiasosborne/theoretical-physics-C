@@ -46,6 +46,25 @@ in minutes.
   `scripts/publish_pages.sh` on a push to master that touches `latex/`, `web/`
   or `scripts/`, with caches for TeX Live, the figures and the demo bundles.
 
+## Status (2026-11-27: the blackboard)
+
+- **`blackboard/`.** A student's photographs of the board (sessions of
+  23.10. to 20.11.; the photographs themselves are gitignored) transcribed
+  into LaTeX: `raw/` photo by photo, `tex/` checked against the photographs
+  and compared with the script. `blackboard/README.md` has the layout and the
+  rules, `blackboard/PLAN.md` what of the board goes into the script and the
+  open decisions, `blackboard/PLAN-details.md` the item-by-item reading.
+  Not built by `check.sh`, not published.
+- **Into the script.** Lectures 1, 2 and 4 to 9 took up the board (work
+  packages WP1 and WP3 to WP6 of the plan): in lecture 7 the position operator
+  is built from a grid of detectors and x̂, p̂ are called
+  Hilfsoperatoren that are not directly measurable; lecture 9 is rewritten as
+  a preparation uncertainty relation with two demos. An independent check
+  followed, then a repair pass (a70b18d).
+- **Held back.** The reorder of lecture 8 (WP2) waits for the photographs of
+  26 and 27 November. The items that need TJO's wording or a source are listed
+  in the status block of `blackboard/PLAN.md`.
+
 ## Open
 
 - Lectures 5, 8 to 15 and 17 to 22 have only their static figure. Candidates

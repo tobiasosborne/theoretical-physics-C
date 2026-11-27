@@ -1,0 +1,189 @@
+\section{Sitzung VL 03, Donnerstag, 29. Oktober 2026}
+
+\tafelfoto{VL03_1_090354}
+\subsection*{Postulat 0}
+(!) Alle Theorien liefern uns Vorhersagen in Form von Wahrscheinlichkeiten.
+\anm{In der Klammer nach „Postulat 0“ steht ein Ausrufezeichen, keine $1$.}
+
+\subsection*{Hilbertraum:}
+\[
+  \mathbb{C}\ \to\ \text{Vektorräume, Matrizen, Skalarprodukte.}
+\]
+\[
+  \text{Hilberträume}=\text{„}\boxed{\text{Vektor}}\text{räume über }\mathbb{C}
+  \text{ mit \underline{Skalarprodukt} }\langle\cdot|\cdot\rangle\text{“}
+\]
+\anm{Rechts am Rand, über dem Ende der Zeile, steht „17“; was die Zahl bedeutet, ist
+nicht zu erkennen. Darunter sind nur verwischte Striche, keine „(1.1)“.}
+
+\subsection*{Komplexe Vektoren:}
+\[
+  \underline{v}\in\mathbb{C}^n\qquad
+  \text{Spalte von $n$ komplexe Zahlen.}\qquad
+  \begin{pmatrix}v_1\\v_2\\\vdots\\v_n\end{pmatrix},\qquad v_j\in\mathbb{C}.
+\]
+Unter $\underline{v}$ ein senkrechtes Gleichheitszeichen und darunter ein fettes
+$\vb{v}$.
+
+\tafelfoto{VL03_2_090423}
+\textbf{\underline{Beispiel}:} $n=2$
+\[
+  \underline{v}=\begin{pmatrix}1+i\\1-i\end{pmatrix}\qquad
+  1+i\in\mathbb{C},\quad 1-i\in\mathbb{C};\qquad
+  \underline{w}=\begin{pmatrix}1\\2\end{pmatrix}\in\mathbb{C}^2
+\]
+\anm{Die $1$ in $\underline{w}$ ist eingekreist, daneben ein kleiner Strich.}
+\begin{enumerate}
+  \item[(1)] $\forall\,\underline{v}\in\mathbb{C}^n\quad\forall\,a\in\mathbb{C}\qquad
+    \eingekreist{a\cdot\underline{v}}\in\mathbb{C}^n$,
+    \[
+      \eqbox{a\cdot\underline{v}\equiv\begin{pmatrix}av_1\\av_2\\\vdots\\av_n\end{pmatrix}}
+    \]
+  \item[(2)] $\underline{v},\underline{w}\in\mathbb{C}^n\ \Longrightarrow\
+    \underline{v}+\underline{w}
+    =\begin{pmatrix}v_1+w_1\\v_2+w_2\\\vdots\\v_n+w_n\end{pmatrix}\in\mathbb{C}^n$
+\end{enumerate}
+\anm{Unter dem Kasten ein weggewischtes Wort, lesbar nur „ex\ldots“.}
+
+\tafelskizze[0.28]{VL03_2_raeume}{Zwei ineinanderliegende Ovale; am äußeren
+„Komplexe Vektorräume“, im inneren „Hilbertraum“.}
+
+\tafelfoto{VL03_3_091219}
+\subsection*{Kreuz-Operation und Skalarprodukt}
+Unter „Kreuz-Operation“ eine geschweifte Klammer.
+\[
+  \underline{v}\in\mathbb{C}^n:\qquad
+  \underline{v}^{+}=(v_1^*\ v_2^*\ \cdots\ v_n^*)\qquad
+  \text{wobei }\ \underline{v}=\begin{pmatrix}v_1\\v_2\\\vdots\\v_n\end{pmatrix}.
+\]
+\textbf{\underline{Beispiel}:}
+\[
+  \underline{v}=\begin{pmatrix}1\eingekreist{+i}\\1\eingekreist{-i}\end{pmatrix}
+  \ \Longrightarrow\
+  \underline{v}^{+}=(1-i,\ 1+i)\qquad
+  \underline{w}=\begin{pmatrix}1\\2\end{pmatrix},\quad
+  \underline{w}^{+}=(1\ \ 2)
+\]
+In Rosa, über dem Pfeil: $\kreide{rosa}{i\to(i)^*=-i}$; zwei rosa Bögen führen von
+$+i$ und $-i$ zu den Einträgen von $\underline{v}^{+}$.
+
+\textbf{\underline{Skalarprodukt}:}
+\[
+  \underline{v},\underline{w}\in\mathbb{C}^n\ \Longrightarrow\
+  \eingekreist{\underline{v}^{+}\underline{w}}=\boxed{\text{Skalarprodukt}}
+\]
+Ein Bogen führt von $\underline{v}^{+}\underline{w}$ zurück an den Zeilenanfang:
+\[
+  (v_1^*\ v_2^*\ \cdots\ v_n^*)\begin{pmatrix}w_1\\w_2\\\vdots\\w_n\end{pmatrix}
+  =\eingekreist{v_1^*w_1}+\cdots+v_n^*w_n\ \in\mathbb{C}
+\]
+Gelb eingekreist $v_1^*$, $v_2^*$, $w_1$, $w_2$; gelbe Bögen von $v_1^*$ zu $w_1$ und von
+$v_2^*$ zu $w_2$.
+
+\tafelfoto{VL03_4_093538}
+\underline{QM}.
+\begin{description}
+  \item[P0] QM $\Rightarrow$ Prob. Theorie.
+  \item[\underline{P1}] \unsicher{Jeder} System $\Rightarrow$ Hilbertraum zugeordnet.
+\end{description}
+\anm{Das erste Wort endet eher auf „r“ als auf „m“ oder „s“; gemeint ist vermutlich
+„Jedem“. Am linken Rand ist „QM“ angeschnitten.}
+
+\textbf{\underline{Beispiel}:}
+\begin{enumerate}
+  \item[\underline{1.}] \underline{Qubit}: $\Hil=\mathbb{C}^2$
+  \item[\underline{2.}] \underline{Polarisation} von \underline{Photonen}: $\Hil=\mathbb{C}^2$
+  \item[(\underline{3.}] Wasserstoffatom: erste zwei Niveaus mit $\Hil=\mathbb{C}^2$)
+\end{enumerate}
+
+\tafelfoto{VL03_5_094319}
+% Zeitlich nach Foto 4; inhaltlich setzt die Tafel Foto 3 fort.
+\tafelskizze[0.4]{VL03_5_skalar}{Zweimal $\mathbb{C}^n$ mit je einem Pfeil in
+einen Kasten „Skalar Produkte“, aus dem ein Pfeil nach $\mathbb{C}$ führt.}
+\anm{Am oberen Bildrand die Unterkante einer anderen Tafel mit einem unleserlichen
+Wort; nicht zu dieser Tafel gehörig.}
+
+\[
+  \text{\sout{Endliche} Dimensionen:}
+\]
+\[
+  \underline{\text{Hilbertraum}}\ \unsicher{\equiv}\ \text{komplexer Vektorräume}\ ?\
+  \text{mit Skalarprodukt }\underline{v}^{+}\underline{w}.
+\]
+\[
+  \text{(die }\ \unsicher{|}\ \underline{v}^{+}\underline{v}<\infty)
+\]
+\anm{Das Zeichen nach „Hilbertraum“ hat einen kurzen dritten Strich, $=$ ist möglich.
+Vor $\underline{v}^{+}\underline{v}$ ein senkrechter, verwischter Strich.}
+
+\eingekreist{Unendliche} $\to$ Dimensionen? \quad Von „Unendliche“ führt ein zweiter
+Bogen zu dem „Dimensionen“ hinter dem durchgestrichenen „Endliche“.
+
+Rechts, durch einen senkrechten Strich abgetrennt:
+\[
+  n=\infty\qquad
+  \underline{v}=\begin{pmatrix}v_1\\v_2\\\vdots\\v_n\\\vdots\end{pmatrix}\quad
+  v_j\in\mathbb{C}\quad\haken\qquad
+  \underline{v}=\begin{pmatrix}1\\1\\\vdots\end{pmatrix},\quad
+  \underline{w}=\begin{pmatrix}2\\2\\\vdots\end{pmatrix}
+\]
+\[
+  \underline{v}^{+}\underline{w}=\sum_{j=1}^{\infty}v_j^*w_j
+  =\sum_{j=1}^{\infty}1\cdot2=\sum_{j=1}^{\infty}2\ \Rightarrow\ \infty
+\]
+
+\subsection*{Abgleich mit dem Skript}
+\abgleich{a}
+Vorlesung~2, \texttt{vl02.tex}: „Komplexe Vektoren“ (\skript{vl02}{9--16}),
+„Kreuz-Operation und Skalarprodukt“ (\skript{vl02}{31--37}), „Unendlich viele
+Einträge“ (\skript{vl02}{58--66}, der Web-Teil zu $\ell^2$). Die Definition
+„Hilbertraum $=$ Vektorraum über $\mathbb{C}$ mit Skalarprodukt“ (Fotos 1, 5) steht
+in Vorlesung~3, \skript{vl03}{90--97}. P0 und P1 (Foto 4) stehen in Vorlesung~6,
+\skript{vl06}{17--22}; P0 zuerst in Vorlesung~1, \skript{vl01}{41--43}.
+
+\abgleich{b}
+\begin{itemize}
+  \item Die Bilanz „$\mathbb{C}\to$ Vektorräume, Matrizen, Skalarprodukte“ als
+    Fahrplan (Foto 1).
+  \item Die Skizze „Hilbertraum“ als Teilmenge der komplexen Vektorräume (Foto 2)
+    und das Schema „$\mathbb{C}^n\times\mathbb{C}^n\to$ Skalarprodukte $\to\mathbb{C}$“
+    (Foto 5). Gehört zu \skript{vl02}{14}.
+  \item Die Rechenregeln (1) und (2) als Abgeschlossenheit:
+    $a\underline{v}\in\mathbb{C}^n$, $\underline{v}+\underline{w}\in\mathbb{C}^n$, mit
+    Einträgen ausgeschrieben (Foto 2). Das Skript sagt es in einem Satz
+    (\skript{vl02}{14}).
+  \item Das Beispiel $\underline{w}=(1,2)^{\mathsf T}$, $\underline{w}^{+}=(1\ 2)$
+    (Fotos 2, 3); das Skript nimmt $\vb{w}=(1,-1)^{\mathsf T}$ (\skript{vl02}{22}).
+  \item Weitere Beispiele zu P1: Polarisation von Photonen und, in Klammern, die
+    ersten zwei Niveaus des Wasserstoffatoms, jeweils $\Hil=\mathbb{C}^2$ (Foto 4).
+    Das Skript nennt Qubit, Qudit und $L^2(\mathbb{R}^3)$ (\skript{vl06}{22}).
+  \item Das divergierende Skalarprodukt zweier konstanter Folgen,
+    $\underline{v}=(1,1,\ldots)$, $\underline{w}=(2,2,\ldots)$,
+    $\underline{v}^{+}\underline{w}=\sum_j 2\Rightarrow\infty$ (Foto 5). Das Skript
+    nimmt im Web-Teil nur $\underline{v}^{+}\underline{v}$ mit $v_j=1$
+    (\skript{vl02}{62}).
+\end{itemize}
+
+\abgleich{c}
+Warum komplexe Zahlen (\skript{vl02}{7}); die Rechenbeispiele $\vb{v}+\vb{w}$ und
+$i\vb{v}$ (\skript{vl02}{18--29}); die Dimension als Name für $n$ und
+$\mathbb{C}^1$ (\skript{vl02}{14--16}); die Positivität
+$\vb{v}^{\dagger}\vb{v}=\sum_j|v_j|^2\geq0$ und das Gegenbeispiel ohne Konjugation
+(\skript{vl02}{43--47}); das Zahlenbeispiel $\vb{v}^{\dagger}\vb{w}=-2i$,
+$\vb{w}^{\dagger}\vb{v}=2i$ (\skript{vl02}{49--56}); die Folgen $1/j$ und $1/\sqrt j$
+und alles zu Funktionen (\skript{vl02}{66--89}); die Vollständigkeit
+(\skript{vl02}{93}, \skript{vl03}{93--97}); Qudit, $L^2(\mathbb{R}^3)$ und Tensorprodukt
+bei P1 (\skript{vl06}{22}).
+
+\abgleich{d}
+\begin{itemize}
+  \item Vektoren: an der Tafel unterstrichen, $\underline{v}$, mit dem Hinweis
+    $\underline{v}=\vb{v}$; im Skript fett, $\vb{v}$ (\skript{vl02}{10}).
+  \item Kreuz-Operation: an der Tafel $\underline{v}^{+}$, im Skript
+    $\vb{v}^{\dagger}$ (\skript{vl02}{34}). Die Tafel schreibt die Zeile ohne
+    Kommas, $(v_1^*\ v_2^*\cdots v_n^*)$, im Beispiel mit Komma.
+  \item P1: Tafel „Jeder System $\Rightarrow$ Hilbertraum zugeordnet“; Skript
+    „Jeder Sorte quantenmechanischer Systeme“ (\skript{vl06}{20}).
+  \item Postulat 0: Tafel „Alle Theorien“, Skript „Physikalische Theorien“
+    (\skript{vl06}{17}).
+\end{itemize}

@@ -1,0 +1,257 @@
+\section{Sitzung VL 08, Freitag, 13. November 2026}
+
+\tafelfoto{VL08_1_084313}
+\subsection*{„Quantisierung“}
+\tafelskizze[0.85]{VL08_1_postulate}{Die Reihe der Postulate über die ganze Tafel:
+„P0 \haken, P1: $\Hil$, P2: $\rho$, P3: $\op{F}$, (P4) \haken, P5: $\op{H}$, (P6):
+Mehrteilchensystem“. Zwei Bögen führen von $\rho$ und von $\op{F}$ zu (P4). Unter
+$\op{H}$ ein Doppelpfeil nach unten zu $\op{U}_t$. Über P2 und P3 die Überschrift
+„Quantisierung“.}
+\[
+  \text{Quantisierung}=\text{Vermutung!}\qquad\Rightarrow\ \text{Kochbuch.}
+\]
+\underline{„Quantisierung“ für Teilchen} \ (\unsicher{z.\,B.}\ in 1D, 2D, 3D, \ldots)
+\anm{Vor „in“ ein halb weggewischtes kurzes Wort.}
+\[
+  \underline{\mathrm{P1}}\qquad \Hil=L^2(\mathbb{R}^d)\qquad d=\#\,\text{Dimensionen.}
+\]
+„Die Positionsbasis“!
+
+\tafelfoto{VL08_2_085206}
+\[
+  \Hil=L^2(\mathbb{R});\qquad \dim(\Hil)=\infty
+\]
+Unter $L^2$ ein senkrechtes Gleichheitszeichen zu
+\[
+  \Bigl\{f:\mathbb{R}\to\mathbb{C}\ \Bigm|\ \int_{-\infty}^{\infty}|f(x)|^2\,dx<\infty\Bigr\}
+  \qquad \langle f|g\rangle\equiv\int_{-\infty}^{\infty}f^*(x)\,g(x)\,dx.
+\]
+\tafelskizze[0.42]{VL08_2_fj}{Eine Achse mit Pfeil nach rechts, Marken $0,1,2,3$;
+darüber rosa Rechtecke über $[0,1]$, $[1,2]$, $[2,3]$ mit $f_1,f_2,f_3$; dahinter ein
+Strich.}
+$\exists$ unendlich viele Orthonormale Vektoren ($\equiv$ Funktionen)
+\[
+  \eingekreist{f_j(x)}=\begin{cases}1 & j-1<x<j\\ 0 & \text{sonst}\ \ldots\end{cases}
+\]
+\[
+  \text{Ü}\quad f_j\ \text{quadrat integrierbar \ldots?}
+  \quad\longrightarrow\quad f_j\in\Hil
+\]
+\anm{Vor $f_j$ steht „Ü“ (Übung), wie in VL02, VL05, VL06; kein $\forall$. Vor
+„sonst“ ein weggewischtes $x$.}
+\[
+  f_j\ \leftrightarrow\ \ket{f_j}\in\Hil.\qquad\Longrightarrow\ \dim(\Hil)=\infty
+\]
+\[
+  \langle f_j|f_k\rangle=\int_{-\infty}^{\infty}f_j^*(x)\,f_k(x)\,dx
+  \ \overset{\text{Ü}}{=}\ \delta_{jk}\qquad j,k\in\mathbb{Z}.
+\]
+\anm{Der Index des $\delta$ ist $jk$; „Ü“ steht über dem Gleichheitszeichen, nicht
+dahinter. $\mathbb{Z}$ gehört zu „$j,k\in$“, nicht zu $\delta_{jk}$.}
+
+\tafelfoto{VL08_3_090912}
+Orthonormale Basis für $\Hil$? \hfill $\{\ket{f_j}\}$ ist unvollständig!
+
+Wie beschreiben wir Elementen von $\Hil$? \qquad
+$x\in\mathbb{R}\ \longrightarrow\ \eingekreist{f(x)}\in\mathbb{C}$.
+
+„Nicht-Basis“: \ $\forall x\in\mathbb{R}$: \ $\ket{x}$ steht für „das Teilchen befindet
+sich an der Stelle $x$“.
+\tafelskizze[0.42]{VL08_3_ortsket}{Eine blaue Achse mit Pfeil nach rechts, die
+links gelb nachgezogen ist; bei $x$ ein gelber Pfeil senkrecht nach oben.}
+\[
+  p(y)\overset{!}{=}0\quad\forall y\neq x\qquad\qquad p(x)\overset{?!}{=}\ ?
+\]
+\anm{Unter „$\forall x\in\mathbb{R}$“ wird der senkrechte Pfeil der Skizze zum
+Strich des $\mathbb{R}$.}
+\[
+  \text{in Blau: } x\in\mathbb{R}\qquad
+  \int_{-\infty}^{\infty}p(z)\,dz=1=\int_{-\infty}^{\infty}\delta(x-z)\,dz
+\]
+Unter dem $\delta$ ein Pfeil von „Dirac Delta“.
+
+$\ket{x}$ wird betrachtet als Element von $\Hil$. (ist aber nicht!)
+\[
+  \langle x|y\rangle=\delta(x-y)
+\]
+
+\tafelfoto{VL08_4_091936}
+Wir betrachten $\ket{x}$ als eine Basis von $\Hil$.
+\[
+  \ket{f}\in\Hil.\quad\overset{\ket{x}\ \text{Basis}}{\Longrightarrow}\quad
+  \ket{f}=\sum\ \bcancel{f_x}\ \ket{x}\ =\ \int_{-\infty}^{\infty}f(x)\,\ket{x}\,dx.
+\]
+\anm{$f_x$ ist gelb durchgekreuzt; das Summenzeichen nicht. Unter dem Integral eine
+geschweifte Klammer zu „$\ket{f}$ Darstellung bzgl.\ $\ket{x}$“.}
+
+$\ket{f},\ket{g}\in L^2(\mathbb{R})$
+\[
+  \langle f|g\rangle=
+  \Bigl(\overbrace{\int_{-\infty}^{\infty}f(x)\,\ket{x}}^{\ket{f}}\Bigr)^{+}
+  \Bigl(\overbrace{\int_{-\infty}^{\infty}g(x')\,\ket{x'}\,dx'}^{\ket{g}}\Bigr)
+\]
+\[
+  =\Bigl(\int_{-\infty}^{\infty}f^*(x)\,\bra{x}\Bigr)
+   \Bigl(\int_{-\infty}^{\infty}g(x')\,\ket{x'}\,dx'\Bigr)
+\]
+\[
+  =\int_{-\infty}^{\infty}\!dx\int_{-\infty}^{\infty}\!dx'\,f^*(x)\,g(x')
+   \overbrace{\langle x|x'\rangle}^{\delta(x-x')}
+  =\int_{-\infty}^{\infty}dx\,f^*(x)\,g(x).
+\]
+\anm{Im ersten Integral fehlt das $dx$, so an der Tafel. Das Kreuz ist als „$+$“
+oben zwischen die Klammern geschrieben. Das zweite Integral mit $dx'$, das $x'$ in
+$g(x')$ und das $x'$ in $\delta(x-x')$ sind gelb durchgestrichen (die
+$x'$-Integration ist ausgeführt).}
+
+\tafelfoto{VL08_5_092941}
+% Die Postulatsreihe oben steht noch von Foto 1.
+\underline{Orts-Detektoren}:
+\quad $\op{F}_{[a,b]}=$ „Teilchen befindet sich in $[a,b]$, $a<b\in\mathbb{R}$“.
+\[
+  \kreidebox{gelb}{\op{F}_{[a,b]}\equiv\int_a^b\ketbra{x}{x}\,dx.}
+\]
+\underline{P4}:
+\[
+  \mathbb{P}[\text{Teilchen in }[a,b])=\tr\bigl(\rho\,\op{F}_{[a,b]}\bigr)
+  \overset{\text{(ii)}}{=}\tr\bigl(\ketbra{\psi}{\psi}\,\op{F}_{[a,b]}\bigr)
+\]
+\underline{Reine Zustände}:
+\[
+  \ket{\psi}\in\Hil\ \Rightarrow\ \eingekreist{\bigl(\ketbra{\psi}{\psi}\,(\equiv\rho)\bigr)}
+  \ \text{(ii)}
+\]
+\quad Präparier\underline{verfahren}
+\anm{Über dem Gleichheitszeichen und neben dem Kreis steht „(ii)“, nicht „(i)“. Nach
+„Präparierverfahren“ ein durchgestrichenes $F$. Die Klammer nach $[a,b]$ in
+$\mathbb{P}[\ldots)$ ist rund.}
+
+\tafelfoto{VL08_6_093830}
+% Die ganze Tafel ist links oben und rechts unten mit Eckklammern eingefasst (Einschub).
+\textbf{Einschub (Eckklammern an der Tafel).}\quad Spur
+\[
+  \tr(A\cdot B)\overset{\circledast}{=}\tr(BA)\qquad A,B=\text{beliebige Matrizen.}
+\]
+\underline{Bsp.} $\swarrow$
+\[
+  A=(a_1\cdots a_n)\qquad B=\begin{pmatrix}b_1\\b_2\\\vdots\\b_n\end{pmatrix}\qquad
+\]
+\[
+  \tr\Bigl(\underbrace{(a_1\cdots a_n)\begin{pmatrix}b_1\\\vdots\\b_n\end{pmatrix}}_{\sum a_jb_j}\Bigr)
+  \overset{!\,\circledast}{=}
+  \tr\Bigl(\begin{pmatrix}b_1\\\vdots\\b_n\end{pmatrix}(a_1\cdots a_n)\Bigr)
+\]
+Unter der rechten Seite ein Pfeil $\Downarrow$ zu
+$\begin{pmatrix}a_1b_1&\cdots&b_1a_n\\&\ddots&\\&&a_nb_n\end{pmatrix}$.
+\[
+  \tr(\ket{x}\bra{y})=\tr(\langle y|x\rangle)=\langle y|x\rangle.
+\]
+\[
+  \tr\bigl(\kreide{gelb}{(}\underbrace{\ket{\psi}}_{A}\kreide{gelb}{)(}
+  \underbrace{\bra{\psi}\op{F}_{[a,b]}}_{B}\kreide{gelb}{)}\bigr)
+  =\tr\bigl(\kreide{gelb}{(}\underbrace{\bra{\psi}\op{F}_{[a,b]}}_{\kreide{gelb}{B}}\kreide{gelb}{)}
+  \kreide{gelb}{(}\underbrace{\ket{\psi}}_{\kreide{gelb}{A}}\kreide{gelb}{)}\bigr)
+  =\langle\psi|\op{F}_{[a,b]}|\psi\rangle
+\]
+Unter $\op{F}_{[a,b]}$ der letzten Form ein Pfeil zu $\int_a^b\ketbra{x}{x}\,dx$.
+\[
+  \Rightarrow\ \bra{\psi}\Bigl(\int_a^b\ketbra{x}{x}\,dx\Bigr)\ket{\psi}
+  =\int_a^b\underbrace{\langle\psi|x\rangle}_{\psi^*(x)}
+  \underbrace{\langle x|\psi\rangle}_{\psi(x)}\,dx
+  =\int_a^b|\psi(x)|^2\,dx.\ \Rightarrow
+\]
+\anm{Über dem ersten Gleichheitszeichen ein eingekreistes Sternchen, hier
+$\circledast$; es verweist auf die Regel $\tr(AB)=\tr(BA)$. $A$ und $B$ sind an der
+Tafel Matrizen ohne Hut.}
+
+\tafelfoto{VL08_7_094506}
+\[
+  \mathbb{P}[x\in\mathbb{R}]=\tr\bigl(\rho\,\op{F}_{[-\infty,\infty]}\bigr)
+  \overset{!}{=}\int_{-\infty}^{\infty}|\psi(x)|^2\,dx=1
+\]
+\[
+  \mathbb{P}[x\in\mathbb{R}]=\tr\bigl(\rho\,\op{F}_{[-\infty,\infty]}\bigr)=1.\quad\eingekreist{\forall\rho}
+\]
+Unter $\op{F}_{[-\infty,\infty]}$ ein senkrechtes Gleichheitszeichen zu
+\[
+  \Bigl(\langle\psi|\op{F}_{(a,b)}|\psi\rangle\Bigr)\ \Rightarrow\qquad
+  \op{F}_{[-\infty,\infty]}=\mathbb{I}\quad(\Leftarrow)
+\]
+\anm{In der Klammer links steht $\op{F}_{(a,b)}$ mit runden Klammern.}
+
+Für reine Zustände.
+
+$\Hil\ni\ket{\psi}$ stellt einen reinen Zst.\ dar \underline{nur dann} wenn
+\[
+  \int_{-\infty}^{\infty}\eingekreist{|\psi(x)|^2}\,dx=1\qquad\text{wobei}\qquad
+  \eingekreist{\psi(x)=\langle x|\psi\rangle}
+\]
+\[
+  \kreidebox{gelb}{p(x)=|\psi(x)|^2}
+\]
+mit einem Strich vom gelben Kasten zum eingekreisten $|\psi(x)|^2$.
+
+\subsection*{Abgleich mit dem Skript}
+\abgleich{a}
+Vorlesung~7, Einleitung „Quantisierung“ (\skript{vl07}{4--13}); „Die
+Positionsbasis“ (\skript{vl07}{15--35}); „Ein Teilchen in einer Dimension“, P1--P4
+(\skript{vl07}{39--63}). Die Spur: Vorlesung~5, \skript{vl05}{16--24}; die Herleitung
+von $\melem{\psi}{\op{F}}{\psi}$ aus $\tr(\ketbra{\psi}{\psi}\op{F})$:
+\skript{vl06}{63--65}. $L^2(\mathbb{R}^3)$ und $d=3$: \skript{vl08}{164--167}.
+
+\abgleich{b}
+\begin{itemize}
+  \item Die Postulatsreihe als Fahrplan (P0 \haken, \ldots, (P4) \haken, P5: $\op{H}$
+    $\leftrightarrow$ $\op{U}_t$, (P6): Mehrteilchensystem), dazu
+    „Quantisierung $=$ Vermutung! $\Rightarrow$ Kochbuch“ (Foto 1). Das Skript sagt
+    dasselbe in Prosa (\skript{vl07}{13}, \skript{vl07}{115}); „P6“ kommt im Skript
+    nicht vor.
+  \item $\Hil=L^2(\mathbb{R}^d)$, $d=$ Zahl der Dimensionen (Foto 1).
+  \item Ein Beweis, dass $\dim L^2(\mathbb{R})=\infty$: die Indikatorfunktionen
+    $f_j$ der Intervalle $(j-1,j)$ sind unendlich viele orthonormale Vektoren,
+    $\langle f_j|f_k\rangle=\delta_{jk}$, mit Skizze; als Übung (Foto 2). Danach:
+    „$\{\ket{f_j}\}$ ist unvollständig!“ (Foto 3). Das Skript sagt nur, der Raum sei
+    nicht endlichdimensional (\skript{vl07}{16}). Ort: \skript{vl07}{16}.
+  \item Die Motivation von $\ket{x}$ über Wahrscheinlichkeiten: $\ket{x}$ steht für
+    „das Teilchen befindet sich an der Stelle $x$“, also $p(y)=0$ für $y\neq x$, und
+    $p(x)=$ ?; die Normierung $\int p=1$ führt auf $\int\delta(x-z)\,dz=1$ (Foto 3).
+    $\ket{x}$ heißt „Nicht-Basis“, „wird betrachtet als Element von $\Hil$ (ist aber
+    nicht!)“. Das Skript führt $\ket{x}$ über $\braket{x}{\Psi}=\Psi(x)$ ein
+    (\skript{vl07}{20--27}), nicht über die Ortsdichte. Ort: \skript{vl07}{24}.
+  \item Die Entwicklung $\ket{f}=\sum f_x\ket{x}$, durchgestrichen und durch das
+    Integral ersetzt, und die Rechnung $\langle f|g\rangle$ mit dem Kreuz der Summe
+    (Foto 4). Das Skript rechnet dasselbe mit $\Psi$ in einer Zeile (\skript{vl07}{34}).
+  \item $\tr(AB)=\tr(BA)$ am Beispiel Zeile mal Spalte, ausgeschrieben, und
+    $\tr(\ket{x}\bra{y})=\langle y|x\rangle$ (Foto 6). Das Skript hat die Regel
+    allgemein (\skript{vl05}{18--22}), ohne Zahlenbeispiel.
+  \item P4 für den Ortsdetektor über $\langle\psi|\op{F}_{[a,b]}|\psi\rangle$ mit
+    $\psi^*(x)$, $\psi(x)$ als Labels (Foto 6). Das Skript rechnet mit drei Integralen
+    (\skript{vl07}{53--58}).
+  \item $\op{F}_{[-\infty,\infty]}=\mathbb{I}$, mit $\tr(\rho\op{F}_{[-\infty,\infty]})=1$
+    für alle $\rho$, und „$\ket{\psi}$ stellt einen reinen Zustand dar nur dann, wenn
+    $\int|\psi|^2=1$“ (Foto 7). Im Skript steht die Normierung als Grenzfall
+    (\skript{vl07}{59}) und $\mathbb{I}=\int\ketbra{x}{x}\,dx$ (\skript{vl07}{30}),
+    nicht die Gleichung $\op{F}_{[-\infty,\infty]}=\mathbb{I}$.
+\end{itemize}
+
+\abgleich{c}
+Dekohärenz und der Kasten „Ein inverses Problem“ (\skript{vl07}{5--11}); die
+Eigenschaft $\int f(y)\delta(x-y)\,dy=f(x)$ und die Warnung vor $\delta(0)$
+(\skript{vl07}{26--28}); Mischungen bei P2 (\skript{vl07}{42}); die Additivität der
+Detektoren (\skript{vl07}{50}); die Intuition und Abbildung zur Dichte
+(\skript{vl07}{65--73}); der Punktdetektor und $\op{F}_{[a,b]}^2=\op{F}_{[a,b]}$
+(\skript{vl07}{75--86}); Ort, Impuls, Energie (\skript{vl07}{88--134}; sie kommen in
+VL09 und VL10).
+
+\abgleich{d}
+\begin{itemize}
+  \item Wellenfunktion: Tafel $\psi$, $f$, $g$ (klein); Skript $\Psi$, $\Phi$
+    (\skript{vl07}{16--35}).
+  \item Ortsdetektor: Tafel $\op{F}_{[a,b]}\equiv\int_a^b\ketbra{x}{x}\,dx$, Skript mit
+    $=$ (\skript{vl07}{48}). Die Tafel schreibt einmal $\op{F}_{(a,b)}$.
+  \item Kreuz: Tafel $^{+}$, Skript $^{\dagger}$.
+  \item Grenzen $[-\infty,\infty]$ im Index des Detektors; im Skript nur
+    „$a\to-\infty$, $b\to\infty$“ (\skript{vl07}{59}).
+  \item Die Tafel nennt $\ket{x}$ „Nicht-Basis“ und spricht dann von „einer Basis“;
+    das Skript sagt „als wären sie eine Orthonormalbasis“ (\skript{vl07}{24}).
+\end{itemize}

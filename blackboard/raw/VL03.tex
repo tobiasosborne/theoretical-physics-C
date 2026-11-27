@@ -1,0 +1,131 @@
+\section{Tafelanschrieb VL 03, 29.10.2026}
+
+\tafelfoto{VL03_1_090354}
+\subsection*{Postulat 0}
+\unsicher{(1)} Alle Theorien liefern uns Vorhersagen in Form von Wahrscheinlichkeiten.
+
+\subsection*{Hilbertraum}
+\[
+  \mathbb{C} \longrightarrow \text{Vektorräume, Matrizen, Skalarprodukte}
+\]
+Hilberträume $=$ Vektorräume über $\mathbb{C}$ mit Skalarprodukt $\langle\cdot,\cdot\rangle$.
+
+\subsection*{Komplexe Vektoren}
+\[
+  \underline{v}\in\mathbb{C}^n
+  \qquad\text{Spalte von $n$ komplexen Zahlen:}\qquad
+  \underline{v}=\begin{pmatrix}v_1\\v_2\\\vdots\\v_n\end{pmatrix},
+  \quad v_j\in\mathbb{C}.
+\]
+Rechts daneben stehen die Verweise $17$ und $(1.1)$.
+
+\tafelfoto{VL03_2_090423}
+\begin{beispiel}
+  $n=2$, $\underline{v}=\begin{pmatrix}1\\2\end{pmatrix}\in\mathbb{C}^2$.
+  Daneben stehen $1+i\in\mathbb{C}$ und $1-i\in\mathbb{C}$ sowie als weiterer Vektor
+  $\underline{v}=\begin{pmatrix}1+i\\1-i\end{pmatrix}$.
+\end{beispiel}
+Für $\underline{v}\in\mathbb{C}^n$ und $a\in\mathbb{C}$:
+\[
+  \text{(1)}\qquad \forall\,\underline{v}\in\mathbb{C}^n,\ \forall a\in\mathbb{C}:
+  \quad a\,\underline{v}
+  =\begin{pmatrix}av_1\\av_2\\\vdots\\av_n\end{pmatrix}\in\mathbb{C}^n.
+\]
+Für $\underline{v},\underline{w}\in\mathbb{C}^n$:
+\[
+  \text{(2)}\qquad \underline{v},\underline{w}\in\mathbb{C}^n\quad\Longrightarrow\quad
+  \underline{v}+\underline{w}
+  =\begin{pmatrix}v_1+w_1\\v_2+w_2\\\vdots\\v_n+w_n\end{pmatrix}
+  \in\mathbb{C}^n.
+\]
+Die skalare Multiplikation ist auf der Tafel eingerahmt. Am Rand stehen nochmals
+$1+i\in\mathbb{C}$ und $1-i\in\mathbb{C}$. Eine Skizze zeigt einen Kreis
+„komplexe Vektorräume“ und darin einen kleineren Kreis „Hilbertraum“.
+
+\tafelfoto{VL03_3_091219}
+\subsection*{Kreuz-Operation und Skalarprodukt}
+Für $\underline{v}\in\mathbb{C}^n$:
+\[
+  \underline{v}^{+}=(v_1^*,v_2^*,\ldots,v_n^*).
+\]
+\begin{beispiel}
+  \[
+    \underline{v}=\begin{pmatrix}1+i\\1-i\end{pmatrix},
+    \qquad \kreide{rot}{i\longmapsto i^*=-i},
+    \qquad \underline{v}^{+}=(1-i,\,1+i).
+  \]
+  Die Konjugation $i\mapsto i^*=-i$ und die Zuordnung zu den beiden Einträgen sind
+  mit rosa Kreide und Pfeilen markiert.
+\end{beispiel}
+\[
+  \text{Skalarprodukt:}\qquad
+  \underline{v},\underline{w}\in\mathbb{C}^n
+  \quad\Longrightarrow\quad
+  \underline{v}^{+}\underline{w}\in\mathbb{C}
+\]
+\[
+  \underline{v}^{+}\underline{w}
+  =(v_1^*,v_2^*,\ldots,v_n^*)
+    \begin{pmatrix}w_1\\w_2\\\vdots\\w_n\end{pmatrix}
+  =v_1^*w_1+\cdots+v_n^*w_n.
+\]
+Die paarweise Zuordnung \kreide{gelb}{$v_j^*$ zu $w_j$} ist gelb eingekreist; „Skalarprodukt“ ist
+eingerahmt. Daneben steht als Beispiel $\underline{w}=\begin{pmatrix}1\\2\end{pmatrix}$
+und $\underline{w}^{+}=(1\quad 2)$.
+
+\tafelfoto{VL03_4_093538}
+Oben links steht (am Fotorand angeschnitten) „QM:“, gefolgt von
+„P0: QM $\Rightarrow$ Prob. Theorie.“
+\[
+  \text{P1: }\unsicher{Jedem}\text{ System}\ \Rightarrow\ \text{Hilbertraum zugeordnet.}
+\]
+\begin{beispiel}
+  \begin{enumerate}
+    \item Qubit: $\Hil=\mathbb{C}^2$.
+    \item Polarisation von Photonen: $\Hil=\mathbb{C}^2$.
+    \item Wasserstoffatom: erste zwei Niveaus mit $\Hil=\mathbb{C}^2$.
+  \end{enumerate}
+\end{beispiel}
+
+\tafelfoto{VL03_5_094319}
+\subsection*{Dimensionen}
+Auf der Tafel steht zunächst \textit{Endliche} (durchgestrichen), danach „Dimensionen:“.
+\[
+  \text{Hilbertraum} = \text{komplexe Vektorräume mit Skalarprodukt }
+  \underline{v}^{+}\underline{w}
+\]
+\[
+  \text{(die }\underline{v}^{+}\underline{v}<\infty\text{)}.
+\]
+„Unendliche Dimensionen?“ ist eingekreist. Eine Skizze führt $\mathbb{C}^n$ und
+$\mathbb{C}^{\infty}$ in einen Kasten „Skalarprodukte“ und von dort nach $\mathbb{C}$.
+\[
+  \underline{v}^{+}\underline{w}
+   =\sum_{j=1}^{\infty}v_j^*w_j
+   =\sum_{j=1}^{\infty}1\cdot2
+   =\sum_{j=1}^{\infty}2\ \Rightarrow\ \infty.
+\]
+Daneben: $n=\infty$, $\underline{v}=(v_1,v_2,\ldots,v_n,\ldots)^\mathsf{T}$,
+$v_j\in\mathbb{C}$, $\underline{v}=(1,1,\ldots)^\mathsf{T}$ und
+$\underline{w}=(2,2,\ldots)^\mathsf{T}$.
+
+\subsection*{Abgleich mit dem Skript}
+Das meiste Tafelmaterial passt zu Vorlesung~2, „Hilbertraum“:
+\texttt{latex/lectures/de/vl02.tex}, Abschnitte „Komplexe Vektoren“ (Zeilen 9--29),
+„Kreuz-Operation und Skalarprodukt“ (Zeilen 31--56) und „Unendlich viele Einträge“
+(Zeilen 58--67, außerdem der Abschluss in Zeile 93). P0 und P1 auf Foto 4 entsprechen
+Vorlesung~6, „Die Postulate“, Zeilen 17--22 in
+\texttt{latex/lectures/de/vl06.tex}.
+
+Auf den Tafeln stehen zusätzlich zur Darstellung im Skript die knappe Einführung
+„$\mathbb{C}$ $\to$ Vektorräume, Matrizen, Skalarprodukte“, die Eintragsregeln für
+Addition und Multiplikation, die farbige Zwischennotiz $i\mapsto i^*=-i$ samt Pfeilen,
+das Beispiel $\underline{w}=(1,2)^T$, der Verweis $17$ / $(1.1)$, die zusätzlichen
+P1-Beispiele Polarisation von Photonen und die ersten zwei Wasserstoffniveaus sowie
+das divergierende Beispiel mit konstanten Einträgen $1$ und $2$. Im Skript stehen
+zusätzlich die Begründung, warum komplexe Räume verwendet werden (vl02, Zeile 7),
+das Beispiel der Eintragsrechnung mit $\underline{v}+\underline{w}$ und $i\underline{v}$
+(Zeilen 18--28), die Positivität des Skalarprodukts (Zeilen 43--47), weitere Folgen
+mit $1/j$ und $1/\sqrt{j}$ sowie die Vollständigkeitsbedingung und Dirac-Notation
+(Zeile 93). Auf der Tafel fehlen außerdem die Bedeutungserläuterung zu P0 sowie
+Qudit- und Teilchenbeispiele und der Tensorprodukt-Hinweis zu P1 (vl06, Zeilen 17--22).

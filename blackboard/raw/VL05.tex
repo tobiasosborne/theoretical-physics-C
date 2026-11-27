@@ -1,0 +1,145 @@
+\section{Tafelanschrieb VL 05, 5. November 2026}
+
+\tafelfoto{VL05_1_084515}
+\subsection*{Operatoren}
+\textbf{Erinnerung.} Ket/Bra-Notation!
+\[
+\text{Operatoren} \equiv \text{Matrizen}\qquad (\dim\Hil<\infty)
+\]
+„endlich dimensional“: $\dim\Hil=n$.
+\[
+\begin{array}{c}
+\widehat{A}\\[-2pt]
+\downarrow
+\end{array}
+\quad\longrightarrow\quad \text{„Operator“}
+\]
+\textbf{Notation.}
+\[
+\text{Hilberträume} = \text{Zustände}\quad(\text{Kinematik}),\qquad
+\text{Operatoren}=\text{Dynamik}.
+\]
+\[
+v=(v_1,\ldots,v_n)^T\;\longleftrightarrow\;\ket{v},\qquad v^+=(v_1^*,\ldots,v_n^*)\;\longleftrightarrow\;\bra{v}.
+\]\[
+\braket{v}{w}=(v_1^*,\ldots,v_n^*)
+\begin{pmatrix}w_1\\w_2\\\vdots\\w_n\end{pmatrix}
+=\sum_j v_j^*w_j
+\]
+(Bra (l) Ket.)
+\[
+\ketbra{w}{v}=\begin{pmatrix}w_1\\w_2\\\vdots\\w_n\end{pmatrix}
+(v_1^*,v_2^*,\ldots,v_n^*)
+=\begin{pmatrix}w_1v_1^*&w_1v_2^*&\cdots\\\vdots&&\end{pmatrix}
+\]
+Ket-Bra.
+
+\tafelfoto{VL05_2_085539}
+„Zum Zeitpunkt $t=0$ befindet sich das System im Zustand $\ket{\psi}$.“
+\[
+\text{Zeitentwicklungsoperator: }U_T,\qquad U_T\ket{\psi}=\ket{\phi},\qquad
+T\text{ sehr später: }\ket{\psi}\longrightarrow\ket{\phi}.
+\]
+\textbf{Rechenregeln:}
+\begin{enumerate}
+\item $\widehat A+\widehat B$ (Elementweise) $\Rightarrow$ Matrixaddition.
+\item $\widehat A\cdot\widehat B=$ Matrixprodukt.
+\item $\mathbb I=\begin{pmatrix}1& &0\\&\ddots&\\0&&1\end{pmatrix}$.
+\item Kreuz-Operation: $M^+=(M^T)^*$.
+\end{enumerate}
+\[
+M=\begin{pmatrix}m_{11}&m_{12}&\cdots\\m_{21}&m_{22}&\\\vdots&&m_{nn}\end{pmatrix},\qquad
+M^+=\begin{pmatrix}m_{11}^*&m_{21}^*&\cdots\\m_{12}^*&m_{22}^*&\\\vdots&&m_{nn}^*\end{pmatrix}.
+\]
+
+\tafelfoto{VL05_3_090555}
+\[
+(\ket{v})^+=\bra{v},\qquad
+(\braket{v}{w})^+=(\bra{v}\ket{w})^+=(\ket{w})^+(\bra{v})^+,\qquad
+\braket{v}{w}^*=\braket{w}{v}.
+\]
+\textbf{Weitere Rechenregeln:}
+\[
+(\widehat A^+)^+=\widehat A,\qquad
+(\widehat A+\widehat B)^+=\widehat A^++\widehat B^+,
+\qquad (z\widehat A)^+=z^*\widehat A^+,\quad z\in\mathbb C.
+\]
+\textbf{Beobachtung:}
+\[
+\braket{\phi}{\widehat A\psi}=\braket{\widehat A^+\phi}{\psi}.
+\]
+\[
+\left[\begin{array}{c}\braket{\phi}{\widehat A\psi}\\[2pt]
+\unsicher{\text{„in“}}\end{array}\right]
+\quad\longleftrightarrow\quad
+\left[\begin{array}{c}(\widehat A^+\phi)^+\ket{\psi}\\[2pt]
+\unsicher{\text{„ü“}}\end{array}\right]
+\]
+% Die rechte Spalte wiederholt die Vektor-/Ket- und Zeilen-/Bra-Zuordnungen sowie Bra-Ket und Ket-Bra aus Foto 1.
+
+\tafelfoto{VL05_4_091716}
+\subsection*{Dynamik = Operator (nur besondere Operatoren!)}
+Ein Operator $\widehat A$ heißt
+\begin{enumerate}
+\item hermitesch: $\widehat A^+=\widehat A$;
+\item \kreide{gelb}{positiv}: $\braket{\psi}{\widehat A\psi}\geq 0\quad\forall\ket{\psi}\in\Hil$;
+\item \kreide{rot}{Projektor}: $\widehat A^2=\widehat A^+=\widehat A$
+      $\Longrightarrow$ \kreide{rot}{„Messungen“};
+\item isometrisch: $\widehat A^+\widehat A=\mathbb I$;
+\item \kreide{gelb}{unitär}: $\widehat A^+\widehat A=\widehat A\widehat A^+=\mathbb I$
+      $\Longrightarrow$ \kreide{gelb}{Dynamik in der QM.};
+\item normal: $\widehat A^+\widehat A=\widehat A\widehat A^+$.
+\end{enumerate}
+Neben „positiv“ steht ein Doppelpfeil zum „Projektor“. Bei „Messungen“ steht der Verweis „(P3 \& P4)“, bei der Dynamik „(P5)“; bei „Präparation“ steht „(P2)“.
+\[
+\boxed{\text{Spur}}\qquad \tr(\widehat A)\in\mathbb C,\qquad
+\tr(\widehat A)=\sum_{j=1}^n[\widehat A]_{jj}
+=a_{11}+\cdots+a_{nn},\quad [\widehat A]_{jk}=a_{jk}.
+\]
+\begin{skizze}
+Eine quadratische Matrix ist schematisch als Feld $a_{jk}$ gezeichnet. Die Diagonale vom Eintrag $a_{11}$ oben links bis $a_{nn}$ unten rechts ist farbig hervorgehoben; die Spur ist die Summe dieser Diagonaleinträge.
+\end{skizze}
+
+\tafelfoto{VL05_5_092818}
+\[
+[\widehat A]_{jk}=\braket{e_j}{\widehat A e_k},\qquad
+\tr(\widehat A)=\sum_{j=1}^n\braket{e_j}{\widehat A e_j}.
+\]
+Dabei sind $\ket{e_j}$ die Spaltenvektoren mit einer $1$ an der $j$-ten Stelle und sonst Nullen.
+\textbf{Beispiele:} $\Hil=\mathbb C^2$.
+\begin{enumerate}
+\item (positiv)
+\item $P=\dfrac1{\sqrt2}\begin{pmatrix}1&1\\1&1\end{pmatrix}$ (Projektor); daneben: $(\text{iii: }\widehat P\cdot\widehat P\stackrel{?}{=}\widehat P)$. \anm{Der Vorfaktor steht als $1/\sqrt2$ an der Tafel, obwohl die Matrix als Projektor bezeichnet ist.}
+\item $\begin{pmatrix}1&3+i\\3-i&2\end{pmatrix}\equiv\widehat A$,\qquad $\widehat A^+=\widehat A$.
+\item $\begin{pmatrix}\frac1{\sqrt2}&0\\\frac1{\sqrt2}&0\\0&1\end{pmatrix}\equiv\widehat A:\mathbb C^2\to\mathbb C^3$,\\
+$\displaystyle\widehat A^+=\begin{pmatrix}\frac1{\sqrt2}&\frac1{\sqrt2}&0\\0&0&1\end{pmatrix},\qquad
+\widehat A^+\widehat A=\begin{pmatrix}1&0\\0&1\end{pmatrix}$.
+\end{enumerate}
+
+\tafelfoto{VL05_6_093308}
+\textbf{Unitär:} $\Hil=\mathbb C^2$; Bsp.
+\[
+U=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\qquad \text{„Pauli y“},
+\]
+und
+\[
+U'=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+\text{„Hadamard Gatter“}.
+\]
+
+\tafelfoto{VL05_7_094707}
+\subsection*{Postulate der QM (Entwurf 1)}
+\begin{description}
+\item[P0:] QM ist eine probabilistische Theorie.
+\item[P1:] Jedem QM-System ordnen wir einen Hilbertraum $\Hil$ zu. (Zustandsraum!)
+\item[P2: Präparationen] Ein Präparierverfahren wird charakterisiert durch eine \kreide{orange}{Dichtematrix} $\rho$, mit $\tr(\rho)=1$. Das ist ein \kreide{orange}{positiver Operator} $\rho$. Spezialfall: „Reine Zustände“: $\rho=\ketbra{\psi}{\psi}$, wobei $\ket{\psi}\in\Hil$.
+\item[P3: Detektoren:] „ja“ oder „nein“ (Ergebnisse!).
+\item[P4:] „Bornsche Regel“: $P(\text{„ja“})=\tr(\rho\widehat F)$.
+\item[P5: Dynamik:] Unitäre Matrix $\widehat U_t$: $\rho_t=\widehat U_t\rho\widehat U_t^+$.
+\end{description}
+Rechts neben P3/P4 steht „gegeben durch:“ bei $\widehat F$ sowie „positiv“ und „$\mathbb I-\widehat F$ positiv“.
+
+\subsection*{Abgleich mit dem Skript}
+Der Hauptteil entspricht Vorlesung~4, \emph{Operatoren}: „Operatoren und der Hut“ (Zeilen 6--24), „Der adjungierte Operator“ (Zeilen 26--37), „Klassen von Operatoren“ (Zeilen 39--57) sowie „Matrixelemente und Ket-Bras“ (Zeilen 59--82) in \texttt{latex/lectures/de/vl04.tex}. Die Spurformel entspricht Vorlesung~5, Abschnitt „Spur“, Zeilen 8--24 in \texttt{latex/lectures/de/vl05.tex}. Die Hilbertraum- und Ket/Bra-Grundnotation knüpft an Vorlesung~3, Abschnitt „Dirac-Notation“, Zeilen 4--20 in \texttt{latex/lectures/de/vl03.tex} an. Die Postulate P0--P2 stehen in Vorlesung~6, „Postulate der Quantenmechanik“, Zeilen 6--29; P3 in Zeilen 49--52; P4 in Zeilen 60--67; P5 und die Dichtematrix-Zeitentwicklung in Zeilen 93--106 von \texttt{latex/lectures/de/vl06.tex}.
+
+Zusätzlich auf der Tafel stehen die konkreten Spalten-, Zeilen-, Matrixadditions- und Matrixproduktdarstellungen, Rechenregeln zur adjungierten Operation sowie die Spur als Diagonalensumme mit Diagonalzeichnung. Die beiden $2\times2$-Matrizen als Projektor- und Hermitesch-Beispiele und die Isometrie $\mathbb C^2\to\mathbb C^3$ weichen von den Operatorbeispielen in Vorlesung~4 ab. Das Hadamard-Beispiel aus Vorlesung~5 steht ebenfalls auf der Tafel, hier mit der Bezeichnung „Hadamard Gatter“; zusätzlich ist die Pauli-$y$-Matrix explizit angeschrieben. P0--P5 fasst die Tafel als knappe Übersicht zusammen. Das Skript führt Operatoren, Klassen und Postulate ausführlicher aus. Nicht auf der Tafel stehen unter anderem die Linearitätsdefinition des Operators, die Herleitung des adjungierten Operators aus dem Skalarprodukt, die Ket- und Bra-Abbildungen samt Vollständigkeitsrelation, Spur-Invarianz unter Basiswechsel, Folgerungen der Operator-Klassen, die Beispiele zu Qubit-Dichteoperatoren, Detektoren mit mehreren Ergebnissen und die Hamiltonoperator-Formulierung der Dynamik.
