@@ -50,7 +50,7 @@ The interpretation of quantum mechanics is, despite many ideas, still disputed t
 From the second statement I make a principle for every physical theory: physical theories are probabilistic theories, their predictions take the form of probabilities. I think of deterministic theories as a subset of probabilistic ones. A physical theory supplies data for preparations, dynamics and measurement.
 
 \begin{greybox}[Every experiment in three steps]
-To the theorist all experiments in physics look the same: something is \emph{prepared}, say a die or, in the laboratory, a beam of light; the experiment is \emph{run}; at the end we \emph{measure} and obtain one of the possible outcomes.
+To the theorist all experiments in physics look the same: something is \emph{prepared}, say a die, a ball at the top of a ramp or, in the laboratory, a beam of light; the experiment is \emph{run}, the ball rolls down; at the end we \emph{measure} and obtain one of the possible outcomes, for the ball a position, say $1.3\,\mathrm{m}$.
 \input{figures/fig_vl01_experiment}
 \webdemo[fig_vl01_experiment]{c00.demo.experiment}{The three stages of an experiment, from preparing through running to measuring and the outcome. When played, a marker runs through the stages and the sentence for each stage appears. The switch ``combine the first two steps'' merges the first two stages into a single, more complicated preparation.}
 The first two steps can be combined into \emph{one} more complicated preparation: a loaded die is nothing other than an ordinary die to which something was done beforehand. Where one draws the line is a matter of taste; often preparation and measurement suffice.
@@ -172,7 +172,7 @@ That the point weights are exactly the weights without scatter can also be said 
 \webdemo{c01.demo.mischung}{A weight that is not a point weight, as a proper mixture of two others: starting from $\pw$ (the loaded die), the weight $\varepsilon$ is moved once from $b$ to $a$ ($q$) and once from $a$ to $b$ ($r$). The slider $\lambda$ runs from $r$ through $\pw$ at $\lambda = \tfrac12$ to $q$. Choose the outcomes $a$ and $b$ and other weights; for a point weight there is no such decomposition, and $q$ and $r$ coincide with $\pw$.}
 
 \subsubsection{Continuous outcomes}
-For quantum mechanics $X = \mathbb{R}$ is decisive: a particle in one dimension has a position, and the possible positions are the real numbers. We consider only preparations with a \emph{probability density}, a function $p$ on $\mathbb{R}$ with
+Take the ball on the ramp from the box above. If one repeats the experiment, it does not always lie at the same place, say at $1.3\,\mathrm{m}$, $1.4\,\mathrm{m}$, $1.29\,\mathrm{m}$; the possible outcomes are the positions $x \geq 0$. A yes-no measurement is here the question ``Does the ball lie between $1.2\,\mathrm{m}$ and $1.4\,\mathrm{m}$?'', its event is the interval $[1.2\,\mathrm{m}, 1.4\,\mathrm{m}]$, and its probability is given by the formula for $\mathbb{P}[[a,b]]$ below. In Lecture~7 the position detector asks the same question of a quantum particle. For quantum mechanics $X = \mathbb{R}$ is decisive: a particle in one dimension has a position, and the possible positions are the real numbers. We consider only preparations with a \emph{probability density}, a function $p$ on $\mathbb{R}$ with
 \begin{equation}\label{eq:ctsprob}
 	\begin{aligned}
 		p(x) &\geq 0, & \int_{-\infty}^{\infty} p(x)\,\dd x &= 1, \\
