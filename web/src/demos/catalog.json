@@ -201,5 +201,19 @@
    "de": "Das freie Wellenpaket zerfließt, die Impulsdichte bleibt",
    "en": "The free wave packet spreads, the momentum density stays"
   }
+ },
+ "c06.demo.parabel": {
+  "kind": "demo",
+  "title": {
+   "de": "Die Parabel, die nicht eintauchen darf, und die erlaubten Paare (Δx, Δp)",
+   "en": "The parabola that may not dip, and the allowed pairs (Δx, Δp)"
+  }
+ },
+ "c06.demo.zwei": {
+  "kind": "demo",
+  "title": {
+   "de": "Zwei Experimente an derselben Präparation",
+   "en": "Two experiments on the same preparation"
+  }
  }
 }
