@@ -60,7 +60,7 @@ in minutes.
   reword.
 - `web/assets/stills/` holds the demo posters as copies from the last chapter
   build (21 MB; three of them are 2 to 4 MB). They are not regenerated.
-- The hat seam is at lecture 8/9. The open points for TJO listed in
+- The hat seam is at lecture 9/10 (lecture 9 rewritten for v0.3 on 2026-11-27). The open points for TJO listed in
   `dev/HANDOFF.md` are unchanged.
 - This restructure started from a local master that was nine commits behind
   origin (the lecture 7/8 rewrite, C5, the lighter workflow of 2026-11-11);

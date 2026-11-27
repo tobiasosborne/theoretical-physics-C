@@ -22,8 +22,8 @@ same files.
   references). Parked; not built, not checked, not published. See
   `dev/README.md`.
 
-Lectures 1 to 8 are script v0.3 (operators with hats, `\op{A}`); lectures 9 to
-22 are v0.2 text without hats. The seam is at lecture 8/9.
+Lectures 1 to 9 are script v0.3 (operators with hats, `\op{A}`); lectures 10 to
+22 are v0.2 text without hats. The seam is at lecture 9/10.
 
 **Priority: material for the running lecture.** A change should reach the
 students within minutes of being written.

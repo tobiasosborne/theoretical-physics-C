@@ -171,8 +171,9 @@ scripts/fetch_transcripts.py --force    # re-download everything
 - **v0.1**: the script as it was taught, preserved in `archive/skript-2022/`.
 - **v0.2**: v0.1 with the lecture commentary folded in, one figure per lecture,
   and an English edition alongside.
-- **v0.3** (current): lectures 1 to 6 rewritten as a compact kernel; lectures 7
-  to 22 as in v0.2; one web page per lecture with interactive figures.
+- **v0.3** (current): lectures 1 to 9 rewritten as a compact kernel (operators
+  with hats); lectures 10 to 22 as in v0.2; one web page per lecture with
+  interactive figures.
 
 ## The larger project in `dev/`
 
