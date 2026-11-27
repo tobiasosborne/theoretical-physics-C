@@ -30,7 +30,7 @@ Die Spur eines Ket-Bras ist ein Bra-Ket. Zum Beispiel ist der Projektor $\op{B}$
 \subsection{Eigenwerte und Diagonalisierung}
 Allgemeine Matrizen sind mühsam und vertauschen nicht miteinander; diagonale Operatoren dagegen sind so gut wie Zahlen. Deshalb muss man Operatoren oft \emph{diagonalisieren}. Alle Operatoren auf einmal diagonal zu machen gelingt in der Regel nicht; man diagonalisiert immer einen bestimmten. Den Begriff aus Vorlesung~4 machen wir jetzt genau. Er braucht kein Skalarprodukt.
 \begin{definition}
-	Ein Vektor $\ket{v}\neq 0$ heißt \emph{Eigenvektor} von $\op{A}$ zum \emph{Eigenwert} $\lambda\in\mathbb{C}$, wenn $\op{A}\ket{v} = \lambda\ket{v}$. Die Eigenvektoren zu $\lambda$ bilden mit dem Nullvektor den \emph{Eigenraum} zu $\lambda$.
+	Ein Vektor $\ket{v}\neq 0$ heißt \emph{Eigenvektor} von $\op{A}$ zum \emph{Eigenwert} $\lambda\in\mathbb{C}$, wenn $\op{A}\ket{v} = \lambda\ket{v}$. Ein beliebiger Vektor $\ket{w}$ ist im Allgemeinen keiner: $\op{A}\ket{w}$ ist kein Vielfaches von $\ket{w}$. Die Eigenvektoren zu $\lambda$ bilden mit dem Nullvektor den \emph{Eigenraum} zu $\lambda$.
 
 	$\op{A}$ heißt \emph{diagonal} in der Orthonormalbasis $\{\ket{x}\}$, wenn $\melem{x}{\op{A}}{y} = \delta_{xy}\,a_x$, also $\op{A} = \sum_x a_x\ketbra{x}{x}$, und \emph{unitär diagonalisierbar}, wenn es eine Orthonormalbasis gibt, in der $\op{A}$ diagonal ist. Wir schreiben $\diag(a_1,\dots,a_n)$ für die Diagonalmatrix.
 \end{definition}

@@ -30,7 +30,7 @@ The trace of a ket-bra is a bra-ket. For example, the projector $\op{B}$ of Lect
 \subsection{Eigenvalues and diagonalisation}
 General matrices are cumbersome to work with and do not commute with each other; diagonal operators, on the other hand, are as good as numbers. That is why we often have to \emph{diagonalise} operators. Making all operators diagonal at once is usually impossible; we always diagonalise one particular operator. We now make the notion of Lecture~4 precise. It needs no inner product.
 \begin{definition}
-	A vector $\ket{v}\neq 0$ is called an \emph{eigenvector} of $\op{A}$ with \emph{eigenvalue} $\lambda\in\mathbb{C}$ if $\op{A}\ket{v} = \lambda\ket{v}$. The eigenvectors with eigenvalue $\lambda$, together with the zero vector, form the \emph{eigenspace} for $\lambda$.
+	A vector $\ket{v}\neq 0$ is called an \emph{eigenvector} of $\op{A}$ with \emph{eigenvalue} $\lambda\in\mathbb{C}$ if $\op{A}\ket{v} = \lambda\ket{v}$. An arbitrary vector $\ket{w}$ is in general not one: $\op{A}\ket{w}$ is not a multiple of $\ket{w}$. The eigenvectors with eigenvalue $\lambda$, together with the zero vector, form the \emph{eigenspace} for $\lambda$.
 
 	$\op{A}$ is called \emph{diagonal} in the orthonormal basis $\{\ket{x}\}$ if $\melem{x}{\op{A}}{y} = \delta_{xy}\,a_x$, that is $\op{A} = \sum_x a_x\ketbra{x}{x}$, and \emph{unitarily diagonalisable} if there is an orthonormal basis in which $\op{A}$ is diagonal. We write $\diag(a_1,\dots,a_n)$ for the diagonal matrix.
 \end{definition}
