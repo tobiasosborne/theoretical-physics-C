@@ -1,58 +1,142 @@
 %!TEX root = TheoreticalPhysicsC.tex
+% Script v0.3, rewritten on 2026-11-27 from the v0.2 text (TJO) and the 2022 lecture (video v11
+% from 49:58, the correction at the start of v12; transcripts/clean/v11.md, v12.md). The proof is
+% now given step by step; the case of equality is new (Lecture 12 refers back to it).
 \section{Lecture: Uncertainty}
-We now consider free particles, described in the Hilbert space $\mathcal{H}\equiv L^2(\mathbb{R}^3)$. The space $\mathbb{R}^3$ is interpreted here as position space, that is, in this representation of the Hilbert space the functions of the position observable are represented as multiplication operators. In a pure state $\rho = |\Psi\rangle\langle \Psi|$ the probability density for the outcomes of position measurements is therefore $p(\mathbf{x})\equiv |\Psi(\mathbf{x})|^2$.
+At the end of the last lecture we met the commutator~(\ref{eq:ccr}), $[\op{x}_j,\op{p}_k] = i\hbar\,\delta_{jk}\,\mathbb{I}$: classically $x_jp_k - p_kx_j$ is exactly zero, in quantum mechanics for $j = k$ it is not. In this lecture we see what follows from this for experiments. We want to feel the difference between position and momentum measurements, and to feel it where an experiment can show it: in the statistics. The result, the uncertainty relation, is a statement about \emph{preparations}: no preparation procedure yields both sharp position statistics and sharp momentum statistics. It is not a statement that a measurement of position disturbs the momentum; that widespread reading is wrong, and we return to it in detail at the end.
 
-A position measurement is a grid of yes/no detectors, essentially a camera; the operator $\widehat{x}_j$ itself is never measured directly -- it stands for this procedure.
+\subsection{Two experiments with the same preparation}
+As at the end of Lecture~8 we consider a particle in three dimensions, $\Hil = L^2(\mathbb{R}^3)$. The space $\mathbb{R}^3$ is interpreted here as position space, that is, in this representation of the Hilbert space the position coordinates and all their functions act as multiplication operators. We prepare a pure state $\rho = \ketbra{\Psi}{\Psi}$ with $\braket{\Psi}{\Psi} = 1$. The probability density for the outcomes of position measurements is therefore $p(\mathbf{x}) = \abs{\Psi(\mathbf{x})}^2$.
 
-The expectation value of the position component $\widehat{x}_j$ is obtained by integration:
+A position measurement is a grid of yes/no detectors $\op{F}_S$ for small volume elements $S$, essentially a camera: one pixel reports ``yes'', and from that we read off the position. The detectors at a particle accelerator such as the LHC at CERN work the same way. After the collision the particles fly through a shell of detectors, each of which reports ``hit'' or ``no hit'', and only many runs together make a picture. We prepare, measure, record the position and repeat this many times; the result is a cloud of points.
+
+From the cloud we form the mean of each coordinate. By Eq.~(\ref{eq:xwirkung}), coordinate by coordinate,
 \begin{equation}
-	\mathbb{E}[x_j] = \iiint x_j |\Psi(\mathbf{x})|^2\, dxdydz = \tr(\rho \widehat{x}_j),
+	\langle\op{x}_j\rangle = \tr(\rho\,\op{x}_j) = \int_{\mathbb{R}^3} x_j\,\abs{\Psi(\mathbf{x})}^2\,d^3x.
 \end{equation}
-and correspondingly for the higher moments. In particular, then, the variance of the distribution of $x_j$ is:
-\begin{equation}
-	\text{var}(x_j) = \tr(\rho \widehat{x}_j^2) - \tr(\rho \widehat{x}_j)^2.
+But we do not get the same value every time; the particle is sometimes here, sometimes there. How far the outcomes scatter is told by the variance of the density $p$, Eq.~(\ref{eq:varianzdichte}):
+\begin{equation}\label{eq:varx}
+	\operatorname{Var}[x_j] = \int_{\mathbb{R}^3} \bigl(x_j - \langle\op{x}_j\rangle\bigr)^2\,\abs{\Psi(\mathbf{x})}^2\,d^3x = \tr(\rho\,\op{x}_j^2) - \bigl(\tr(\rho\,\op{x}_j)\bigr)^2.
+\end{equation}
+The square of the position operator is the second moment of the position measurement; in one dimension, for instance, $\op{x}^2 = \int\!\!\int x\,y\,\ket{x}\braket{x}{y}\bra{y}\,dx\,dy = \int x^2\,\ketbra{x}{x}\,dx$. The operator $\op{x}_j$ itself is never measured directly. What is measured is which detector responds; mean and variance are computed from the statistics of the responses, and $\tr(\rho\,\op{x}_j)$ and $\tr(\rho\,\op{x}_j^2)$ are the formulas by which the theory predicts the same numbers. In this sense $\op{x}_j$ is an auxiliary operator: it stands for the expectation value of a grid of detectors.
+
+The momentum measurement works in just the same way. We prepare the system in the same state, divide momentum space into small cells, and the momentum detectors of Lecture~8 report in which cell the momentum lies. Nor is $\op{p}_j$ measured directly; what is measured is which momentum detector responds. The density is now $\abs{\Phi(\mathbf{p})}^2$, and with Eq.~(\ref{eq:pmomente}), again coordinate by coordinate, we obtain analogously
+\begin{equation}\label{eq:varp}
+	\langle\op{p}_j\rangle = \tr(\rho\,\op{p}_j), \qquad \operatorname{Var}[p_j] = \tr(\rho\,\op{p}_j^2) - \bigl(\tr(\rho\,\op{p}_j)\bigr)^2.
 \end{equation}
 
-Analogously, for the momentum operator we obtain
-\begin{align}
-	\mathbb{E}[p_j] &= \tr(\rho \widehat{p}_j) \\
-	\text{var}(p_j) &= \tr(\rho \widehat{p}_j^2) - \tr(\rho \widehat{p}_j)^2
-\end{align}
+These are two separate experiments: either we prepare and measure the position, or we prepare and measure the momentum. On each single prepared particle exactly one measurement is made; all the two experiments have in common is the preparation procedure. How to measure position and momentum on the same system, and how to model such a measurement, we have not discussed, and we do not do it here either; it is much more complicated. Up to this point the predictions of classical physics and quantum mechanics do not differ; the break comes now.
 
-These are two separate experiments: either you measure the position, or you measure the momentum. Up to this point the predictions of classical physics and quantum mechanics do not differ; the break comes now.
+The claim is: there is no state, pure or mixed, that yields both an arbitrarily small variance of the position measurement and an arbitrarily small variance of the momentum measurement. Such a state cannot be prepared. In words this is hard to explain, so we prove it first and interpret it afterwards.
 
-It turned out that the two distributions cannot both be sharply concentrated at the same time. That is: the two variances cannot both become arbitrarily small. Let $A$ and $B$ be arbitrary hermitian operators. Then, for every
-$\lambda \in \mathbb{R}$, the operator $M = (A+i\lambda B)^\dag (A+i\lambda B)$ is (by definition) positive,
-and hence has positive expectation values. That $\lambda$ has to be real is essential: taking the adjoint
-conjugates complex numbers, and for complex $\lambda$ the calculation would go wrong. The operator $M$
-is a trick; all that matters is that it has the form $C^\dag C$ with $C=A+i\lambda B$, for it is this form that guarantees positivity. Hence, for $\lambda\in \mathbb{R}$ and an arbitrary
-density matrix $\rho$:
+\subsection{An inequality for two Hermitian operators}
+The proof is not specific to position and momentum. Let $\op{A}$ and $\op{B}$ be arbitrary Hermitian operators and $\lambda\in\mathbb{R}$. We form
 \begin{equation}
-	\tr(\rho M) = \tr(\rho A^2)+\lambda^2\tr(\rho B^2) + \lambda\tr(\rho i[A,B])\ge 0.
+	\op{C} = \op{A} + i\lambda\op{B}, \qquad \op{M} = \op{C}\adj\op{C}.
 \end{equation}
-If you insert the value of $\lambda$ that makes the left-hand side smallest (exercise),
-you get:
+There is no apparent reason for this choice. The operator $\op{M}$ is a trick, and only the result justifies it. All that matters is the form $\op{C}\adj\op{C}$, because by Eq.~(\ref{eq:bdagb}) it makes $\op{M}$ positive: $\braket{\psi}{\op{M}\psi} = \braket{\op{C}\psi}{\op{C}\psi} \geq 0$ for every $\ket{\psi}$. Positive operators have nonnegative expectation values, in every state. Decomposing a density operator by its eigenvectors, $\rho = \sum_k r_k\ketbra{\phi_k}{\phi_k}$ with eigenvalues $r_k\geq 0$, we get
 \begin{equation}
-	\tr(\rho A^2)\tr(\rho B^2) \ge \frac14 \tr(\rho i[A,B])^2.
+	\tr(\rho\,\op{M}) = \sum_k r_k\,\braket{\phi_k}{\op{M}\phi_k} \geq 0.
 \end{equation}
-The recipe for this: differentiate with respect to $\lambda$, set the derivative to zero. The inequality holds for arbitrary hermitian operators.
-If you now insert $A=\widehat{p}_j - \tr(\rho \widehat{p}_j )\mathbb{I}$ and $B=\widehat{x}_j - \tr(\rho \widehat{x}_j )\mathbb{I}$ and use the canonical commutation relations on the right-hand side, you get
-\begin{equation}
-	\eqbox{\text{var}(p_j)\text{var}(x_j) \ge \frac{\hbar^2}{4}, \quad\text{or}\quad (\Delta p_j)(\Delta x_j) \ge \frac{\hbar}{2},}
-\end{equation}
-if you introduce the $(\Delta A)$ as the square root of the variance (the standard deviation). This is the \emph{Heisenberg uncertainty relation}, which in this form is due to Kennard.
+As in Lecture~7 we compute with smooth wave functions that fall off quickly at infinity, so that $\op{x}_j$ and $\op{p}_j$ may be applied as often as we like.
 
-The interpretation of the Heisenberg uncertainty relation is this: it is impossible to prepare quantum mechanical particles in such a way that the variances of momentum and position measurements both come out arbitrarily small. The quantities $(\Delta p_j)$ and $(\Delta x_j)$ thus refer to completely different statistical experiments. A standard deviation arises only through many repetitions: prepare, measure, prepare again in exactly the same way, measure again; you determine $(\Delta p_j)$ in a separate run of its own.
+Now we multiply out. The dagger conjugates numbers, $(c\op{B})\adj = c^*\op{B}\adj$, and $\op{A}$, $\op{B}$ are Hermitian. For the moment we let $\lambda$ be complex; then $\op{C}\adj = \op{A} - i\lambda^*\op{B}$ and
+\begin{equation}
+	\op{C}\adj\op{C} = \op{A}^2 + \abs{\lambda}^2\op{B}^2 + i\lambda\,\op{A}\op{B} - i\lambda^*\,\op{B}\op{A}.
+\end{equation}
+For real $\lambda$ we have $\lambda^* = \lambda$, and the last two terms combine into the commutator:
+\begin{equation}
+	\op{M} = \op{A}^2 + \lambda^2\op{B}^2 + \lambda\,i[\op{A},\op{B}].
+\end{equation}
+Here we see why $\lambda$ must be real. For complex $\lambda$ the two terms are in general not a multiple of the commutator; for $\lambda = i$, for example, they give $-(\op{A}\op{B} + \op{B}\op{A})$, and the calculation could not go on in this way. It is safer and better to require $\lambda\in\mathbb{R}$ from the start; that is why it stands in the definition above.
+
+All three operators in $\op{M}$ are Hermitian, the last one too:
+\begin{equation}
+	\bigl(i[\op{A},\op{B}]\bigr)\adj = -i\bigl(\op{A}\op{B} - \op{B}\op{A}\bigr)\adj = -i\bigl(\op{B}\op{A} - \op{A}\op{B}\bigr) = i[\op{A},\op{B}].
+\end{equation}
+Their expectation values are therefore real numbers, and for every density operator $\rho$ and every $\lambda\in\mathbb{R}$
+\begin{equation}\label{eq:parabel}
+	\tr(\rho\,\op{M}) = \tr(\rho\,\op{A}^2) + \lambda^2\tr(\rho\,\op{B}^2) + \lambda\tr\bigl(\rho\,i[\op{A},\op{B}]\bigr) \geq 0.
+\end{equation}
+On the left is an expression that depends on $\lambda$, on the right is zero, and $\lambda$ can be chosen freely. With the three real numbers $\alpha = \tr(\rho\,\op{A}^2)$, $\beta = \tr(\rho\,\op{B}^2)$ and $\gamma = \tr(\rho\,i[\op{A},\op{B}])$ the left-hand side is the parabola $f(\lambda) = \alpha + \beta\lambda^2 + \gamma\lambda$, and it lies nowhere below zero. The sharpest statement comes from the lowest point of the parabola. If $\beta > 0$, we differentiate with respect to $\lambda$ and set the derivative to zero:
+\begin{equation}
+	f'(\lambda) = 2\beta\lambda + \gamma = 0, \qquad \lambda_* = -\frac{\gamma}{2\beta}, \qquad f(\lambda_*) = \alpha - \frac{\gamma^2}{4\beta} \geq 0.
+\end{equation}
+Multiplied by $\beta$ this is
+\begin{equation}\label{eq:allgunschaerfe}
+	\eqbox{\tr(\rho\,\op{A}^2)\,\tr(\rho\,\op{B}^2) \geq \frac14\,\Bigl(\tr\bigl(\rho\,i[\op{A},\op{B}]\bigr)\Bigr)^2.}
+\end{equation}
+The case $\beta = 0$ remains. Then $f(\lambda) = \alpha + \gamma\lambda$ is a straight line, and it is nonnegative for all $\lambda$ only if it is horizontal, $\gamma = 0$; Eq.~(\ref{eq:allgunschaerfe}) then reads $0\geq 0$ and holds as well. So the inequality holds for arbitrary Hermitian operators and every state, and quantum mechanics has plenty of Hermitian operators.
+
+\begin{exercise}
+	Show the same without a derivative: the parabola $\beta\lambda^2 + \gamma\lambda + \alpha$ with $\beta > 0$ is nowhere negative if and only if it has at most one real zero, that is, if $\gamma^2 - 4\alpha\beta \leq 0$.
+\end{exercise}
+
+\subsection{Position and momentum}
+Now we insert the operators shifted by their means,
+\begin{equation}
+	\op{A} = \op{p}_j - \tr(\rho\,\op{p}_j)\,\mathbb{I}, \qquad \op{B} = \op{x}_j - \tr(\rho\,\op{x}_j)\,\mathbb{I}.
+\end{equation}
+Both are Hermitian, because the means are real numbers. On the left of Eq.~(\ref{eq:allgunschaerfe}) we then have the variances. With $\tr(\rho) = 1$,
+\begin{equation}
+	\tr(\rho\,\op{A}^2) = \tr(\rho\,\op{p}_j^2) - 2\tr(\rho\,\op{p}_j)\tr(\rho\,\op{p}_j) + \bigl(\tr(\rho\,\op{p}_j)\bigr)^2\tr(\rho) = \operatorname{Var}[p_j],
+\end{equation}
+by Eq.~(\ref{eq:varp}), and likewise $\tr(\rho\,\op{B}^2) = \operatorname{Var}[x_j]$ by Eq.~(\ref{eq:varx}). On the right is the commutator. The multiples of $\mathbb{I}$ commute with everything and drop out, and by Eq.~(\ref{eq:ccr}) what remains is
+\begin{equation}
+	[\op{A},\op{B}] = [\op{p}_j,\op{x}_j] = -[\op{x}_j,\op{p}_j] = -i\hbar\,\mathbb{I}.
+\end{equation}
+The minus sign comes from the order alone, since for arbitrary operators $[\op{X},\op{Y}] = -[\op{Y},\op{X}]$. So $i[\op{A},\op{B}] = \hbar\,\mathbb{I}$ and $\tr(\rho\,i[\op{A},\op{B}]) = \hbar$, in every state. Inserted into Eq.~(\ref{eq:allgunschaerfe}) this gives
+\begin{equation}\label{eq:unschaerfe}
+	\eqbox{\operatorname{Var}[p_j]\,\operatorname{Var}[x_j] \geq \frac{\hbar^2}{4}, \quad\text{or}\quad (\Delta p_j)(\Delta x_j) \geq \frac{\hbar}{2},}
+\end{equation}
+if we introduce $(\Delta A)$ as the square root of the variance (the standard deviation). This is \emph{Heisenberg's uncertainty relation}, in the form due to Kennard. Heisenberg did not state the general inequality~(\ref{eq:allgunschaerfe}).
+
+Read Eq.~(\ref{eq:unschaerfe}) exactly as it was derived. The calculation contains a density operator $\rho$ and expectation values in this one state, and nothing else: no measurement that follows another, and no particle that is measured twice. $\Delta x_j$ is the standard deviation of the position measurement, $\Delta p_j$ that of the momentum measurement, each in its own experiment with the same preparation. The inequality therefore restricts what can be prepared.
+
+For different coordinates, $\op{A} = \op{p}_k - \tr(\rho\,\op{p}_k)\,\mathbb{I}$ with $k\neq j$, the commutator vanishes by Eq.~(\ref{eq:ccr}), and the inequality only says $\operatorname{Var}[p_k]\operatorname{Var}[x_j]\geq 0$. For the position in one direction and the momentum in another the inequality gives no bound.
+
+Two things can be read off at once. First, neither variance can be zero: with $\operatorname{Var}[x_j] = 0$ the left-hand side would be zero and the right-hand side $\hbar^2/4$. This is the case $\beta = 0$ from above, which requires $\gamma = 0$, and here $\gamma = \hbar$. It fits Lecture~7: a particle cannot be prepared in the state $\ket{x}$. Second, the narrower a preparation makes the position statistics, the higher the bound on the momentum statistics, $\Delta p_j \geq \hbar/(2\Delta x_j)$, and vice versa.
 
 \input{figures/fig_vl09_unschaerfe}
 
-Panel~(a) shows what the minimisation over $\lambda$ does: if the product
-$\Delta x\,\Delta p$ falls, the vertex falls with it, and at $\hbar/2$ it just
-touches zero. Anything below that would have a negative expectation value.
-Panel~(b) translates the same prohibition into measured quantities: only what lies on
-or above the hyperbola $\Delta x\,\Delta p=\hbar/2$ is allowed, and whoever squeezes the
-position slides up along it.
+\webdemo[fig_vl09_unschaerfe]{c06.demo.parabel}{(a) The parabola $\tr(\rho\,\op{M})$ of Eq.~(\ref{eq:parabel}) as a function of $\lambda$, (b) the pair $(\Delta x, \Delta p)$ in the plane, with the hyperbola $\Delta x\,\Delta p = \hbar/2$ and the forbidden region below it. Drag the point in (b): as the product falls, the vertex in (a) sinks, at $\hbar/2$ it touches zero, below that it dips under, and the pair belongs to no state. The slider for $\lambda$ moves the point along the parabola; at the vertex sits $\lambda_*$. ``Gaussian packet'' puts the point on the packet of width $\sigma$ from Lecture~8, and ``Play'' lets it spread freely: the point runs horizontally away from the hyperbola.}
+
+Panel~(a) shows what minimising over $\lambda$ does. Both axes are made dimensionless there with $\Delta x$ and $\hbar$; then the parabola depends only on the product $\Delta x\,\Delta p$, its vertex lies at $\lambda_*(\Delta x)^2 = -\hbar/2$ and has the height $(\Delta x\,\Delta p/\hbar)^2 - \tfrac14$. As the product falls, the vertex sinks with it, and at $\hbar/2$ it just touches zero. Anything below would have a negative expectation value. Panel~(b) translates the same prohibition into a statement about the two measurement statistics: allowed is only what lies on or above the hyperbola $\Delta x\,\Delta p=\hbar/2$. The packet~(\ref{eq:minimalpaket}) of the following example lies on the hyperbola, and if we prepare it narrower, it slides up along it.
+
+\begin{example}[When does equality hold?]
+	Equality in Eq.~(\ref{eq:allgunschaerfe}) means: the vertex of the parabola touches zero, $f(\lambda_*) = \tr(\rho\,\op{C}_*\adj\op{C}_*) = 0$ with $\op{C}_* = \op{A} + i\lambda_*\op{B}$. In a pure state this is $\braket{\op{C}_*\Psi}{\op{C}_*\Psi} = 0$, so $\op{C}_*\ket{\Psi} = 0$. For the particle in one dimension we write $\tr(\rho\,\op{x}) = a$, $\tr(\rho\,\op{p}) = p_0$ and $\operatorname{Var}[x] = \sigma^2$. Then $\lambda_* = -\gamma/2\beta = -\hbar/2\sigma^2$, and $\op{C}_*\ket{\Psi} = 0$ reads in the position basis
+	\begin{equation}
+		-i\hbar\,\Psi'(x) - p_0\,\Psi(x) - i\hbar\,\frac{x-a}{2\sigma^2}\,\Psi(x) = 0.
+	\end{equation}
+	Rearranged:
+	\begin{equation}
+		\Psi'(x) = \Bigl(\frac{ip_0}{\hbar} - \frac{x-a}{2\sigma^2}\Bigr)\Psi(x).
+	\end{equation}
+	This is an ordinary differential equation of first order. Its normalised solution is, up to a constant phase factor,
+	\begin{equation}\label{eq:minimalpaket}
+		\Psi(x) = \sqrt{\frac{1}{\sigma\sqrt{2\pi}}}\;e^{-\frac{(x-a)^2}{4\sigma^2}}\,e^{\frac{i}{\hbar}p_0x},
+	\end{equation}
+	and conversely this $\Psi$ has mean $a$, variance $\sigma^2$ and, as one checks with Eq.~(\ref{eq:pmomenteort}), $\tr(\rho\,\op{p}) = p_0$; so $\op{C}_*\ket{\Psi} = 0$ and equality holds. Among the pure states, equality therefore holds exactly for the wave packets of the form~(\ref{eq:minimalpaket}). A mixed state never attains it: from $\tr(\rho\,\op{C}_*\adj\op{C}_*) = \sum_k r_k\braket{\op{C}_*\phi_k}{\op{C}_*\phi_k} = 0$ it follows that $\op{C}_*\ket{\phi_k} = 0$ for every $r_k > 0$, and the solution is unique up to a phase, so $\rho$ is pure. Up to a factor, $\op{C}_*$ is the operator $(\op{x} - a\,\mathbb{I}) + i\frac{2\sigma^2}{\hbar}(\op{p} - p_0\mathbb{I})$; we meet it again with the harmonic oscillator in Lecture~12. With $p_0 = 0$ this is the packet of Lecture~8 at time $t = 0$; there we computed $\sigma\,\sigma_p = \hbar/2$ with the Fourier transform, here it follows without the Fourier transform. The packet does not stay minimal. By Lecture~8 its width in position grows to $\sigma_t = \sigma\sqrt{1+t^2/\tau^2}$, while the momentum density does not change, by Eq.~(\ref{eq:impulszeit}). At time $t$ therefore
+	\begin{equation}
+		\Delta x\,\Delta p = \frac{\hbar}{2}\sqrt{1+\frac{t^2}{\tau^2}},
+	\end{equation}
+	and equality holds only at the instant $t = 0$.
+\end{example}
+
+\subsection{What the inequality says, and what it does not}
+What remains is the interpretation, and here care is needed. Many wrong interpretations of this inequality circulate, in the literature as well as in discussions of quantum mechanics. This has to do with the history of the subject: at the beginning there was real confusion about measurements, the discoverers of quantum mechanics published their confusion, and from this material we have to extract the right interpretation today.
+
+\begin{merksatz}[An uncertainty relation for preparations]
+The interpretation of Heisenberg's uncertainty relation is: it is impossible to prepare quantum-mechanical particles such that the variances of momentum and position measurements both come out arbitrarily small.
+\end{merksatz}
+The word ``prepare'' carries the whole statement. The quantities $(\Delta p_j)$ and $(\Delta x_j)$ refer to entirely different statistical experiments. A standard deviation only arises from many repetitions: prepare, measure the position, prepare again in the same way, measure the position again, until there are enough statistics for $(\Delta x_j)$. $(\Delta p_j)$ is determined in a separate run, in which only the momentum is measured after each preparation. No particle is measured twice. The product of the two standard deviations is never smaller than $\hbar/2$, however we prepare, as long as we prepare in the same way every time.
+
+\webdemo{c06.demo.zwei}{Two separate experiments with the same preparation, the Gaussian packet of width $\sigma$ from Lecture~8, measured at time $t$ after preparation. Each run prepares a new particle and measures exactly one quantity on it: the position in the left experiment, the momentum in the right one. On the left the position outcomes collect under $\abs{\Psi(x,t)}^2$, on the right the momentum outcomes under $\abs{\Phi(p)}^2$; below are the two empirical standard deviations and their product. Let many runs go: the product approaches $\tfrac{\hbar}{2}\sqrt{1+t^2/\tau^2}$, so at $t = 0$ the value $\hbar/2$. With few runs it fluctuates, also below $\hbar/2$; the inequality holds for the distributions, and the fluctuation decreases with the number of runs. At $t = 0$, prepare a narrower packet, smaller $\sigma$: the position statistics become narrower, the momentum statistics wider. Then set a later measurement time $t$, which is a new preparation: the position statistics become wider, the momentum statistics stay, and the product grows.}
+
+Wrong, by contrast, is the reading found in almost all authors: one first measures the position of a particle, this measurement disturbs its momentum, and $\Delta x\,\Delta p\geq\hbar/2$ quantifies the disturbance. The inequality says nothing of the kind; in its derivation no measurement follows another. Equally wrong is the reading ``the more precisely one measures the position, the less precisely the momentum''. $\Delta x_j$ is not the resolution of the detector but the scatter of the outcomes over many runs, and it belongs to the preparation. Nor does the inequality say that position and momentum cannot be measured simultaneously; it says nothing about measurements of both quantities on the same system. So it also says nothing about what a position measurement does to a later momentum measurement on the same particle.
 
 \begin{merksatz}[What the uncertainty relation does not say]
-It says nothing about successive measurements. The widespread account, in which you first measure the position and then the momentum on the same particle, is wrong, even though nearly all authors present it that way. For sequences of measurements there is an inequality as well, but a different and more complicated one. This distinction matters for the examination.
+It says nothing about successive measurements. The widespread account that Eq.~(\ref{eq:unschaerfe}) is about first measuring the position and then the momentum on the same particle, with the first measurement disturbing the second, is wrong, even though almost all authors present it that way. For sequences of measurements there is indeed also an inequality, but a different and more complicated one, and it requires correspondingly complicated measurements. This distinction is relevant for the exam: you must know the inequality~(\ref{eq:unschaerfe}), and you must know what the quantities in it mean and what it claims, namely a bound on preparations.
 \end{merksatz}
+
+The Gaussian packet has now shown us twice that it spreads in time. What this looks like for an arbitrary packet we compute in the next lecture.

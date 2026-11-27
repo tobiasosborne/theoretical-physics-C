@@ -1,58 +1,143 @@
 %!TEX root = TheoretischePhysikC.tex
+% Skript v0.3, neu gefasst am 2026-11-27 aus dem v0.2-Text (TJO) und der Vorlesung von 2022
+% (Video v11 ab 49:58, die Korrektur am Anfang von v12; transcripts/clean/v11.md, v12.md).
+% Der Beweis steht jetzt Schritt für Schritt da; der Fall der Gleichheit ist neu (Vorlesung 12
+% verweist auf ihn).
 \section{Vorlesung: Unschärfe}
-Wir betrachten nun freie Teilchen, die im Hilbertraum $\mathcal{H}\equiv L^2(\mathbb{R}^3)$ beschrieben werden. Der Raum $\mathbb{R}^3$ ist hier als Ortsraum interpretiert, das heißt, in dieser Darstellung des Hilbertraums sind die Funktionen der Ortsobservable als Multiplikationsoperatoren dargestellt. In einem reinen Zustand $\rho = |\Psi\rangle\langle \Psi|$ ist daher die Wahrscheinlichkeitsdichte für die Ergebnisse von Ortsmessungen $p(\mathbf{x})\equiv |\Psi(\mathbf{x})|^2$.
+Am Ende der letzten Vorlesung stand der Kommutator~(\ref{eq:ccr}), $[\op{x}_j,\op{p}_k] = i\hbar\,\delta_{jk}\,\mathbb{I}$: klassisch ist $x_jp_k - p_kx_j$ exakt null, quantenmechanisch für $j = k$ nicht. In dieser Vorlesung sehen wir, was daraus für Experimente folgt. Wir wollen den Unterschied zwischen Orts- und Impulsmessungen spüren, und zwar dort, wo ein Experiment ihn zeigen kann: in der Statistik. Das Ergebnis, die Unschärferelation, ist eine Aussage über \emph{Präparationen}: Kein Präparierverfahren liefert zugleich eine scharfe Ortsstatistik und eine scharfe Impulsstatistik. Sie ist keine Aussage darüber, dass eine Messung des Ortes den Impuls stört; diese verbreitete Lesart ist falsch, und wir kommen am Ende ausführlich auf sie zurück.
 
-Eine Ortsmessung ist dabei ein Gitter von Ja/Nein-Detektoren, im Grunde eine Kamera; der Operator $\widehat{x}_j$ selbst wird nie direkt gemessen, er steht für dieses Verfahren.
+\subsection{Zwei Experimente mit derselben Präparation}
+Wir betrachten wie am Ende von Vorlesung~8 ein Teilchen in drei Dimensionen, $\Hil = L^2(\mathbb{R}^3)$. Der Raum $\mathbb{R}^3$ ist hier als Ortsraum interpretiert, das heißt, in dieser Darstellung des Hilbertraums wirken die Ortskoordinaten und alle ihre Funktionen als Multiplikationsoperatoren. Präpariert wird ein reiner Zustand $\rho = \ketbra{\Psi}{\Psi}$ mit $\braket{\Psi}{\Psi} = 1$. Die Wahrscheinlichkeitsdichte für die Ergebnisse von Ortsmessungen ist daher $p(\mathbf{x}) = \abs{\Psi(\mathbf{x})}^2$.
 
-Der Erwartungswert der Ortskomponente $\widehat{x}_j$ ergibt sich durch Integration:
+Eine Ortsmessung ist dabei ein Gitter von Ja/Nein-Detektoren $\op{F}_S$ für kleine Volumenelemente $S$, im Grunde eine Kamera: Ein Pixel meldet „ja“, und daraus liest man die Position ab. So arbeiten auch die Detektoren an einem Teilchenbeschleuniger wie dem LHC am CERN. Nach dem Zusammenstoß fliegen die Teilchen durch eine Schale aus Detektoren, von denen jeder „Treffer“ oder „kein Treffer“ meldet, und erst viele Durchgänge ergeben ein Bild. Man präpariert, misst, notiert die Position und wiederholt das viele Male; heraus kommt eine Punktwolke.
+
+Aus der Punktwolke bildet man den Mittelwert jeder Koordinate. Nach Gl.~(\ref{eq:xwirkung}), Koordinate für Koordinate, ist
 \begin{equation}
-	\mathbb{E}[x_j] = \iiint x_j |\Psi(\mathbf{x})|^2\, dxdydz = \tr(\rho \widehat{x}_j),
+	\langle\op{x}_j\rangle = \tr(\rho\,\op{x}_j) = \int_{\mathbb{R}^3} x_j\,\abs{\Psi(\mathbf{x})}^2\,d^3x.
 \end{equation}
-und entsprechend für höhere Momente. Speziell ist also die Varianz der Verteilung von $x_j$:
-\begin{equation}
-	\text{var}(x_j) = \tr(\rho \widehat{x}_j^2) - \tr(\rho \widehat{x}_j)^2.
+Man bekommt aber nicht jedes Mal denselben Wert; das Teilchen ist mal hier, mal da. Wie weit die Ergebnisse streuen, sagt die Varianz der Dichte $p$, Gl.~(\ref{eq:varianzdichte}):
+\begin{equation}\label{eq:varx}
+	\operatorname{Var}[x_j] = \int_{\mathbb{R}^3} \bigl(x_j - \langle\op{x}_j\rangle\bigr)^2\,\abs{\Psi(\mathbf{x})}^2\,d^3x = \tr(\rho\,\op{x}_j^2) - \bigl(\tr(\rho\,\op{x}_j)\bigr)^2.
+\end{equation}
+Das Quadrat des Ortsoperators ist dabei das zweite Moment der Ortsmessung; in einer Dimension etwa ist $\op{x}^2 = \int\!\!\int x\,y\,\ket{x}\braket{x}{y}\bra{y}\,dx\,dy = \int x^2\,\ketbra{x}{x}\,dx$. Der Operator $\op{x}_j$ selbst wird nie direkt gemessen. Gemessen wird, welcher Detektor anspricht; Mittelwert und Varianz rechnet man aus der Statistik der Antworten aus, und $\tr(\rho\,\op{x}_j)$ und $\tr(\rho\,\op{x}_j^2)$ sind die Formeln, mit denen die Theorie dieselben Zahlen vorhersagt. In diesem Sinn ist $\op{x}_j$ ein Hilfsoperator: Er steht für den Erwartungswert eines Gitters von Detektoren.
+
+Die Impulsmessung läuft genau so. Wir präparieren das System im selben Zustand, zerlegen den Impulsraum in kleine Zellen, und die Impulsdetektoren aus Vorlesung~8 melden, in welcher Zelle der Impuls liegt. Auch $\op{p}_j$ wird nicht direkt gemessen; gemessen wird, welcher Impulsdetektor anspricht. Die Dichte ist jetzt $\abs{\Phi(\mathbf{p})}^2$, und mit Gl.~(\ref{eq:pmomente}), wieder Koordinate für Koordinate, erhalten wir analog
+\begin{equation}\label{eq:varp}
+	\langle\op{p}_j\rangle = \tr(\rho\,\op{p}_j), \qquad \operatorname{Var}[p_j] = \tr(\rho\,\op{p}_j^2) - \bigl(\tr(\rho\,\op{p}_j)\bigr)^2.
 \end{equation}
 
-Für den Impulsoperator erhalten wir analog
-\begin{align}
-	\mathbb{E}[p_j] &= \tr(\rho \widehat{p}_j) \\
-	\text{var}(p_j) &= \tr(\rho \widehat{p}_j^2) - \tr(\rho \widehat{p}_j)^2
-\end{align}
+Das sind zwei getrennte Experimente: Entweder präpariert man und misst den Ort, oder man präpariert und misst den Impuls. An jedem einzelnen präparierten Teilchen wird genau eine Messung gemacht; gemeinsam ist den beiden Experimenten nur das Präparierverfahren. Wie man Ort und Impuls am selben System misst und wie man eine solche Messung modelliert, haben wir nicht besprochen, und wir tun es auch hier nicht; das ist sehr viel komplizierter. Bis hierher unterscheiden sich die Vorhersagen von klassischer Physik und Quantenmechanik nicht; der Bruch kommt jetzt.
 
-Das sind zwei getrennte Experimente: Entweder misst man den Ort, oder man misst den Impuls. Bis hierher unterscheiden sich die Vorhersagen von klassischer Physik und Quantenmechanik nicht; der Bruch kommt jetzt.
+Die Behauptung lautet: Es gibt keinen Zustand, ob rein oder gemischt, der zugleich eine beliebig kleine Varianz der Ortsmessung und eine beliebig kleine Varianz der Impulsmessung liefert. Ein solcher Zustand lässt sich nicht präparieren. In Worten ist das schwer zu erklären, deshalb beweisen wir es zuerst und deuten es danach.
 
-Es stellte sich heraus, dass nicht beide Verteilungen zugleich scharf konzentriert sein können. Das heißt: beide Varianzen können nicht beliebig klein werden. Seien $A$ und $B$ beliebige hermitesche Operatoren. Dann ist für alle 
-$\lambda \in \mathbb{R}$ der Operator $M = (A+i\lambda B)^\dag (A+i\lambda B)$ (per definition) positiv,
-hat also positive Erwartungswerte. Dass $\lambda$ reell sein muss, ist wesentlich: Die Adjungierung
-konjugiert komplexe Zahlen, und für komplexes $\lambda$ ginge die Rechnung schief. Der Operator $M$
-ist ein Kunstgriff; entscheidend ist allein, dass er die Form $C^\dag C$ mit $C=A+i\lambda B$ hat, denn diese Form garantiert Positivität. Damit ist für $\lambda\in \mathbb{R}$ und eine beliebige
-Dichtematrix $\rho$:
+\subsection{Eine Ungleichung für zwei hermitesche Operatoren}
+Der Beweis gilt nicht nur für Ort und Impuls. Seien $\op{A}$ und $\op{B}$ beliebige hermitesche Operatoren und $\lambda\in\mathbb{R}$. Wir bilden
 \begin{equation}
-	\tr(\rho M) = \tr(\rho A^2)+\lambda^2\tr(\rho B^2) + \lambda\tr(\rho i[A,B])\ge 0.
+	\op{C} = \op{A} + i\lambda\op{B}, \qquad \op{M} = \op{C}\adj\op{C}.
 \end{equation}
-Setzt man hier für $\lambda$ den Wert ein, bei dem die linke Seite am kleinsten wird (Übung),
-bekommt man:
+Einen ersichtlichen Grund für diese Wahl gibt es nicht. Der Operator $\op{M}$ ist ein Kunstgriff, und erst das Ergebnis rechtfertigt ihn. Entscheidend ist allein die Form $\op{C}\adj\op{C}$, denn nach Gl.~(\ref{eq:bdagb}) ist $\op{M}$ damit positiv: $\braket{\psi}{\op{M}\psi} = \braket{\op{C}\psi}{\op{C}\psi} \geq 0$ für jedes $\ket{\psi}$. Positive Operatoren haben nichtnegative Erwartungswerte, in jedem Zustand. Zerlegt man einen Dichteoperator nach seinen Eigenvektoren, $\rho = \sum_k r_k\ketbra{\phi_k}{\phi_k}$ mit Eigenwerten $r_k\geq 0$, so ist
 \begin{equation}
-	\tr(\rho A^2)\tr(\rho B^2) \ge \frac14 \tr(\rho i[A,B])^2.
+	\tr(\rho\,\op{M}) = \sum_k r_k\,\braket{\phi_k}{\op{M}\phi_k} \geq 0.
 \end{equation}
-Das Rezept dafür: nach $\lambda$ ableiten, die Ableitung null setzen. Die Ungleichung gilt für beliebige hermitesche Operatoren.
-Setzt man hier ein: $A=\widehat{p}_j - \tr(\rho \widehat{p}_j )\mathbb{I}$ und $B=\widehat{x}_j - \tr(\rho \widehat{x}_j )\mathbb{I}$, und benutzt die kanonischen Vertauschungsrelationen für die rechte Seite, so bekommt man
-\begin{equation}
-	\eqbox{\text{var}(p_j)\text{var}(x_j) \ge \frac{\hbar^2}{4}, \quad\text{oder}\quad (\Delta p_j)(\Delta x_j) \ge \frac{\hbar}{2},}
-\end{equation}
-wenn man die $(\Delta A)$ als Wurzel der Varianz (Standardabweichung) einführt. Dies ist die \emph{Heisenberg'sche Unschärferelation}, die in dieser Form von Kennard stammt.
+Wie in Vorlesung~7 rechnen wir dabei mit glatten Wellenfunktionen, die im Unendlichen schnell abfallen, damit $\op{x}_j$ und $\op{p}_j$ beliebig oft angewandt werden dürfen.
 
-Die Interpretation der Heisenberg'schen Unschärferelation lautet: Es ist unmöglich, quantenmechanische Teilchen so zu präparieren, dass die Varianzen bei Impuls-und Ortsmessungen beide beliebig klein ausfallen. Die Größen $(\Delta p_j)$ und $(\Delta x_j)$ beziehen sich also auf völlig verschiedene statistische Experimente. Eine Standardabweichung entsteht erst durch viele Wiederholungen: präparieren, messen, wieder genauso präparieren, wieder messen; $(\Delta p_j)$ bestimmt man in einem davon getrennten Durchgang.
+Jetzt multiplizieren wir aus. Das Kreuz konjugiert Zahlen, $(c\op{B})\adj = c^*\op{B}\adj$, und $\op{A}$, $\op{B}$ sind hermitesch. Für den Augenblick lassen wir $\lambda$ komplex, dann ist $\op{C}\adj = \op{A} - i\lambda^*\op{B}$ und
+\begin{equation}
+	\op{C}\adj\op{C} = \op{A}^2 + \abs{\lambda}^2\op{B}^2 + i\lambda\,\op{A}\op{B} - i\lambda^*\,\op{B}\op{A}.
+\end{equation}
+Für reelles $\lambda$ ist $\lambda^* = \lambda$, und die beiden letzten Terme fassen sich zum Kommutator zusammen:
+\begin{equation}
+	\op{M} = \op{A}^2 + \lambda^2\op{B}^2 + \lambda\,i[\op{A},\op{B}].
+\end{equation}
+Hier sieht man, warum $\lambda$ reell sein muss. Für komplexes $\lambda$ sind die beiden Terme im Allgemeinen kein Vielfaches des Kommutators; für $\lambda = i$ zum Beispiel ergeben sie $-(\op{A}\op{B} + \op{B}\op{A})$, und die Rechnung ginge so nicht weiter. Es ist sicherer und besser, von Anfang an $\lambda\in\mathbb{R}$ zu verlangen; deshalb steht es oben in der Definition.
+
+Alle drei Operatoren in $\op{M}$ sind hermitesch, auch der letzte:
+\begin{equation}
+	\bigl(i[\op{A},\op{B}]\bigr)\adj = -i\bigl(\op{A}\op{B} - \op{B}\op{A}\bigr)\adj = -i\bigl(\op{B}\op{A} - \op{A}\op{B}\bigr) = i[\op{A},\op{B}].
+\end{equation}
+Ihre Erwartungswerte sind also reelle Zahlen, und für jeden Dichteoperator $\rho$ und jedes $\lambda\in\mathbb{R}$ gilt
+\begin{equation}\label{eq:parabel}
+	\tr(\rho\,\op{M}) = \tr(\rho\,\op{A}^2) + \lambda^2\tr(\rho\,\op{B}^2) + \lambda\tr\bigl(\rho\,i[\op{A},\op{B}]\bigr) \geq 0.
+\end{equation}
+Links steht ein Ausdruck, der von $\lambda$ abhängt, rechts steht null, und $\lambda$ ist frei wählbar. Mit den drei reellen Zahlen $\alpha = \tr(\rho\,\op{A}^2)$, $\beta = \tr(\rho\,\op{B}^2)$ und $\gamma = \tr(\rho\,i[\op{A},\op{B}])$ ist die linke Seite die Parabel $f(\lambda) = \alpha + \beta\lambda^2 + \gamma\lambda$, und sie liegt nirgends unter null. Die schärfste Aussage liefert der tiefste Punkt der Parabel. Ist $\beta > 0$, so leiten wir nach $\lambda$ ab und setzen die Ableitung null:
+\begin{equation}
+	f'(\lambda) = 2\beta\lambda + \gamma = 0, \qquad \lambda_* = -\frac{\gamma}{2\beta}, \qquad f(\lambda_*) = \alpha - \frac{\gamma^2}{4\beta} \geq 0.
+\end{equation}
+Mit $\beta$ multipliziert ist das
+\begin{equation}\label{eq:allgunschaerfe}
+	\eqbox{\tr(\rho\,\op{A}^2)\,\tr(\rho\,\op{B}^2) \geq \frac14\,\Bigl(\tr\bigl(\rho\,i[\op{A},\op{B}]\bigr)\Bigr)^2.}
+\end{equation}
+Bleibt der Fall $\beta = 0$. Dann ist $f(\lambda) = \alpha + \gamma\lambda$ eine Gerade, und die liegt nur dann für alle $\lambda$ nicht unter null, wenn sie waagerecht ist, $\gamma = 0$; Gl.~(\ref{eq:allgunschaerfe}) lautet dann $0\geq 0$ und gilt ebenfalls. Die Ungleichung gilt also für beliebige hermitesche Operatoren und jeden Zustand, und hermitesche Operatoren gibt es in der Quantenmechanik jede Menge.
+
+\begin{übung}
+	Zeigen Sie dasselbe ohne Ableitung: Die Parabel $\beta\lambda^2 + \gamma\lambda + \alpha$ mit $\beta > 0$ ist genau dann nirgends negativ, wenn sie höchstens eine reelle Nullstelle hat, also wenn $\gamma^2 - 4\alpha\beta \leq 0$ ist.
+\end{übung}
+
+\subsection{Ort und Impuls}
+Jetzt setzen wir die um ihren Mittelwert verschobenen Operatoren ein,
+\begin{equation}
+	\op{A} = \op{p}_j - \tr(\rho\,\op{p}_j)\,\mathbb{I}, \qquad \op{B} = \op{x}_j - \tr(\rho\,\op{x}_j)\,\mathbb{I}.
+\end{equation}
+Beide sind hermitesch, denn die Mittelwerte sind reelle Zahlen. Links in Gl.~(\ref{eq:allgunschaerfe}) stehen dann die Varianzen. Mit $\tr(\rho) = 1$ ist
+\begin{equation}
+	\tr(\rho\,\op{A}^2) = \tr(\rho\,\op{p}_j^2) - 2\tr(\rho\,\op{p}_j)\tr(\rho\,\op{p}_j) + \bigl(\tr(\rho\,\op{p}_j)\bigr)^2\tr(\rho) = \operatorname{Var}[p_j],
+\end{equation}
+nach Gl.~(\ref{eq:varp}), und ebenso $\tr(\rho\,\op{B}^2) = \operatorname{Var}[x_j]$ nach Gl.~(\ref{eq:varx}). Rechts steht der Kommutator. Die Vielfachen von $\mathbb{I}$ vertauschen mit allem und fallen heraus, und nach Gl.~(\ref{eq:ccr}) bleibt
+\begin{equation}
+	[\op{A},\op{B}] = [\op{p}_j,\op{x}_j] = -[\op{x}_j,\op{p}_j] = -i\hbar\,\mathbb{I}.
+\end{equation}
+Das Minuszeichen kommt allein von der Reihenfolge, denn für beliebige Operatoren ist $[\op{X},\op{Y}] = -[\op{Y},\op{X}]$. Also ist $i[\op{A},\op{B}] = \hbar\,\mathbb{I}$ und $\tr(\rho\,i[\op{A},\op{B}]) = \hbar$, in jedem Zustand. Eingesetzt in Gl.~(\ref{eq:allgunschaerfe}) gibt das
+\begin{equation}\label{eq:unschaerfe}
+	\eqbox{\operatorname{Var}[p_j]\,\operatorname{Var}[x_j] \geq \frac{\hbar^2}{4}, \quad\text{oder}\quad (\Delta p_j)(\Delta x_j) \geq \frac{\hbar}{2},}
+\end{equation}
+wenn man $(\Delta A)$ als Wurzel der Varianz (Standardabweichung) einführt. Dies ist die \emph{Heisenberg'sche Unschärferelation}, die in dieser Form von Kennard stammt. Die allgemeine Ungleichung~(\ref{eq:allgunschaerfe}) hat Heisenberg nicht aufgestellt.
+
+Lesen Sie Gl.~(\ref{eq:unschaerfe}) genau so, wie sie hergeleitet ist. In der Rechnung kommen ein Dichteoperator $\rho$ und Erwartungswerte in diesem einen Zustand vor, und sonst nichts: keine Messung, die auf eine andere folgt, und kein Teilchen, das zweimal gemessen wird. $\Delta x_j$ ist die Standardabweichung der Ortsmessung, $\Delta p_j$ die der Impulsmessung, jede in ihrem eigenen Experiment mit derselben Präparation. Die Ungleichung schränkt also ein, was sich präparieren lässt.
+
+Für verschiedene Koordinaten, $\op{A} = \op{p}_k - \tr(\rho\,\op{p}_k)\,\mathbb{I}$ mit $k\neq j$, ist der Kommutator nach Gl.~(\ref{eq:ccr}) null, und die Ungleichung sagt nur $\operatorname{Var}[p_k]\operatorname{Var}[x_j]\geq 0$. Für den Ort in der einen Richtung und den Impuls in einer anderen gibt die Ungleichung keine Schranke.
+
+Zweierlei liest man sofort ab. Erstens kann keine der beiden Varianzen null sein: Mit $\operatorname{Var}[x_j] = 0$ stünde links null und rechts $\hbar^2/4$. Das ist der Fall $\beta = 0$ von oben, der $\gamma = 0$ verlangt, und hier ist $\gamma = \hbar$. Es passt zu Vorlesung~7: Ein Teilchen lässt sich nicht im Zustand $\ket{x}$ präparieren. Zweitens: Je schmaler eine Präparation die Ortsstatistik macht, desto höher liegt die Schranke für die Impulsstatistik, $\Delta p_j \geq \hbar/(2\Delta x_j)$, und umgekehrt.
 
 \input{figures/fig_vl09_unschaerfe}
 
-Bild~(a) zeigt, was das Minimieren über $\lambda$ anrichtet: sinkt das Produkt
-$\Delta x\,\Delta p$, sinkt der Scheitel mit, und bei $\hbar/2$ berührt er
-gerade die Null. Was darunter läge, hätte einen negativen Erwartungswert.
-Bild~(b) übersetzt dasselbe Verbot in Messgrößen: erlaubt ist nur, was auf
-oder über der Hyperbel $\Delta x\,\Delta p=\hbar/2$ liegt, und wer den Ort
-quetscht, rutscht auf ihr nach oben.
+\webdemo[fig_vl09_unschaerfe]{c06.demo.parabel}{(a) Die Parabel $\tr(\rho\,\op{M})$ aus Gl.~(\ref{eq:parabel}) als Funktion von $\lambda$, (b) das Paar $(\Delta x, \Delta p)$ in der Ebene, mit der Hyperbel $\Delta x\,\Delta p = \hbar/2$ und dem verbotenen Gebiet darunter. Ziehen Sie den Punkt in (b): Sinkt das Produkt, so sinkt in (a) der Scheitel, bei $\hbar/2$ berührt er die Null, darunter taucht er ein, und das Paar gehört zu keinem Zustand. Mit dem Regler für $\lambda$ wandert der Punkt auf der Parabel; am Scheitel steht $\lambda_*$. „Gauß-Paket“ legt den Punkt auf das Paket der Breite $\sigma$ aus Vorlesung~8, und „Abspielen“ lässt es frei zerfließen: Der Punkt läuft waagerecht von der Hyperbel weg.}
+
+Bild~(a) zeigt, was das Minimieren über $\lambda$ anrichtet. Beide Achsen sind dort mit $\Delta x$ und $\hbar$ dimensionslos gemacht; dann hängt die Parabel nur noch vom Produkt $\Delta x\,\Delta p$ ab, ihr Scheitel liegt bei $\lambda_*(\Delta x)^2 = -\hbar/2$ und hat die Höhe $(\Delta x\,\Delta p/\hbar)^2 - \tfrac14$. Sinkt das Produkt, so sinkt der Scheitel mit, und bei $\hbar/2$ berührt er gerade die Null. Was darunter läge, hätte einen negativen Erwartungswert. Bild~(b) übersetzt dasselbe Verbot in eine Aussage über die beiden Messstatistiken: Erlaubt ist nur, was auf oder über der Hyperbel $\Delta x\,\Delta p=\hbar/2$ liegt. Das Paket~(\ref{eq:minimalpaket}) aus dem folgenden Beispiel liegt auf der Hyperbel, und präpariert man es schmaler, so rutscht es auf ihr nach oben.
+
+\begin{beispiel}[Wann gilt Gleichheit?]
+	Gleichheit in Gl.~(\ref{eq:allgunschaerfe}) heißt: Der Scheitel der Parabel berührt die Null, $f(\lambda_*) = \tr(\rho\,\op{C}_*\adj\op{C}_*) = 0$ mit $\op{C}_* = \op{A} + i\lambda_*\op{B}$. In einem reinen Zustand ist das $\braket{\op{C}_*\Psi}{\op{C}_*\Psi} = 0$, also $\op{C}_*\ket{\Psi} = 0$. Für das Teilchen in einer Dimension schreiben wir $\tr(\rho\,\op{x}) = a$, $\tr(\rho\,\op{p}) = p_0$ und $\operatorname{Var}[x] = \sigma^2$. Dann ist $\lambda_* = -\gamma/2\beta = -\hbar/2\sigma^2$, und $\op{C}_*\ket{\Psi} = 0$ lautet in der Positionsbasis
+	\begin{equation}
+		-i\hbar\,\Psi'(x) - p_0\,\Psi(x) - i\hbar\,\frac{x-a}{2\sigma^2}\,\Psi(x) = 0.
+	\end{equation}
+	Umgestellt:
+	\begin{equation}
+		\Psi'(x) = \Bigl(\frac{ip_0}{\hbar} - \frac{x-a}{2\sigma^2}\Bigr)\Psi(x).
+	\end{equation}
+	Das ist eine gewöhnliche Differentialgleichung erster Ordnung. Ihre normierte Lösung ist, bis auf einen konstanten Phasenfaktor,
+	\begin{equation}\label{eq:minimalpaket}
+		\Psi(x) = \sqrt{\frac{1}{\sigma\sqrt{2\pi}}}\;e^{-\frac{(x-a)^2}{4\sigma^2}}\,e^{\frac{i}{\hbar}p_0x},
+	\end{equation}
+	und umgekehrt hat dieses $\Psi$ den Mittelwert $a$, die Varianz $\sigma^2$ und, wie man mit Gl.~(\ref{eq:pmomenteort}) nachrechnet, $\tr(\rho\,\op{p}) = p_0$; also ist $\op{C}_*\ket{\Psi} = 0$ und es gilt Gleichheit. Unter den reinen Zuständen gilt Gleichheit also genau für die Wellenpakete der Form~(\ref{eq:minimalpaket}). Ein gemischter Zustand erreicht sie nie: Aus $\tr(\rho\,\op{C}_*\adj\op{C}_*) = \sum_k r_k\braket{\op{C}_*\phi_k}{\op{C}_*\phi_k} = 0$ folgt $\op{C}_*\ket{\phi_k} = 0$ für jedes $r_k > 0$, und die Lösung ist bis auf eine Phase eindeutig, also ist $\rho$ rein. Bis auf einen Faktor ist $\op{C}_*$ der Operator $(\op{x} - a\,\mathbb{I}) + i\frac{2\sigma^2}{\hbar}(\op{p} - p_0\mathbb{I})$; ihm begegnen wir beim harmonischen Oszillator in Vorlesung~12 wieder. Mit $p_0 = 0$ ist das das Paket aus Vorlesung~8 zur Zeit $t = 0$; dort haben wir $\sigma\,\sigma_p = \hbar/2$ mit der Fourier-Transformation ausgerechnet, hier folgt es ohne Fourier-Transformation. Minimal bleibt das Paket nicht. Nach Vorlesung~8 wächst seine Ortsbreite auf $\sigma_t = \sigma\sqrt{1+t^2/\tau^2}$, während sich die Impulsdichte nach Gl.~(\ref{eq:impulszeit}) nicht ändert. Zur Zeit $t$ ist deshalb
+	\begin{equation}
+		\Delta x\,\Delta p = \frac{\hbar}{2}\sqrt{1+\frac{t^2}{\tau^2}},
+	\end{equation}
+	und die Gleichheit gilt nur im Augenblick $t = 0$.
+\end{beispiel}
+
+\subsection{Was die Ungleichung sagt, und was nicht}
+Bleibt die Deutung, und hier ist Sorgfalt nötig. Über diese Ungleichung sind viele falsche Deutungen im Umlauf, in der Literatur ebenso wie in Diskussionen über die Quantenmechanik. Das hat mit der Geschichte des Fachs zu tun: Am Anfang herrschte echte Verwirrung über Messungen, die Entdecker der Quantenmechanik haben ihre Verwirrung veröffentlicht, und aus diesem Material müssen wir heute die richtige Deutung herausarbeiten.
+
+\begin{merksatz}[Eine Unschärferelation für Präparationen]
+Die Interpretation der Heisenberg'schen Unschärferelation lautet: Es ist unmöglich, quantenmechanische Teilchen so zu präparieren, dass die Varianzen bei Impuls- und Ortsmessungen beide beliebig klein ausfallen.
+\end{merksatz}
+Das Wort „präparieren“ trägt die ganze Aussage. Die Größen $(\Delta p_j)$ und $(\Delta x_j)$ beziehen sich auf völlig verschiedene statistische Experimente. Eine Standardabweichung entsteht erst durch viele Wiederholungen: präparieren, den Ort messen, wieder genauso präparieren, wieder den Ort messen, bis genug Statistik für $(\Delta x_j)$ beisammen ist. $(\Delta p_j)$ bestimmt man in einem davon getrennten Durchgang, in dem man nach jeder Präparation nur den Impuls misst. Kein Teilchen wird dabei zweimal gemessen. Das Produkt der beiden Standardabweichungen ist nie kleiner als $\hbar/2$, wie auch immer man präpariert, solange man jedes Mal gleich präpariert.
+
+\webdemo{c06.demo.zwei}{Zwei getrennte Experimente mit derselben Präparation, dem Gaußschen Paket der Breite $\sigma$ aus Vorlesung~8, gemessen zur Zeit $t$ nach der Präparation. Jeder Durchgang präpariert ein neues Teilchen und misst an ihm genau eine Größe: im linken Experiment den Ort, im rechten den Impuls. Links sammeln sich die Ortsergebnisse unter $\abs{\Psi(x,t)}^2$, rechts die Impulsergebnisse unter $\abs{\Phi(p)}^2$; darunter stehen die beiden empirischen Standardabweichungen und ihr Produkt. Lassen Sie viele Durchgänge laufen: Das Produkt nähert sich $\tfrac{\hbar}{2}\sqrt{1+t^2/\tau^2}$, also bei $t = 0$ dem Wert $\hbar/2$. Bei wenigen Durchgängen schwankt es, auch unter $\hbar/2$; die Ungleichung gilt für die Verteilungen, und die Schwankung nimmt mit der Zahl der Durchgänge ab. Präparieren Sie bei $t = 0$ ein schmaleres Paket, kleineres $\sigma$: Die Ortsstatistik wird schmaler, die Impulsstatistik breiter. Stellen Sie danach eine spätere Messzeit $t$ ein, das ist eine neue Präparation: Die Ortsstatistik wird breiter, die Impulsstatistik bleibt, und das Produkt wächst.}
+
+Falsch ist dagegen die Lesart, die man bei fast allen Autoren findet: Man messe zuerst den Ort eines Teilchens, diese Messung störe seinen Impuls, und $\Delta x\,\Delta p\geq\hbar/2$ beziffere die Störung. Davon steht in der Ungleichung nichts; in ihrer Herleitung folgt keine Messung auf eine andere. Ebenso falsch ist die Lesart „je genauer man den Ort misst, desto ungenauer den Impuls“. $\Delta x_j$ ist nicht die Auflösung des Detektors, sondern die Streuung der Ergebnisse über viele Durchgänge, und sie gehört zur Präparation. Auch dass man Ort und Impuls nicht gleichzeitig messen könne, sagt die Ungleichung nicht; über Messungen beider Größen am selben System sagt sie nichts. Sie sagt also auch nichts darüber, was eine Ortsmessung mit einer späteren Impulsmessung am selben Teilchen macht.
 
 \begin{merksatz}[Was die Unschärferelation nicht sagt]
-Sie sagt nichts über sukzessive Messungen. Die verbreitete Darstellung, man messe erst den Ort und dann am selben Teilchen den Impuls, ist falsch, auch wenn fast alle Autoren sie so bringen. Für Messfolgen gilt zwar ebenfalls eine Ungleichung, aber eine andere und kompliziertere. Diese Unterscheidung ist prüfungsrelevant.
+Sie sagt nichts über sukzessive Messungen. Die verbreitete Darstellung, Gl.~(\ref{eq:unschaerfe}) handle davon, dass man erst den Ort und dann am selben Teilchen den Impuls misst und die erste Messung die zweite stört, ist falsch, auch wenn fast alle Autoren sie so bringen. Für Messfolgen gilt zwar ebenfalls eine Ungleichung, aber eine andere und kompliziertere, und sie verlangt entsprechend komplizierte Messungen. Diese Unterscheidung ist prüfungsrelevant: Sie müssen die Ungleichung~(\ref{eq:unschaerfe}) kennen, und Sie müssen wissen, was die Größen darin bedeuten und was sie behauptet, nämlich eine Schranke für Präparationen.
 \end{merksatz}
+
+Das Gaußsche Paket hat uns schon zweimal gezeigt, dass es mit der Zeit zerfließt. Wie das für ein beliebiges Paket aussieht, rechnen wir in der nächsten Vorlesung aus.

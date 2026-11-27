@@ -21,7 +21,7 @@ Trivial, aber sehr nützlich sind der \emph{Einsoperator} $\mathbb{I}$ mit $\mat
 \begin{merksatz}[Notation]
 	Ein \emph{Hut} bedeutet immer einen Operator, $\op{A}$; der \emph{Strich} der Ket-Notation einen Vektor, $\ket{\psi}$; ein Symbol ohne Verzierung eine Zahl. Ohne Hut bleiben der Einsoperator $\mathbb{I}$, die Ket-Bras weiter unten und zwei Sorten von Operatoren, die erst später vorkommen: die Zustände und die Pauli-Matrizen.
 \end{merksatz}
-Die Vorlesungen ab Vorlesung~9 sind noch in der alten Fassung und schreiben Operatoren oft ohne Hut.
+Die Vorlesungen ab Vorlesung~10 sind noch in der alten Fassung und schreiben Operatoren oft ohne Hut.
 
 \subsection{Der adjungierte Operator}
 Die Kreuz-Operation übertragen wir jetzt auf Operatoren. Der \emph{adjungierte Operator} $\op{A}\adj$ ist durch die folgende Gleichung festgelegt:
@@ -51,7 +51,7 @@ Jede Klasse hat in der Quantenmechanik ihre eigene Rolle: Die hermiteschen Opera
 Hermitesche Operatoren heißen oft auch selbstadjungiert; in endlicher Dimension ist das dasselbe. Für Operatoren, die nur auf einem Teil des Raumes definiert sind, muss man symmetrisch und selbstadjungiert unterscheiden; das behandelt der Webkurs, ebenso die Isometrien in unendlich vielen Dimensionen, die nicht unitär sind.
 
 $\op{A}$ ist genau dann hermitesch, wenn $\braket{\psi}{\op{A}\psi}$ für jedes $\ket{\psi}$ reell ist; deshalb ist jeder positive Operator hermitesch. Operatoren der Form $\op{B}\adj\op{B}$ sind positiv, weil das Skalarprodukt eines Vektors mit sich selbst nie negativ ist:
-\begin{equation}
+\begin{equation}\label{eq:bdagb}
 	\braket{\psi}{\op{B}\adj\op{B}\psi} = \braket{\op{B}\psi}{\op{B}\psi} \geq 0.
 \end{equation}
 Wegen $\op{P} = \op{P}\adj\op{P}$ ist damit auch jeder Projektor $\op{P}$ positiv. Mit demselben Schritt beginnt der Beweis der Unschärferelation in Vorlesung~9. Ein isometrischer Operator $\op{V}$ lässt das Skalarprodukt invariant, $\braket{\op{V}\phi}{\op{V}\psi} = \braket{\phi}{\psi}$. In endlicher Dimension ist jede Isometrie unitär, und hermitesche, positive und unitäre Operatoren, Projektoren und Isometrien sind normal.

@@ -38,11 +38,11 @@
 %
 % eine Parabelschar, die NUR vom Produkt kappa abhängt — die einzige
 % dimensionslose Größe des Problems.  Scheitel bei mu = -1/2, das heißt
-% lambda_* = -hbar / 2 (Delta x)^2, genau der Wert, den die Vorlesung als
-% Übung ausrechnen lässt; Scheitelhöhe kappa^2 - 1/4.  Positivität heißt
+% lambda_* = -hbar / 2 (Delta x)^2, genau der Wert, den die Vorlesung
+% durch Ableiten bestimmt; Scheitelhöhe kappa^2 - 1/4.  Positivität heißt
 % also kappa >= 1/2, und das ist Delta x Delta p >= hbar/2.  Die drei
 % Kurven sind demnach nicht gewählt, sondern abgelesen: kappa = 1
-% (Ungleichung strikt), kappa = 1/2 (Gleichheit, Gauß), kappa = 1/4
+% (Ungleichung strikt), kappa = 1/2 (Gleichheit, das Paket eq:minimalpaket), kappa = 1/4
 % (Scheitel unter null — kann kein Zustand sein).
 %
 % ENTSCHEIDUNGEN
@@ -65,11 +65,12 @@
 %     senkrechte lambda_*, und in (b) die Senkrechte Delta x = a, auf der
 %     die drei Zustände aus (a) liegen;
 %   * die beiden zusätzlichen Punkte auf der Hyperbel in (b) sind
-%     dieselbe Gauß-Familie bei anderer Breite: quetscht man den Ort,
+%     dieselbe Gauß-Familie bei anderer Breite: präpariert man sie schmaler,
 %     rutscht der Punkt die Hyperbel hinauf — das ist der Pfeil.  Die
 %     Größenordnungsnotiz macht aus der willkürlichen Einheit a eine
-%     Aussage über ein Elektron: auf einen Atomdurchmesser eingesperrt,
-%     streut seine Geschwindigkeit um einige hundert km/s.
+%     Aussage über ein Elektron mit Delta x = 10^-10 m: Delta v >=
+%     hbar/(2 m_e Delta x) = 5,79e5 m/s (hbar, m_e: CODATA, von TJO
+%     gegen eine Quelle zu prüfen), abgerundet auf 5,8e5.
 %
 % Panel (a) die Parabelschar g(mu) = mu^2 + mu + kappa^2.
 % Panel (b) die zulässigen Paare (Delta x, Delta p).
@@ -91,7 +92,7 @@
     xticklabels={$-1$,$-\frac12$,$0$,$\frac12$},
     ytick={0,0.5,1,1.5},
     xlabel={$\lambda\,(\Delta x)^{2}/\hbar$},
-    ylabel={$\tr(\rho M)\,(\Delta x)^{2}/\hbar^{2}$},
+    ylabel={$\tr(\rho\,\op{M})\,(\Delta x)^{2}/\hbar^{2}$},
     every axis x label/.style={at={(axis description cs:0.5,-0.15)},
                                anchor=north, font=\small},
     every axis y label/.style={at={(axis description cs:-0.14,0.5)},
@@ -134,7 +135,7 @@
 
   % Wo der Scheitel liegt und wie hoch er ist -- ein Block über der
   % Scheitelsenkrechten, im freien Feld über der munsell-Parabel.  Das
-  % Minimieren über lambda, das die Vorlesung als Übung stellt, steht
+  % Minimieren über lambda, das die Vorlesung vorrechnet, steht
   % damit als Bild da: der Scheitel sinkt mit dem Produkt.
   \node[lbl, text=birrengray, font=\scriptsize, anchor=south, align=center]
     at (axis cs:-0.5,1.12)
@@ -146,7 +147,7 @@
   \node[lbl, text=birrenred, font=\scriptsize, anchor=south east,
         fill=white, fill opacity=0.85, text opacity=1, inner sep=2pt]
     at (axis cs:1.13,-0.36)
-    {$M=C^{\dag}C\ge 0$: \tpcifenglish{impossible}{unmöglich}};
+    {$\op{M}=\op{C}^{\dag}\op{C}\ge 0$: \tpcifenglish{impossible}{unmöglich}};
 \end{axis}
 
 % ─────────────────────────────────────────────────────────────
@@ -191,7 +192,7 @@
   \addplot[only marks, mark=o, mark size=2.6pt, birrenred, line width=1.0pt]
     coordinates {(1,0.25)};
 
-  % Dieselbe Gauß-Familie bei anderer Breite: quetschen heißt die
+  % Dieselbe Gauß-Familie bei anderer Breite: schmaler präparieren heißt die
   % Hyperbel entlangrutschen.
   \addplot[only marks, mark=*, mark size=2.2pt, spacecadet]
     coordinates {(0.5,1) (2,0.25)};
@@ -200,9 +201,9 @@
     (axis cs:0.60,0.96);
 
   \node[lbl, text=spacecadet, font=\scriptsize, anchor=south west]
-    at (axis cs:0.58,1.08) {\tpcifenglish{squeeze $x$}{$x$ quetschen}};
+    at (axis cs:0.58,1.08) {\tpcifenglish{prepare narrower}{schmaler präparieren}};
   \node[lbl, anchor=south east, align=right] at (axis cs:2.58,0.40)
-    {\tpcifenglish{Gaussian: equality}{Gauß: Gleichheit}\\[-1pt]
+    {\tpcifenglish{Gaussian, $t=0$:}{Gauß, $t=0$:}\\[-1pt]
      $\Delta x\,\Delta p=\hbar/2$};
 
   % Das Verbot beschriftet den Streifen, in dem es gilt, statt die Mitte
@@ -218,7 +219,7 @@
   \node[lbl, text=birrengray, font=\scriptsize, anchor=north east,
         align=right] at (axis cs:2.60,1.82)
     {$e^{-}$, $a=10^{-10}\,$m:\\[-1pt]
-     $\Delta v\gtrsim 6\cdot10^{5}\,$m/s};
+     $\Delta v\geq \tpcifenglish{5.8}{5{,}8}\cdot10^{5}\,$m/s};
 \end{axis}
 
 \end{tikzpicture}
